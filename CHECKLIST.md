@@ -28,3 +28,4 @@ Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test test
 - [x] Every screen fits phones upright and sideways (390x844, 844x390, 640x360) and a tablet (1024x768), no overlapping buttons · [SAW] emulated · 2026-12-23
 - [x] Phone against PC in an online room, also when the PC still has version 5 · [RAN] in step for 540 ticks on one PC · 2026-12-23
 - [ ] A real phone: speed, full screen, sound, safe areas around the notch · untested (emulated with the processor slowed 4x: about 34 fps)
+- [x] Hosted at https://demo.xpo.dev/avi/lanternfall/, deployed by every push to main; invite links fill in the room code · [RAN] PC and emulated phone fought in a room on the live page + [SAW] · 2026-12-23
