@@ -4,7 +4,7 @@
 import '../../vendor/peerjs.min.js';
 import { RULES } from '../data/fighters.js';
 import { BUILD, PREFIX, ROOM_NAMES, OLD_ROOMS, TRY_MS, TRIES, MISSES, SERVER_MS, HOST_MS, GUESSES } from '../data/network.js';
-import { LOOK } from './directory.js';
+import { LOOK, answerLook } from './directory.js';
 import { ice } from './relay.js';
 import { sha256 } from './sha256.js';
 
@@ -62,7 +62,7 @@ class PeerRoom extends Room {
 
   /** Host side: several people may be at the door, each with their own pair of channels. The first to get in closes it. */
   _knock(c) {
-    if (c.label === LOOK) return; // Someone reading the list; they hang up by themselves.
+    if (c.label === LOOK) return answerLook(c);
     const id = c.peer, n = c.metadata?.n ?? 0;
     if (this.open || !this.door.has(id) && this.door.size > 7) { c.on('open', () => { if (this.link?.id !== id) c.send({ t: 'full' }); setTimeout(() => c.close(), 400); }); return; }
     let l = this.door.get(id); if (l?.n !== n) this.door.set(id, l = { id, n, guesses: 0, early: [] });

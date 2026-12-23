@@ -1,7 +1,7 @@
 // On-screen controls: a stick that appears under the left thumb, turning the camera a little by dragging the right side, and buttons.
 // Interface: new Touch(root, input) · show(on) · onPause · onAct() before a move is pressed with the stick at rest. Buttons are any element with data-key, including the HUD's abilities.
 import { BTN } from '../sim/sim.js';
-import { device, setTouch } from '../ui/device.js';
+import { device } from '../ui/device.js';
 import { ICONS } from '../ui/icons.js';
 
 const BITS = { light: BTN.LIGHT, guard: BTN.GUARD, dodge: BTN.DODGE, q: BTN.Q, e: BTN.E, r: BTN.R, f: BTN.ULT };
@@ -14,7 +14,7 @@ export class Touch {
     this.box = document.createElement('div'); this.box.className = 'pads'; this.box.hidden = true;
     this.box.innerHTML = `<div class="stick"><i></i></div><button class="pause" data-key="pause" aria-label="Menu">${ICONS.pause}</button>${Object.entries(NAMES).map(([k, n]) => `<div class="tb b-${k}" data-key="${k}" role="button" aria-label="${n}"><div class="face">${ICONS[k]}</div></div>`).join('')}`;
     root.append(this.box); this.stick = this.box.querySelector('.stick'); this.knob = this.stick.firstChild;
-    addEventListener('pointerdown', e => { if (e.pointerType === 'touch' !== device.touch && e.pointerType !== 'pen') setTouch(!device.touch); this.#down(e); });
+    addEventListener('pointerdown', e => this.#down(e));
     addEventListener('pointermove', e => this.#move(e)); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => this.#up(e));
     // Stops page zoom, the long-press menu and the click a browser makes up after a tap, which could land on a menu that has just opened.
     addEventListener('touchstart', e => { if ((this.#live() || e.target.closest?.('[data-key]')) && e.cancelable) e.preventDefault(); }, { passive: false });

@@ -1,9 +1,10 @@
-// Is this a touch screen, and labels that differ there. Interface: device.touch · setTouch(on) · duo(pcHtml, phoneHtml) · fillScreen().
-export const device = { touch: false };
-export function setTouch(on) { device.touch = on; document.documentElement.classList.toggle('touch', on); }
-setTouch(matchMedia('(pointer: coarse)').matches);
+// Is this a phone or tablet, and labels that differ there. Interface: device.touch · duo(pcHtml, phoneHtml) · fillScreen().
+// Decided once from what the browser says it runs on. A computer with a touch screen keeps the mouse camera and controls.
+const ua = navigator.userAgent, iPad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+export const device = { touch: navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/.test(ua) || iPad };
+document.documentElement.classList.toggle('touch', device.touch);
 
-/** Both labels are in the page and CSS shows one, so plugging in a mouse or touching a laptop screen needs no redraw. */
+/** Both labels are in the page and CSS shows one, so menus need no second version. */
 export const duo = (pc, phone) => `<span class="pc">${pc}</span><span class="ph">${phone}</span>`;
 
 /** Android can hide its bars and turn sideways after a tap. iPhones allow neither, and there this does nothing. */

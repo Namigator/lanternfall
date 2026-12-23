@@ -2,7 +2,7 @@
 // Interface: new Input(element) · read() -> input · update(dt) · aim {yaw, pitch} · lookAt(yaw, now) · lock() / unlock() · speed · enabled · onEscape · onUnlock · onFind.
 // For on-screen controls: press(bit) · lift(bit) · turn(dx, dy) · steer(angle or null) runs that way as seen on screen · face(yaw) · view, the yaw of the phone camera · release().
 import { BTN, aimBits } from '../sim/sim.js';
-import { device, setTouch } from '../ui/device.js';
+import { device } from '../ui/device.js';
 
 const KEYS = {
   KeyW: BTN.FWD, ArrowUp: BTN.FWD, KeyS: BTN.BACK, ArrowDown: BTN.BACK, KeyA: BTN.LEFT, ArrowLeft: BTN.LEFT, KeyD: BTN.RIGHT, ArrowRight: BTN.RIGHT,
@@ -21,10 +21,12 @@ export class Input {
       if (e.code === 'Tab' && this.enabled) { e.preventDefault(); return this.onFind(); }
       const b = KEYS[e.code];
       if (!b || !this.enabled || e.ctrlKey || e.metaKey) return;
-      e.preventDefault(); if (device.touch) setTouch(false); if (!e.repeat) press(b);
+      e.preventDefault(); if (!e.repeat) press(b);
     });
     addEventListener('keyup', e => { if (KEYS[e.code]) lift(KEYS[e.code]); });
-    addEventListener('mousemove', e => { if (this.enabled && !device.touch) this.turn(e.movementX * 0.0024, e.movementY * 0.0019); });
+    addEventListener('mousemove', e => { if (!this.enabled || device.touch) return;
+      // Windows browsers now and then report one huge false step while the mouse is captured, which would swing the camera.
+      const d = Math.hypot(e.movementX, e.movementY), odd = d > 200 && d > 8 * (this.lastMove ?? 0) + 60; this.lastMove = odd ? 0 : d; if (!odd) this.turn(e.movementX * 0.0024, e.movementY * 0.0019); });
     document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement) return; this.unlockedAt = performance.now(); if (this.enabled) this.onUnlock(); });
     el.addEventListener('mousedown', e => { if (!this.enabled || device.touch) return; this.lock(); if (e.button === 1) { e.preventDefault(); this.onFind(); } press(e.button === 2 ? BTN.GUARD : e.button === 0 ? BTN.LIGHT : 0); });
     addEventListener('mouseup', e => lift(e.button === 2 ? BTN.GUARD : e.button === 0 ? BTN.LIGHT : 0));

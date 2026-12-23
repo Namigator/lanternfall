@@ -23,10 +23,16 @@ export class CameraRig {
   #high(me, foe, yaw, dt, aspect) {
     const dir = new V(Math.sin(yaw), 0, Math.cos(yaw)), right = new V(-dir.z, 0, dir.x), a = new V(me.x, 0, me.z), b = new V(foe.x, 0, foe.z), fov = 46, wide = Math.tan(this.#fit(fov, aspect) * Math.PI / 360) * aspect;
     const want = a.clone().lerp(b, 0.4), low = want.dot(dir) - Math.min(a.dot(dir), b.dot(dir)), side = Math.max(...[a, b].map(v => Math.abs(v.clone().sub(want).dot(right))));
-    const back = Math.min(11, Math.max(0, (low - 2.5) * 1.4, side * 1.2 / wide - 9.5));
+    const back = Math.min(11, Math.max(0.01, (low - 2.5) * 1.4, side * 1.2 / wide - 9.5));
     // When even that is too narrow (upright phone, fighters far apart), the player's own fighter stays in view.
     const off = a.clone().sub(want).dot(right), room = (9.5 + back) * wide * 0.72; if (Math.abs(off) > room) want.addScaledVector(right, off - Math.sign(off) * room);
-    this.anchor ??= want.clone(); this.anchor.lerp(want, 1 - Math.exp(-dt * 5)); this.back = (this.back ?? 0) + (back - (this.back ?? 0)) * (1 - Math.exp(-dt * 4));
+    if (!this.anchor) { this.anchor = want.clone(); this.back = back; this.pull = new V(); this.backPull = 0; }
+    // A damped spring starts and stops gently, so a dash, a knockback or a network correction never jerks the picture.
+    for (let left = Math.min(dt, 0.1), W = 4.2; left > 1e-5;) {
+      const h = Math.min(left, 1 / 120); left -= h;
+      this.pull.addScaledVector(want.clone().sub(this.anchor).multiplyScalar(W * W).addScaledVector(this.pull, -2 * W), h); this.anchor.addScaledVector(this.pull, h);
+      this.backPull += ((back - this.back) * W * W - 2 * W * this.backPull) * h; this.back += this.backPull * h;
+    }
     const pos = this.anchor.clone().addScaledVector(dir, -7.6 - this.back); pos.y = 6.4 + this.back * 0.5;
     return frame(pos, this.anchor.clone().addScaledVector(dir, 1.6 - this.back * 0.3).setY(0.6), fov);
   }
@@ -56,6 +62,7 @@ export class CameraRig {
       } else this.swept = false;
       if (s.phase === 'ko') { goal = this.#wide(pos[0], pos[1], -0.45 + s.phaseT * 0.0032, 0.92); rate = 3.2; }
       if (s.phase === 'over') { const w = s.matchWinner < 0 ? side : s.matchWinner; goal = this.#front(pos[w], s.f[w], 3.4, 0.5 + Math.sin(this.time * 0.25) * 0.4, 1.3, 1.15, 38); rate = 2.5; }
+      if (view.high != null && s.phase === 'fight') this.cut = null; // The fixed phone view stays put during ultimates too.
       if (this.cut) {
         this.cut.t += dt; const w = this.cut.side, u = this.cut.t;
         if (s.freeze > 0 || u < 0.1) { exact = false; goal = this.#front(pos[w], s.f[w], 2.5 - u * 0.5, -0.75 + u * 0.35, 1.05, 1.3, 38); snap ||= !this.cut.on; this.cut.on = true; rate = 30; } else { this.cut = null; snap = true; }

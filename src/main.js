@@ -96,7 +96,7 @@ function stopLooking() { app.finder?.close(); app.finder = null; clearInterval(a
 function search() {
   stopLooking(); early = []; app.lobby = null; app.find = true; app.screen = 'search'; const since = Date.now(), tell = () => menus.searching((Date.now() - since) / 1000); tell(); app.clock = setInterval(tell, 1000);
   app.room = new AutoMatch({
-    hooks, find: f => new Finder(f), host: h => hostRoom(h, { listed: true, auto: true}), join: (code, h) => joinRoom(code, h, { tries: 1 }),
+    hooks, find: (f, own) => new Finder(f, own), host: h => hostRoom(h, { listed: true, auto: true}), join: (code, h) => joinRoom(code, h, { tries: 1 }),
     onRoom: room => { app.room = room; app.lobby = newLobby({ code: room.code, auto: true, ready: true }); hooks.onOpen(room); },
     onError: why => { app.room = null; goSelect(); menus.notice(why); },
   });

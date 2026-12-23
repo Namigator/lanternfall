@@ -34,3 +34,7 @@ Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test test
 - [x] Find an opponent: two players searching at once meet, and can search again after one leaves · [RAN] 13 s · 2026-12-23
 - [x] Phone camera: high behind the fighter, fixed direction, keeps both in view; the stick steers directly and moves aim at the opponent when it is at rest · [SAW] emulated · 2026-12-23
 - [ ] Relay built into the website for everyone · untested between two real strict networks
+- [x] Room list stays steady: a listed room showed for 24 of 24 seconds and nobody was dropped by the room server · [RAN] · 2026-12-23
+- [x] Find an opponent across two networks that can't see each other: 3 of 3, 12-14 s · [RAN] through the relay · 2026-12-23
+- [x] PC keeps the old mouse camera, also on computers with a touch screen; phone camera glides (largest step 0.2 m per frame, was 15 m) · [RAN] measured · 2026-12-23
+- [ ] Several online fights through the relay at the same time · failed once when two tests ran together · 2026-12-23

@@ -3,10 +3,10 @@
 // `hooks` are the room hooks to use once two players are together; until then this class deals with the room itself.
 import { ROOM_NAMES } from '../data/network.js';
 
-const SKIP_MS = 60000, rank = code => { const i = ROOM_NAMES.auto.indexOf(code); return i < 0 ? 99 : i; };
+const SKIP_MS = 12000, rank = code => { const i = ROOM_NAMES.auto.indexOf(code); return i < 0 ? 99 : i; };
 
 export class AutoMatch {
-  constructor(o) { this.o = o; this.skip = new Map(); this.finder = o.find((rooms, ready, error) => error ? this.#stop(() => o.onError(error)) : ready && this.#look(rooms)); }
+  constructor(o) { this.o = o; this.skip = new Map(); this.finder = o.find((rooms, ready, error) => error ? this.#stop(() => o.onError(error)) : ready && this.#look(rooms), () => this.mine?.code ?? ''); }
   close() { this.#stop(() => {}); }
   #stop(then) { if (this.done) return; this.done = true; this.finder?.close(); this.mine?.close(); this.going?.close(); then(); }
 
