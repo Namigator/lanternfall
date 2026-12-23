@@ -1,5 +1,6 @@
 // Everything drawn in 3D. Turns fight events into effects, flashes and shake; never changes the fight.
 // Interface: new Stage(host, light) (light: phones, fewer pixels and a smaller shadow map) · load(progress) · cast(a, b) · preview(id) · handle(events, state) · cancel(key) · update(dt, info) · render() · onNumber/onCall/onSound hooks.
+import { AimArrow } from './aim.js';
 import * as THREE from 'three';
 import { FxPlayer } from '../fx/FxPlayer.ts';
 import { GameAssets } from '../fx/assets.ts';
@@ -36,6 +37,7 @@ export class Stage {
     this.onNumber = this.onCall = this.onSound = this.onFlash = () => {};
     this.zones = Array.from({ length: 16 }, () => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShaderMaterial({ ...zoneShader, uniforms: { uC: { value: new THREE.Color() }, uK: { value: 0 }, uA: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); m.rotation.x = -Math.PI / 2; m.visible = false; this.scene.add(m); return m; });
     this.props = new Props(this.scene);
+    this.arrow = new AimArrow(this.scene);
     this.dizzy = [0, 1].map(() => { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: '#ffd66b', blending: THREE.AdditiveBlending, depthWrite: false })); p.scale.setScalar(0.2); g.add(p); } g.visible = false; this.scene.add(g); return g; });
     // Phones have tiny, dense screens: a fixed number of pixels looks sharp there and costs the same on all of them.
     this.ratio = light ? Math.min(devicePixelRatio, 2, Math.sqrt(9e5 / (innerWidth * innerHeight))) : Math.min(devicePixelRatio, 1.5); this.slow = 0; this.resize(); addEventListener('resize', () => this.resize()); addEventListener('orientationchange', () => setTimeout(() => this.resize(), 350)); // iPhones report the old size at first.
@@ -140,6 +142,7 @@ export class Stage {
       this.follow = this.follow.filter(b => { if (!b.h.alive) return false; const p = this.shown[b.who].pos; b.h.moveTo([p.x, p.y, p.z]); return true; });
       this.zones.forEach((m, i) => { const z = s.zones[i]; m.visible = !!z && !!z.radius; if (!m.visible) return; const u = m.material.uniforms; m.position.set(z.x, 0.03 + i * 0.002, z.z); m.scale.setScalar(z.trap && z.t >= z.delay ? z.trap : z.radius); u.uC.value.set(FIGHTERS[s.f[z.who].id].color); u.uK.value = Math.min(1, z.t / z.delay); u.uA.value = z.t < z.delay ? 0.9 : 0.35; });
     }
+    { const a = s && s.phase === 'fight' && info.arrow; this.arrow.update(this.shown[info.side ?? 0]?.pos, a ? a.yaw : null, a?.length, a && FIGHTERS[s.f[info.side].id].color); }
     this.props.update(s, this.shown, info.frozen ? 0 : dt, info.frozen ? 0 : info.alpha ?? 0);
     const pos = this.shown.map(v => v.pos); if (pos.length === 1) pos.push(pos[0]);
     this.rig.update(dt, { mode: info.mode, state: s, side: info.side ?? 0, aim: info.aim, high: info.high, pos, aspect: this.camera.aspect, small: this.h <= 520 || this.w <= 1100 });

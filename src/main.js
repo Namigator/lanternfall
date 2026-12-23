@@ -5,7 +5,6 @@ import { Stage } from './view/stage.js';
 import { Hud } from './ui/hud.js';
 import { Menus } from './ui/menus.js';
 import { Input } from './game/input.js';
-import { BTN } from './sim/sim.js';
 import { Touch } from './game/touch.js';
 import { device, fillScreen } from './ui/device.js';
 import { BotMatch, NetMatch } from './game/match.js';
@@ -17,7 +16,7 @@ import { relayInLink, relayOn, saveRelay } from './net/relay.js';
 import { FIGHTERS, ORDER, RULES } from './data/fighters.js';
 
 const $ = id => document.getElementById(id), ui = $('ui'), local = new URLSearchParams(location.search).has('local'), TICK = 1 / 60;
-const stage = new Stage($('view'), device.touch), hud = new Hud(ui), sound = new Sound(), input = new Input(stage.renderer.domElement), touch = new Touch(ui, input);
+const stage = new Stage($('view'), device.touch), hud = new Hud(ui), sound = new Sound(), input = new Input(stage.renderer.domElement), touch = new Touch(ui);
 const saved = (() => { try { return JSON.parse(localStorage.getItem('lanternfall-choice')) ?? {}; } catch { return {}; } })();
 const app = { screen: 'title', match: null, paused: false, pick: FIGHTERS[saved.pick] ? saved.pick : 'hour', foe: FIGHTERS[saved.foe] ? saved.foe : '', level: saved.level ?? 1, speed: saved.speed ?? 1, listed: saved.listed ?? true, find: false, finder: null, room: null, lobby: null, carry: 0, last: performance.now(), over: false, busy: false };
 const remember = () => { try { localStorage.setItem('lanternfall-choice', JSON.stringify({ pick: app.pick, foe: app.foe, level: app.level, speed: app.speed, listed: app.listed })); } catch {} };
@@ -37,6 +36,14 @@ function goTitle(notice) {
 const drawSelect = () => menus.select({ pick: app.pick, foe: app.foe, level: app.level, find: app.find, room: app.lobby });
 function goSelect() { endMatch(); stopLooking(); app.screen = 'select'; stage.preview([app.pick]); drawSelect(); }
 function endMatch() { app.match = null; app.paused = false; app.over = false; input.enabled = false; input.unlock(); showFight(false); }
+/** One tick of input for the player on this machine. */
+function inputNow(m) {
+  if (!device.touch) return input.read();
+  const me = m.state.f[m.side], foe = m.state.f[1 - m.side], d = FIGHTERS[me.id];
+  return touch.read({ foe: toFoe(), dist: Math.hypot(foe.x - me.x, foe.z - me.z), reach: d.lightRange ? d.lightRange * 0.85 : 2.4, acting: me.act in d.moves }) | input.buttons();
+}
+/** The held skill as an arrow on the floor. */
+function aimed(m) { const a = device.touch && touch.aiming; return a ? { yaw: a.yaw ?? toFoe(), length: Math.min(10, Math.max(3, FIGHTERS[m.state.f[m.side].id].bot?.[a.key] ?? 6)) } : null; }
 function showFight(on) { hud.show(on); touch.show(on); }
 
 async function startMatch(make, a, b) {
@@ -45,9 +52,10 @@ async function startMatch(make, a, b) {
   await new Promise(r => setTimeout(r, 30)); await stage.cast(a, b);
   app.busy = false; if (app.room !== room) return; // The player left or the room closed while shaders compiled.
   app.match = make(); app.screen = 'fight'; app.paused = false; app.over = false; app.carry = 0; app.last = performance.now();
-  menus.hide(); hud.begin(app.match.state, app.match.side); showFight(true); hud.banner(RULES.roundsToWin < 2 ? 'Ready' : 'Round 1', `${FIGHTERS[a].name} against ${FIGHTERS[b].name}`, 1900); sound.play('gong'); input.enabled = true; input.read(); input.lookAt(toFoe(), true); input.lock(); document.activeElement?.blur();
+  menus.hide(); hud.begin(app.match.state, app.match.side); showFight(true); hud.banner(RULES.roundsToWin < 2 ? 'Ready' : 'Round 1', `${FIGHTERS[a].name} against ${FIGHTERS[b].name}`, 1900); sound.play('gong'); input.enabled = true; input.read(); faceFoe(); input.lock(); document.activeElement?.blur();
   for (const m of early.splice(0)) app.match.receive?.(m);
 }
+function faceFoe() { const yaw = toFoe(); input.lookAt(yaw, true); touch.view = yaw; }
 function botMatch() { const b = app.foe || ORDER.filter(id => id !== app.pick)[Math.floor(Math.random() * (ORDER.length - 1))]; app.lastFoe = b; startMatch(() => new BotMatch({ a: app.pick, b, level: app.level, seed: (Math.random() * 1e6) | 0, onEvents }), app.pick, b); }
 
 function onEvents(events) {
@@ -56,7 +64,7 @@ function onEvents(events) {
   for (const e of events) {
     if (e.k === 'ult') hud.ult(e.name, FIGHTERS[m.state.f[e.who].id].color, e.who === m.side);
     else if (e.k === 'go') { hud.banner('Fight', '', 650); sound.play('gong'); }
-    else if (e.k === 'round') { input.lookAt(toFoe(), true); hud.banner(`Round ${e.round}`, '', 1500); sound.play('gong'); }
+    else if (e.k === 'round') { faceFoe(); hud.banner(`Round ${e.round}`, '', 1500); sound.play('gong'); }
     else if (e.k === 'turn') { if (e.who === m.side) input.lookAt(toFoe()); }
     // Online, a guessed knockout can still be taken back for the next few ticks, so it is announced once it is certain.
     else if (e.k === 'ko') setTimeout(() => app.match === m && m.state.phase !== 'fight' && hud.banner(e.who === m.side ? 'Your light is out' : 'Knockout', '', 2200), m.online ? 200 : 0);
@@ -131,8 +139,8 @@ const actions = {
 const menus = new Menus(ui, (what, v) => { sound.unlock(); if (what !== 'speed') sound.play('click'); if (['fight', 'ready', 'again', 'resume', 'search', 'next'].includes(what)) fillScreen(); actions[what]?.(v); });
 function pause(on) { if (!app.match || app.over) return; app.paused = on; input.enabled = !on; touch.show(!on); if (on) { input.unlock(); menus.pause(app.match.online, sound.muted, app.speed); } else { menus.hide(); input.lock(); app.last = performance.now(); } }
 input.onEscape = () => { if (app.screen === 'fight' && !app.over) pause(!app.paused); else if (app.screen === 'search') actions.stopFind(); else if (!['fight', 'title'].includes(app.screen) && !app.busy) goTitle(); };
-touch.onPause = () => pause(true); touch.onAct = () => { if (app.match) input.face(toFoe()); }; hud.onStuck = on => touch.box.classList.toggle('stuck', on);
-input.onUnlock = () => pause(true); input.onFind = () => { if (app.match) input.lookAt(toFoe()); };
+touch.onPause = () => pause(true); device.onChange = on => { stage.rig.reset(); if (on) { input.unlock(); touch.view = input.aim.yaw; } else touch.clear(); }; hud.onStuck = on => touch.box.classList.toggle('stuck', on);
+input.onUnlock = () => { if (!device.touch) pause(true); }; input.onFind = () => { if (app.match) input.lookAt(toFoe()); };
 addEventListener('pointerdown', () => sound.unlock()); addEventListener('keydown', () => sound.unlock());
 document.addEventListener('visibilitychange', () => { if (document.hidden && app.match && !app.match.online && !app.over) pause(true); });
 
@@ -141,7 +149,7 @@ function run(now) {
   const dt = Math.min(0.1, (now - app.last) / 1000), m = app.match; app.last = now;
   if (m && (!app.paused || m.online)) {
     app.carry = Math.min(app.carry + dt, TICK * 6);
-    while (app.carry >= TICK) { app.carry -= TICK; if (!m.tick(input.read())) { app.carry = 0; break; } if (app.match !== m) return dt; }
+    while (app.carry >= TICK) { app.carry -= TICK; if (!m.tick(inputNow(m))) { app.carry = 0; break; } if (app.match !== m) return dt; }
   }
   return dt;
 }
@@ -149,16 +157,15 @@ function edgeOf(m) {
   if (m.state.phase !== 'fight') return '';
   const v = stage.shown[1 - m.side].pos, p = stage.project(v.clone().setY(1.1));
   if (p && p[0] > 0 && p[0] < stage.w) return '';
-  const me = stage.shown[m.side].pos, yaw = device.touch ? input.view : input.aim.yaw; return -(v.x - me.x) * Math.cos(yaw) + (v.z - me.z) * Math.sin(yaw) > 0 ? 'r' : 'l';
+  const me = stage.shown[m.side].pos, yaw = device.touch ? touch.view : input.aim.yaw; return -(v.x - me.x) * Math.cos(yaw) + (v.z - me.z) * Math.sin(yaw) > 0 ? 'r' : 'l';
 }
 let hudWait = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = run(now), m = app.match, held = app.paused && m && !m.online;
   if (held) return stage.render();
-  if (m && device.touch && input.down & BTN.GUARD && !input.stick) input.face(toFoe()); // A guard only works facing the hit.
   input.update(dt);
-  stage.update(dt, { mode: m ? 'fight' : ['select', 'search'].includes(app.screen) ? 'select' : 'title', state: m?.state, side: m?.side, aim: input.aim, high: device.touch ? input.view : null, alpha: app.carry / TICK, frozen: !!m && m.state.freeze > 0 });
+  stage.update(dt, { mode: m ? 'fight' : ['select', 'search'].includes(app.screen) ? 'select' : 'title', state: m?.state, side: m?.side, aim: input.aim, high: device.touch ? touch.view : null, arrow: m && !app.over ? aimed(m) : null, alpha: app.carry / TICK, frozen: !!m && m.state.freeze > 0 });
   // Phones refresh the fight display every other frame; changing the page costs them as much as the effects do.
   if (m && (!device.touch || (hudWait = hudWait ? 0 : dt) === 0)) { const lag = m.online && m.stalled > 20; hud.update(m.state, m.side, device.touch ? dt * 2 : dt, m.online ? (lag ? 'Waiting for the other player' : `${Math.round(app.room?.rtt ?? 0)} ms`) : ''); hud.locate(edgeOf(m)); }
   stage.render();
@@ -179,4 +186,4 @@ async function boot() {
   app.last = performance.now(); requestAnimationFrame(frame); $('load').classList.add('done');
 }
 boot().catch(e => { console.error(e); document.querySelector('#load .track').replaceWith(Object.assign(document.createElement('p'), { textContent: 'The game could not start. It needs a browser with WebGL 2, such as current Chrome, Edge or Firefox.' })); });
-window.__game = { app, stage, input, actions, RULES };
+window.__game = { app, stage, input, touch, actions, RULES };

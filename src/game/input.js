@@ -1,6 +1,6 @@
 // Keyboard, mouse and gamepad to one input number: button bits plus where the player looks.
 // Interface: new Input(element) · read() -> input · update(dt) · aim {yaw, pitch} · lookAt(yaw, now) · lock() / unlock() · speed · enabled · onEscape · onUnlock · onFind.
-// For on-screen controls: press(bit) · lift(bit) · turn(dx, dy) · steer(angle or null) runs that way as seen on screen · face(yaw) · view, the yaw of the phone camera · release().
+// buttons() -> held keys and gamepad buttons alone, for a phone with a gamepad. On-screen controls are in touch.js.
 import { BTN, aimBits } from '../sim/sim.js';
 import { device } from '../ui/device.js';
 
@@ -12,7 +12,7 @@ const PAD = [BTN.DODGE, BTN.R, BTN.LIGHT, BTN.E, BTN.Q, BTN.GUARD, BTN.Q, BTN.UL
 
 export class Input {
   constructor(el) {
-    this.down = 0; this.tapped = 0; this.stick = 0; this.view = 0; this.enabled = false; this.onEscape = this.onUnlock = this.onFind = () => {};
+    this.down = 0; this.tapped = 0; this.enabled = false; this.onEscape = this.onUnlock = this.onFind = () => {};
     this.el = el; this.aim = { yaw: 0, pitch: 0.2 }; this.goal = null; this.speed = 1; this.unlockedAt = 0;
     const press = b => this.press(b), lift = b => this.lift(b);
     addEventListener('keydown', e => {
@@ -35,15 +35,11 @@ export class Input {
   }
   press(b) { this.down |= b; this.tapped |= b; }
   lift(b) { this.down &= ~b; }
-  release() { this.down = this.tapped = this.stick = 0; }
-  /** Phones: the camera keeps its own direction, and the fighter runs and looks where the stick points. Angle is clockwise from up. */
-  steer(angle) { this.stick = angle === null ? 0 : BTN.FWD; if (angle !== null) this.face(this.view - angle); }
-  face(yaw) { this.aim.yaw = yaw; this.goal = null; }
   /** Hides the pointer and lets the mouse turn the camera without end. Browsers allow it only after a click. */
   lock() { if (!device.touch && document.pointerLockElement !== this.el) try { this.el.requestPointerLock()?.catch?.(() => {}); } catch {} }
   unlock() { if (document.pointerLockElement) document.exitPointerLock(); }
   turn(x, y) { if (!x && !y) return; this.goal = null; this.aim.yaw -= x * this.speed; this.aim.pitch = Math.min(0.95, Math.max(-0.3, this.aim.pitch + y * this.speed)); }
-  lookAt(yaw, now = false) { if (now) { this.aim.yaw = this.view = yaw; this.aim.pitch = 0.2; this.goal = null; } else this.goal = yaw; }
+  lookAt(yaw, now = false) { if (now) { this.aim.yaw = yaw; this.aim.pitch = 0.2; this.goal = null; } else this.goal = yaw; }
   update(dt) {
     if (this.goal !== null) { const d = Math.atan2(Math.sin(this.goal - this.aim.yaw), Math.cos(this.goal - this.aim.yaw)); this.aim.yaw += d * (1 - Math.exp(-dt * 13)); if (Math.abs(d) < 0.02) this.goal = null; }
     if (this.enabled) for (const p of navigator.getGamepads?.() ?? []) if (p) { const c = v => Math.abs(v ?? 0) > 0.15 ? v : 0; this.turn(c(p.axes[2]) * dt * 3.4, c(p.axes[3]) * dt * 2); }
@@ -59,5 +55,6 @@ export class Input {
     return bits;
   }
   /** A tap shorter than one tick still counts for one tick. */
-  read() { const b = this.enabled ? this.down | this.tapped | this.stick | this.#pad() : 0; this.tapped = 0; return b | aimBits(Math.sin(this.aim.yaw), Math.cos(this.aim.yaw)); }
+  buttons() { const b = this.enabled ? this.down | this.tapped | this.#pad() : 0; this.tapped = 0; return b; }
+  read() { return this.buttons() | aimBits(Math.sin(this.aim.yaw), Math.cos(this.aim.yaw)); }
 }

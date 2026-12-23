@@ -8,7 +8,7 @@ const blend = (a, b, u) => frame(a.pos.clone().lerp(b.pos, u), a.look.clone().le
 
 export class CameraRig {
   constructor(camera) { this.camera = camera; this.now = null; this.trauma = 0; this.motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.25 : 1; this.anchor = null; this.cut = null; this.time = 0; }
-  reset() { this.now = null; this.anchor = null; this.cut = null; this.trauma = 0; }
+  reset() { this.now = null; this.anchor = null; this.cut = null; this.trauma = 0; this.pull = null; }
   shake(n) { this.trauma = Math.min(1, this.trauma + n); }
   cutTo(side) { this.cut = { side, t: 0 }; }
 
@@ -24,9 +24,9 @@ export class CameraRig {
     const dir = new V(Math.sin(yaw), 0, Math.cos(yaw)), right = new V(-dir.z, 0, dir.x), a = new V(me.x, 0, me.z), b = new V(foe.x, 0, foe.z), fov = 46, wide = Math.tan(this.#fit(fov, aspect) * Math.PI / 360) * aspect;
     const want = a.clone().lerp(b, 0.4), low = want.dot(dir) - Math.min(a.dot(dir), b.dot(dir)), side = Math.max(...[a, b].map(v => Math.abs(v.clone().sub(want).dot(right))));
     const back = Math.min(11, Math.max(0.01, (low - 2.5) * 1.4, side * 1.2 / wide - 9.5));
-    // When even that is too narrow (upright phone, fighters far apart), the player's own fighter stays in view.
-    const off = a.clone().sub(want).dot(right), room = (9.5 + back) * wide * 0.72; if (Math.abs(off) > room) want.addScaledVector(right, off - Math.sign(off) * room);
-    if (!this.anchor) { this.anchor = want.clone(); this.back = back; this.pull = new V(); this.backPull = 0; }
+    // When even that is too narrow, the player's own fighter stays in view, and clear of the buttons on a phone held sideways.
+    const off = a.clone().sub(want).dot(right), room = (9.5 + back) * wide * (aspect > 1 ? 0.4 : 0.72); if (Math.abs(off) > room) want.addScaledVector(right, off - Math.sign(off) * room);
+    if (!this.anchor || !this.pull) { this.anchor = want.clone(); this.back = back; this.pull = new V(); this.backPull = 0; }
     // A damped spring starts and stops gently, so a dash, a knockback or a network correction never jerks the picture.
     for (let left = Math.min(dt, 0.1), W = 4.2; left > 1e-5;) {
       const h = Math.min(left, 1 / 120); left -= h;
