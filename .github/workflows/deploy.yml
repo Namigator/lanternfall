@@ -1,0 +1,34 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/setup@v3
+        with:
+          version: 11
+          runtime: node@22
+          cache: false
+          require-lockfile: true
+
+      - run: pnpm test
+
+      - run: pnpm run build
+
+      - uses: xpodev/site-manager-deploy@v1
+        with:
+          url: https://ssma-deploy.xpo.dev
+          token: ${{ secrets.DEPLOY_TOKEN }}
+          path: dist
+          site: lanternfall

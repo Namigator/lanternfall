@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# The relay login and the private build that contains it. Never commit these.
+relay.json
+mine/
+send/

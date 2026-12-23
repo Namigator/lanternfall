@@ -1,0 +1,6318 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-hourLance",
+ "name": "Lanternfall: hourLance",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    14,
+    1.1,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 168,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "arcane-lance-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-1",
+      "offsetTicks": 0,
+      "durationTicks": 50,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "arcane-lance-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.5533333333333333,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "arcane-lance-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "magic-womp-1",
+      "offsetTicks": 0,
+      "durationTicks": 100,
+      "gain": 1,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "arcane-lance-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.3866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "arcane-lance-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "hum-1",
+      "offsetTicks": 0,
+      "durationTicks": 46,
+      "gain": 0.35,
+      "pitchRatio": 0.9,
+      "sampleLoop": true
+     }
+    },
+    {
+     "id": "arcane-lance-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-3-fade",
+     "params": {
+      "attack": 0.03,
+      "hold": 0.4866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "arcane-lance-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "magic-impact-1",
+      "offsetTicks": 0,
+      "durationTicks": 160,
+      "gain": 1,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "arcane-lance-sfx-4-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sfx-4-fade",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sfx-4-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 2.3866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "arcane-lance",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Arcane Lance",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance",
+     "params": {
+      "graphId": "graph-arcane-lance"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "arcane-lance-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "arcane-lance-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "arcane-lance-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "arcane-lance-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "arcane-lance-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "arcane-lance-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "arcane-lance-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "arcane-lance-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "arcane-lance-e-sfx-4-sfx-4-fade",
+     "source": {
+      "nodeId": "arcane-lance-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-4-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sfx-4-fade-sfx-mix",
+     "source": {
+      "nodeId": "arcane-lance-sfx-4-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "arcane-lance-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "arcane-lance-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "arcane-lance-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-group-visual",
+     "source": {
+      "nodeId": "arcane-lance",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-group-presentation",
+     "source": {
+      "nodeId": "arcane-lance",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "presentation"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-group-charge-start",
+     "source": {
+      "nodeId": "arcane-lance",
+      "port": "charge-start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-group-beam-start",
+     "source": {
+      "nodeId": "arcane-lance",
+      "port": "beam-start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-group-beam-start-2",
+     "source": {
+      "nodeId": "arcane-lance",
+      "port": "beam-start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-group-impact-start",
+     "source": {
+      "nodeId": "arcane-lance",
+      "port": "impact-start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance",
+      "port": "source"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-arcane-lance",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    },
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "presentation",
+     "label": "Presentation",
+     "type": "presentation",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "charge-start",
+     "label": "Charge-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "beam-start",
+     "label": "Beam-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "impact-start",
+     "label": "Impact-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "arcane-lance-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "arcane-lance-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "arcane-lance-floor",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: floor",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-floor",
+     "params": {
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "dropToGround": true
+     }
+    },
+    {
+     "id": "arcane-lance-charge",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: charge",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-charge",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 40,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "arcane-lance-gyro0mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: gyro0mat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-gyro0mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.9,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-gyro0",
+     "type": "RingRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: gyro0",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-gyro0",
+     "params": {
+      "radius": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.05
+        },
+        {
+         "x": 0.75,
+         "y": 0.55
+        },
+        {
+         "x": 1,
+         "y": 0.42
+        }
+       ]
+      },
+      "width": 0.03,
+      "orientation": [
+       0.7071068,
+       0,
+       0,
+       0.7071068
+      ],
+      "segments": 64
+     }
+    },
+    {
+     "id": "arcane-lance-gyro1mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: gyro1mat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-gyro1mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF4FD8",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.9,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-gyro1",
+     "type": "RingRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: gyro1",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-gyro1",
+     "params": {
+      "radius": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.044000000000000004
+        },
+        {
+         "x": 0.75,
+         "y": 0.48400000000000004
+        },
+        {
+         "x": 1,
+         "y": 0.3696
+        }
+       ]
+      },
+      "width": 0.022,
+      "orientation": [
+       0,
+       0,
+       0.7071068,
+       0.7071068
+      ],
+      "segments": 64
+     }
+    },
+    {
+     "id": "arcane-lance-gyro2mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: gyro2mat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-gyro2mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#5FF0FF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.9,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-gyro2",
+     "type": "RingRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: gyro2",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-gyro2",
+     "params": {
+      "radius": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.038000000000000006
+        },
+        {
+         "x": 0.75,
+         "y": 0.41800000000000004
+        },
+        {
+         "x": 1,
+         "y": 0.3192
+        }
+       ]
+      },
+      "width": 0.018,
+      "orientation": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "segments": 64
+     }
+    },
+    {
+     "id": "arcane-lance-gyro3mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: gyro3mat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-gyro3mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.9,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-gyro3",
+     "type": "RingRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: gyro3",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-gyro3",
+     "params": {
+      "radius": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.032
+        },
+        {
+         "x": 0.75,
+         "y": 0.35200000000000004
+        },
+        {
+         "x": 1,
+         "y": 0.2688
+        }
+       ]
+      },
+      "width": 0.014,
+      "orientation": [
+       0,
+       0.7071068,
+       0,
+       0.7071068
+      ],
+      "segments": 64
+     }
+    },
+    {
+     "id": "arcane-lance-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: motes",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.8,
+      "burst": 0,
+      "rate": 160,
+      "speedMin": 0,
+      "speedMax": 0.3,
+      "lifetimeMin": 0.35,
+      "lifetimeMax": 0.6,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.3
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-moteip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: moteip",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-moteip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.04
+     }
+    },
+    {
+     "id": "arcane-lance-pull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: pull",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-pull",
+     "params": {
+      "acceleration": 26,
+      "softRadius": 0.2,
+      "killRadius": 0.12
+     }
+    },
+    {
+     "id": "arcane-lance-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-motemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-motetrail",
+     "type": "ParticleTrail",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: motetrail",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-motetrail",
+     "params": {
+      "history": 0.12,
+      "width": 0.014,
+      "endFade": 0.4
+     }
+    },
+    {
+     "id": "arcane-lance-tethers",
+     "type": "ParticlePaths",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: tethers",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-tethers",
+     "params": {
+      "maxCount": 5,
+      "samples": 10
+     }
+    },
+    {
+     "id": "arcane-lance-tetherjag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: tetherjag",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-tetherjag",
+     "params": {
+      "amplitude": 0.07,
+      "regenerationHz": 24,
+      "samples": 10
+     }
+    },
+    {
+     "id": "arcane-lance-tethermat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: tethermat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-tethermat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#E8C8FF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.8,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-tether",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: tether",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-tether",
+     "params": {
+      "width": 0.012,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-beam",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beam",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beam",
+     "params": {
+      "startTicks": 40,
+      "durationTicks": 46,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "arcane-lance-axis",
+     "type": "LinePath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: axis",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-axis",
+     "params": {
+      "samples": 56
+     }
+    },
+    {
+     "id": "arcane-lance-trunk",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: trunk",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-trunk",
+     "params": {
+      "amplitude": 0.07,
+      "regenerationHz": 30,
+      "samples": 56
+     }
+    },
+    {
+     "id": "arcane-lance-shoot",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: shoot",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-shoot",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0.6666666666666666,
+         "y": 0
+        },
+        {
+         "x": 0.7166666666666667,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-trunkrev",
+     "type": "RevealPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: trunkrev",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-trunkrev",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-axisrev",
+     "type": "RevealPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: axisrev",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-axisrev",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-beamclk",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamclk",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamclk",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-beamdec",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamdec",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamdec",
+     "params": {
+      "operation": "multiply",
+      "b": -2.2,
+      "inputUnit": "second",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-beamexp",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamexp",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamexp",
+     "params": {
+      "operation": "exp",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-beamflk",
+     "type": "Oscillator",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamflk",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamflk",
+     "params": {
+      "waveform": "sine",
+      "frequency": 27,
+      "phase": 0.6,
+      "min": 0.7,
+      "max": 1,
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-beamenv",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamenv",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamenv",
+     "params": {
+      "operation": "multiply",
+      "inputUnit": "none",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-beamhalomat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamhalomat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamhalomat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#3A0E8A",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-beamhalo",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamhalo",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamhalo",
+     "params": {
+      "width": 0.95,
+      "endFade": 0.1,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.55
+        },
+        {
+         "x": 0.08,
+         "y": 1
+        },
+        {
+         "x": 0.92,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.7
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-beamhalolvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamhalolvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamhalolvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.26,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-beamoutermat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamoutermat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamoutermat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-beamouter",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamouter",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamouter",
+     "params": {
+      "width": 0.34,
+      "endFade": 0.06,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.55
+        },
+        {
+         "x": 0.08,
+         "y": 1
+        },
+        {
+         "x": 0.92,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.7
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-beamouterlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamouterlvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamouterlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.42,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-beaminnermat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beaminnermat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beaminnermat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF4FD8",
+       "alpha": 1
+      },
+      "emission": 0.2,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-beaminner",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beaminner",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beaminner",
+     "params": {
+      "width": 0.11,
+      "endFade": 0.06,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.55
+        },
+        {
+         "x": 0.08,
+         "y": 1
+        },
+        {
+         "x": 0.92,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.7
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-beaminnerlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beaminnerlvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beaminnerlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.8,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-beamcoremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamcoremat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamcoremat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF4FF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-beamcore",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamcore",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamcore",
+     "params": {
+      "width": 0.035,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-beamcorelvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: beamcorelvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-beamcorelvl",
+     "params": {
+      "operation": "multiply",
+      "b": 1,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-hx0",
+     "type": "HelixPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx0",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx0",
+     "params": {
+      "radius": 0.26,
+      "turns": 7,
+      "phase": 0,
+      "spin": 14,
+      "taper": "both",
+      "samples": 128
+     }
+    },
+    {
+     "id": "arcane-lance-hx0rev",
+     "type": "RevealPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx0rev",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx0rev",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-hx0glowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx0glowmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx0glowmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-hx0glow",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx0glow",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx0glow",
+     "params": {
+      "width": 0.13,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-hx0glowlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx0glowlvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx0glowlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.3,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-hx0linemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx0linemat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx0linemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#5FF0FF",
+       "alpha": 1
+      },
+      "emission": 0.5,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-hx0line",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx0line",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx0line",
+     "params": {
+      "width": 0.032,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-hx0linelvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx0linelvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx0linelvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.95,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-hx1",
+     "type": "HelixPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx1",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx1",
+     "params": {
+      "radius": 0.26,
+      "turns": 7,
+      "phase": 3.141592653589793,
+      "spin": 14,
+      "taper": "both",
+      "samples": 128
+     }
+    },
+    {
+     "id": "arcane-lance-hx1rev",
+     "type": "RevealPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx1rev",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx1rev",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-hx1glowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx1glowmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx1glowmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-hx1glow",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx1glow",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx1glow",
+     "params": {
+      "width": 0.13,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-hx1glowlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx1glowlvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx1glowlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.3,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-hx1linemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx1linemat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx1linemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#5FF0FF",
+       "alpha": 1
+      },
+      "emission": 0.5,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-hx1line",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx1line",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx1line",
+     "params": {
+      "width": 0.032,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-hx1linelvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hx1linelvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hx1linelvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.95,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-forks",
+     "type": "BranchPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forks",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forks",
+     "params": {
+      "count": 10,
+      "attachmentMin": 0.08,
+      "attachmentMax": 0.9,
+      "lengthMin": 0.35,
+      "lengthMax": 1.1,
+      "opacityMin": 0.35,
+      "opacityMax": 0.7,
+      "widthMin": 0.25,
+      "widthMax": 0.5
+     }
+    },
+    {
+     "id": "arcane-lance-forkjag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forkjag",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forkjag",
+     "params": {
+      "amplitude": 0.09,
+      "regenerationHz": 24,
+      "samples": 12
+     }
+    },
+    {
+     "id": "arcane-lance-forkrev",
+     "type": "RevealPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forkrev",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forkrev",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-forkglowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forkglowmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forkglowmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-forkglow",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forkglow",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forkglow",
+     "params": {
+      "width": 0.08,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-forkglowlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forkglowlvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forkglowlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.35,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-forklinemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forklinemat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forklinemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFC8F4",
+       "alpha": 1
+      },
+      "emission": 0.4,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-forkline",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forkline",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forkline",
+     "params": {
+      "width": 0.018,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-forklinelvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: forklinelvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-forklinelvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.9,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-impact",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: impact",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-impact",
+     "params": {
+      "startTicks": 43,
+      "durationTicks": 90,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "arcane-lance-wave0",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave0",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave0",
+     "params": {
+      "radius": 2.2,
+      "samples": 96
+     }
+    },
+    {
+     "id": "arcane-lance-wave0r",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave0r",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave0r",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0.7166666666666667,
+         "y": 0.02
+        },
+        {
+         "x": 1.0666666666666667,
+         "y": 0.6
+        },
+        {
+         "x": 1.8166666666666669,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave0a",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave0a",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave0a",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0.7156666666666667,
+         "y": 0
+        },
+        {
+         "x": 0.7166666666666667,
+         "y": 0.85
+        },
+        {
+         "x": 1.1166666666666667,
+         "y": 0.3
+        },
+        {
+         "x": 1.8166666666666669,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave0ribmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave0ribmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave0ribmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF4FD8",
+       "alpha": 1
+      },
+      "emission": 0.3,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave0rib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave0rib",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave0rib",
+     "params": {
+      "width": 0.06,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "arcane-lance-wave1",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave1",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave1",
+     "params": {
+      "radius": 1.6,
+      "samples": 96
+     }
+    },
+    {
+     "id": "arcane-lance-wave1r",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave1r",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave1r",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0.8166666666666667,
+         "y": 0.02
+        },
+        {
+         "x": 1.1666666666666665,
+         "y": 0.6
+        },
+        {
+         "x": 1.9166666666666667,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave1a",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave1a",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave1a",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0.8156666666666667,
+         "y": 0
+        },
+        {
+         "x": 0.8166666666666667,
+         "y": 0.85
+        },
+        {
+         "x": 1.2166666666666668,
+         "y": 0.3
+        },
+        {
+         "x": 1.9166666666666667,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave1ribmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave1ribmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave1ribmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#5FF0FF",
+       "alpha": 1
+      },
+      "emission": 0.3,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave1rib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave1rib",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave1rib",
+     "params": {
+      "width": 0.035,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "arcane-lance-wave2",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave2",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave2",
+     "params": {
+      "radius": 2.8,
+      "samples": 96
+     }
+    },
+    {
+     "id": "arcane-lance-wave2r",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave2r",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave2r",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0.9166666666666666,
+         "y": 0.02
+        },
+        {
+         "x": 1.2666666666666666,
+         "y": 0.6
+        },
+        {
+         "x": 2.0166666666666666,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave2a",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave2a",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave2a",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0.9156666666666666,
+         "y": 0
+        },
+        {
+         "x": 0.9166666666666666,
+         "y": 0.85
+        },
+        {
+         "x": 1.3166666666666667,
+         "y": 0.3
+        },
+        {
+         "x": 2.0166666666666666,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave2ribmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave2ribmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave2ribmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0.3,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-wave2rib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: wave2rib",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-wave2rib",
+     "params": {
+      "width": 0.08,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "arcane-lance-raywin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: raywin",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-raywin",
+     "params": {
+      "startTicks": 43,
+      "durationTicks": 26,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "arcane-lance-rays",
+     "type": "RadialPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rays",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rays",
+     "params": {
+      "mode": "cone",
+      "count": 22,
+      "lengthMin": 0.7,
+      "lengthMax": 2.6,
+      "coneAngle": 0.75
+     }
+    },
+    {
+     "id": "arcane-lance-rayjag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayjag",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayjag",
+     "params": {
+      "amplitude": 0.05,
+      "regenerationHz": 30,
+      "samples": 10
+     }
+    },
+    {
+     "id": "arcane-lance-rayclk",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayclk",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayclk",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-raydec",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: raydec",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-raydec",
+     "params": {
+      "operation": "multiply",
+      "b": -7,
+      "inputUnit": "second",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-rayexp",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayexp",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayexp",
+     "params": {
+      "operation": "exp",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-rayflk",
+     "type": "Oscillator",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayflk",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayflk",
+     "params": {
+      "waveform": "sine",
+      "frequency": 35,
+      "phase": 0.6,
+      "min": 0.6,
+      "max": 1,
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-rayenv",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayenv",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayenv",
+     "params": {
+      "operation": "multiply",
+      "inputUnit": "none",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-rayglowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayglowmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayglowmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF4FD8",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-rayglow",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayglow",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayglow",
+     "params": {
+      "width": 0.09,
+      "endFade": 0.06,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-rayglowlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayglowlvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayglowlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.4,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-raylinemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: raylinemat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-raylinemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF4FF",
+       "alpha": 1
+      },
+      "emission": 0.5,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-rayline",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: rayline",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-rayline",
+     "params": {
+      "width": 0.022,
+      "endFade": 0.06,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-raylinelvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: raylinelvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-raylinelvl",
+     "params": {
+      "operation": "multiply",
+      "b": 1,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-sparks",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sparks",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sparks",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 1.2,
+      "radius": 0.1,
+      "burst": 110,
+      "rate": 0,
+      "speedMin": 2,
+      "speedMax": 8,
+      "lifetimeMin": 0.4,
+      "lifetimeMax": 1.3
+     }
+    },
+    {
+     "id": "arcane-lance-sparkip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sparkip",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sparkip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.03
+     }
+    },
+    {
+     "id": "arcane-lance-sparkg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sparkg",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sparkg",
+     "params": {
+      "acceleration": [
+       0,
+       -9,
+       0
+      ]
+     }
+    },
+    {
+     "id": "arcane-lance-sparkdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sparkdrag",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sparkdrag",
+     "params": {
+      "coefficient": 0.8
+     }
+    },
+    {
+     "id": "arcane-lance-sparkfloor",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sparkfloor",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sparkfloor",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.35,
+      "friction": 0.4
+     }
+    },
+    {
+     "id": "arcane-lance-sparkmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sparkmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sparkmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFB8F0",
+       "alpha": 1
+      },
+      "emission": 1,
+      "recolorFrom": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-sparktrail",
+     "type": "ParticleTrail",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: sparktrail",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-sparktrail",
+     "params": {
+      "history": 0.09,
+      "width": 0.016,
+      "endFade": 0.35
+     }
+    },
+    {
+     "id": "arcane-lance-srclightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: srclightwin",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-srclightwin",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 48,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "arcane-lance-srclight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: srclight",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-srclight",
+     "params": {
+      "color": {
+       "srgb": "#B070FF",
+       "alpha": 1
+      },
+      "intensity": 20,
+      "range": 4.5,
+      "flicker": 0.25,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.06
+        },
+        {
+         "x": 0.8,
+         "y": 0.6
+        },
+        {
+         "x": 0.88,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-hitlight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: hitlight",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-hitlight",
+     "params": {
+      "color": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      },
+      "intensity": 70,
+      "range": 7,
+      "flicker": 0.2,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.08,
+         "y": 0.6
+        },
+        {
+         "x": 0.3,
+         "y": 0.18
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-flash",
+     "type": "ScreenFlash",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: flash",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-flash",
+     "params": {
+      "color": {
+       "srgb": "#F2D8FF",
+       "alpha": 1
+      },
+      "alpha": 0.15,
+      "durationTicks": 5
+     }
+    },
+    {
+     "id": "arcane-lance-shake",
+     "type": "CameraImpulse",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: shake",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-shake",
+     "params": {
+      "durationTicks": 10,
+      "translation": 0.05,
+      "rotation": 0.01
+     }
+    },
+    {
+     "id": "arcane-lance-residue",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: residue",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-residue",
+     "params": {
+      "startTicks": 53,
+      "durationTicks": 115,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "arcane-lance-arcs",
+     "type": "RadialPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: arcs",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-arcs",
+     "params": {
+      "mode": "sphere",
+      "count": 7,
+      "lengthMin": 0.25,
+      "lengthMax": 0.85
+     }
+    },
+    {
+     "id": "arcane-lance-arcjag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: arcjag",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-arcjag",
+     "params": {
+      "amplitude": 0.08,
+      "regenerationHz": 18,
+      "samples": 8
+     }
+    },
+    {
+     "id": "arcane-lance-resclk",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: resclk",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-resclk",
+     "params": {}
+    },
+    {
+     "id": "arcane-lance-resdec",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: resdec",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-resdec",
+     "params": {
+      "operation": "multiply",
+      "b": -1.6,
+      "inputUnit": "second",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-resexp",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: resexp",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-resexp",
+     "params": {
+      "operation": "exp",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-resflk",
+     "type": "Oscillator",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: resflk",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-resflk",
+     "params": {
+      "waveform": "sine",
+      "frequency": 11,
+      "phase": 0.6,
+      "min": 0.15,
+      "max": 1,
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-resenv",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: resenv",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-resenv",
+     "params": {
+      "operation": "multiply",
+      "inputUnit": "none",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "arcane-lance-arcglowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: arcglowmat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-arcglowmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-arcglow",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: arcglow",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-arcglow",
+     "params": {
+      "width": 0.06,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-arcglowlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: arcglowlvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-arcglowlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.4,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-arclinemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: arclinemat",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-arclinemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#F0C8FF",
+       "alpha": 1
+      },
+      "emission": 0.4,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1C8CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "arcane-lance-arcline",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: arcline",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-arcline",
+     "params": {
+      "width": 0.014,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "arcane-lance-arclinelvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Arcane Lance: arclinelvl",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-arclinelvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.9,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "arcane-lance-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "arcane-lance-out-presentation",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: presentation",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-out-presentation",
+     "params": {
+      "portId": "presentation"
+     }
+    },
+    {
+     "id": "arcane-lance-out-charge-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: charge-start",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-out-charge-start",
+     "params": {
+      "portId": "charge-start"
+     }
+    },
+    {
+     "id": "arcane-lance-out-beam-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: beam-start",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-out-beam-start",
+     "params": {
+      "portId": "beam-start"
+     }
+    },
+    {
+     "id": "arcane-lance-out-impact-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: impact-start",
+     "enabled": true,
+     "randomStreamId": "rs-arcane-lance-out-impact-start",
+     "params": {
+      "portId": "impact-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "arcane-lance-e-node-target-floor",
+     "source": {
+      "nodeId": "arcane-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-floor",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-source-gyro0",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro0",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-gyro0mat-gyro0",
+     "source": {
+      "nodeId": "arcane-lance-gyro0mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro0",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-charge-gyro0",
+     "source": {
+      "nodeId": "arcane-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro0",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-gyro0-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-gyro0",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-source-gyro1",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro1",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-gyro1mat-gyro1",
+     "source": {
+      "nodeId": "arcane-lance-gyro1mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro1",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-charge-gyro1",
+     "source": {
+      "nodeId": "arcane-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro1",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-gyro1-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-gyro1",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "arcane-lance-e-node-source-gyro2",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro2",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-gyro2mat-gyro2",
+     "source": {
+      "nodeId": "arcane-lance-gyro2mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro2",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-charge-gyro2",
+     "source": {
+      "nodeId": "arcane-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro2",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-gyro2-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-gyro2",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "arcane-lance-e-node-source-gyro3",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro3",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-gyro3mat-gyro3",
+     "source": {
+      "nodeId": "arcane-lance-gyro3mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro3",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-charge-gyro3",
+     "source": {
+      "nodeId": "arcane-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-gyro3",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-gyro3-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-gyro3",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "arcane-lance-e-node-source-motes",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-charge-motes",
+     "source": {
+      "nodeId": "arcane-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-motes",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-motes-moteip",
+     "source": {
+      "nodeId": "arcane-lance-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-moteip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-moteip-pull",
+     "source": {
+      "nodeId": "arcane-lance-moteip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-pull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-source-pull",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-pull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-pull-motetrail",
+     "source": {
+      "nodeId": "arcane-lance-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-motetrail",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-motemat-motetrail",
+     "source": {
+      "nodeId": "arcane-lance-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-motetrail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-motetrail-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-motetrail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "arcane-lance-e-pull-tethers",
+     "source": {
+      "nodeId": "arcane-lance-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-tethers",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-source-tethers",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-tethers",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-tethers-tetherjag",
+     "source": {
+      "nodeId": "arcane-lance-tethers",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-tetherjag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-tetherjag-tether",
+     "source": {
+      "nodeId": "arcane-lance-tetherjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-tether",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-tethermat-tether",
+     "source": {
+      "nodeId": "arcane-lance-tethermat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-tether",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-charge-tether",
+     "source": {
+      "nodeId": "arcane-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-tether",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-tether-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-tether",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "arcane-lance-e-node-source-axis",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-axis",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-target-axis",
+     "source": {
+      "nodeId": "arcane-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-axis",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-axis-trunk",
+     "source": {
+      "nodeId": "arcane-lance-axis",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-trunk",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-trunk-trunkrev",
+     "source": {
+      "nodeId": "arcane-lance-trunk",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-trunkrev",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-shoot-trunkrev",
+     "source": {
+      "nodeId": "arcane-lance-shoot",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-trunkrev",
+      "port": "fraction"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-axis-axisrev",
+     "source": {
+      "nodeId": "arcane-lance-axis",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-axisrev",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-shoot-axisrev",
+     "source": {
+      "nodeId": "arcane-lance-shoot",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-axisrev",
+      "port": "fraction"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-beamclk",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamclk",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamclk-beamdec",
+     "source": {
+      "nodeId": "arcane-lance-beamclk",
+      "port": "localSeconds"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamdec",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamdec-beamexp",
+     "source": {
+      "nodeId": "arcane-lance-beamdec",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamexp",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamexp-beamenv",
+     "source": {
+      "nodeId": "arcane-lance-beamexp",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamflk-beamenv",
+     "source": {
+      "nodeId": "arcane-lance-beamflk",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "b"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-axisrev-beamhalo",
+     "source": {
+      "nodeId": "arcane-lance-axisrev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamhalo",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamhalomat-beamhalo",
+     "source": {
+      "nodeId": "arcane-lance-beamhalomat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamhalo",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-beamhalo",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamhalo",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamhalo-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-beamhalo",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "arcane-lance-e-beamenv-beamhalolvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamhalolvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamhalolvl-beamhalomat",
+     "source": {
+      "nodeId": "arcane-lance-beamhalolvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamhalomat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-axisrev-beamouter",
+     "source": {
+      "nodeId": "arcane-lance-axisrev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamouter",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamoutermat-beamouter",
+     "source": {
+      "nodeId": "arcane-lance-beamoutermat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamouter",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-beamouter",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamouter",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamouter-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-beamouter",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "arcane-lance-e-beamenv-beamouterlvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamouterlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamouterlvl-beamoutermat",
+     "source": {
+      "nodeId": "arcane-lance-beamouterlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamoutermat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-trunkrev-beaminner",
+     "source": {
+      "nodeId": "arcane-lance-trunkrev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beaminner",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beaminnermat-beaminner",
+     "source": {
+      "nodeId": "arcane-lance-beaminnermat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beaminner",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-beaminner",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beaminner",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beaminner-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-beaminner",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 8
+    },
+    {
+     "id": "arcane-lance-e-beamenv-beaminnerlvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beaminnerlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beaminnerlvl-beaminnermat",
+     "source": {
+      "nodeId": "arcane-lance-beaminnerlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beaminnermat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-trunkrev-beamcore",
+     "source": {
+      "nodeId": "arcane-lance-trunkrev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamcore",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamcoremat-beamcore",
+     "source": {
+      "nodeId": "arcane-lance-beamcoremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamcore",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-beamcore",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamcore",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamcore-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-beamcore",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 9
+    },
+    {
+     "id": "arcane-lance-e-beamenv-beamcorelvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamcorelvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beamcorelvl-beamcoremat",
+     "source": {
+      "nodeId": "arcane-lance-beamcorelvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-beamcoremat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-source-hx0",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-target-hx0",
+     "source": {
+      "nodeId": "arcane-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0-hx0rev",
+     "source": {
+      "nodeId": "arcane-lance-hx0",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0rev",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-shoot-hx0rev",
+     "source": {
+      "nodeId": "arcane-lance-shoot",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0rev",
+      "port": "fraction"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0rev-hx0glow",
+     "source": {
+      "nodeId": "arcane-lance-hx0rev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0glow",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0glowmat-hx0glow",
+     "source": {
+      "nodeId": "arcane-lance-hx0glowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0glow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-hx0glow",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0glow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0glow-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-hx0glow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 10
+    },
+    {
+     "id": "arcane-lance-e-beamenv-hx0glowlvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0glowlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0glowlvl-hx0glowmat",
+     "source": {
+      "nodeId": "arcane-lance-hx0glowlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0glowmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0rev-hx0line",
+     "source": {
+      "nodeId": "arcane-lance-hx0rev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0line",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0linemat-hx0line",
+     "source": {
+      "nodeId": "arcane-lance-hx0linemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0line",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-hx0line",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0line",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0line-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-hx0line",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 11
+    },
+    {
+     "id": "arcane-lance-e-beamenv-hx0linelvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0linelvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx0linelvl-hx0linemat",
+     "source": {
+      "nodeId": "arcane-lance-hx0linelvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx0linemat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-source-hx1",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-target-hx1",
+     "source": {
+      "nodeId": "arcane-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1-hx1rev",
+     "source": {
+      "nodeId": "arcane-lance-hx1",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1rev",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-shoot-hx1rev",
+     "source": {
+      "nodeId": "arcane-lance-shoot",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1rev",
+      "port": "fraction"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1rev-hx1glow",
+     "source": {
+      "nodeId": "arcane-lance-hx1rev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1glow",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1glowmat-hx1glow",
+     "source": {
+      "nodeId": "arcane-lance-hx1glowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1glow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-hx1glow",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1glow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1glow-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-hx1glow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 12
+    },
+    {
+     "id": "arcane-lance-e-beamenv-hx1glowlvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1glowlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1glowlvl-hx1glowmat",
+     "source": {
+      "nodeId": "arcane-lance-hx1glowlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1glowmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1rev-hx1line",
+     "source": {
+      "nodeId": "arcane-lance-hx1rev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1line",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1linemat-hx1line",
+     "source": {
+      "nodeId": "arcane-lance-hx1linemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1line",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-hx1line",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1line",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1line-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-hx1line",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 13
+    },
+    {
+     "id": "arcane-lance-e-beamenv-hx1linelvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1linelvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hx1linelvl-hx1linemat",
+     "source": {
+      "nodeId": "arcane-lance-hx1linelvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hx1linemat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-trunk-forks",
+     "source": {
+      "nodeId": "arcane-lance-trunk",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forks",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forks-forkjag",
+     "source": {
+      "nodeId": "arcane-lance-forks",
+      "port": "branches"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkjag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forkjag-forkrev",
+     "source": {
+      "nodeId": "arcane-lance-forkjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkrev",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-shoot-forkrev",
+     "source": {
+      "nodeId": "arcane-lance-shoot",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkrev",
+      "port": "fraction"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forkrev-forkglow",
+     "source": {
+      "nodeId": "arcane-lance-forkrev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkglow",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forkglowmat-forkglow",
+     "source": {
+      "nodeId": "arcane-lance-forkglowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkglow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-forkglow",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkglow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forkglow-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-forkglow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 14
+    },
+    {
+     "id": "arcane-lance-e-beamenv-forkglowlvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkglowlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forkglowlvl-forkglowmat",
+     "source": {
+      "nodeId": "arcane-lance-forkglowlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkglowmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forkrev-forkline",
+     "source": {
+      "nodeId": "arcane-lance-forkrev",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkline",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forklinemat-forkline",
+     "source": {
+      "nodeId": "arcane-lance-forklinemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkline",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-forkline",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forkline",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forkline-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-forkline",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 15
+    },
+    {
+     "id": "arcane-lance-e-beamenv-forklinelvl",
+     "source": {
+      "nodeId": "arcane-lance-beamenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forklinelvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-forklinelvl-forklinemat",
+     "source": {
+      "nodeId": "arcane-lance-forklinelvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-forklinemat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-floor-wave0",
+     "source": {
+      "nodeId": "arcane-lance-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave0",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave0r-wave0",
+     "source": {
+      "nodeId": "arcane-lance-wave0r",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave0",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave0-wave0rib",
+     "source": {
+      "nodeId": "arcane-lance-wave0",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave0rib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave0ribmat-wave0rib",
+     "source": {
+      "nodeId": "arcane-lance-wave0ribmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave0rib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-impact-wave0rib",
+     "source": {
+      "nodeId": "arcane-lance-impact",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave0rib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave0rib-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-wave0rib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 16
+    },
+    {
+     "id": "arcane-lance-e-wave0a-wave0ribmat",
+     "source": {
+      "nodeId": "arcane-lance-wave0a",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave0ribmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-floor-wave1",
+     "source": {
+      "nodeId": "arcane-lance-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave1",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave1r-wave1",
+     "source": {
+      "nodeId": "arcane-lance-wave1r",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave1",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave1-wave1rib",
+     "source": {
+      "nodeId": "arcane-lance-wave1",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave1rib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave1ribmat-wave1rib",
+     "source": {
+      "nodeId": "arcane-lance-wave1ribmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave1rib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-impact-wave1rib",
+     "source": {
+      "nodeId": "arcane-lance-impact",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave1rib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave1rib-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-wave1rib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 17
+    },
+    {
+     "id": "arcane-lance-e-wave1a-wave1ribmat",
+     "source": {
+      "nodeId": "arcane-lance-wave1a",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave1ribmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-floor-wave2",
+     "source": {
+      "nodeId": "arcane-lance-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave2",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave2r-wave2",
+     "source": {
+      "nodeId": "arcane-lance-wave2r",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave2",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave2-wave2rib",
+     "source": {
+      "nodeId": "arcane-lance-wave2",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave2rib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave2ribmat-wave2rib",
+     "source": {
+      "nodeId": "arcane-lance-wave2ribmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave2rib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-impact-wave2rib",
+     "source": {
+      "nodeId": "arcane-lance-impact",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave2rib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-wave2rib-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-wave2rib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 18
+    },
+    {
+     "id": "arcane-lance-e-wave2a-wave2ribmat",
+     "source": {
+      "nodeId": "arcane-lance-wave2a",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-wave2ribmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-target-rays",
+     "source": {
+      "nodeId": "arcane-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rays",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rays-rayjag",
+     "source": {
+      "nodeId": "arcane-lance-rays",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayjag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-raywin-rayclk",
+     "source": {
+      "nodeId": "arcane-lance-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayclk",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayclk-raydec",
+     "source": {
+      "nodeId": "arcane-lance-rayclk",
+      "port": "localSeconds"
+     },
+     "target": {
+      "nodeId": "arcane-lance-raydec",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-raydec-rayexp",
+     "source": {
+      "nodeId": "arcane-lance-raydec",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayexp",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayexp-rayenv",
+     "source": {
+      "nodeId": "arcane-lance-rayexp",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayenv",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayflk-rayenv",
+     "source": {
+      "nodeId": "arcane-lance-rayflk",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayenv",
+      "port": "b"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayjag-rayglow",
+     "source": {
+      "nodeId": "arcane-lance-rayjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayglow",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayglowmat-rayglow",
+     "source": {
+      "nodeId": "arcane-lance-rayglowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayglow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-raywin-rayglow",
+     "source": {
+      "nodeId": "arcane-lance-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayglow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayglow-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-rayglow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 19
+    },
+    {
+     "id": "arcane-lance-e-rayenv-rayglowlvl",
+     "source": {
+      "nodeId": "arcane-lance-rayenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayglowlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayglowlvl-rayglowmat",
+     "source": {
+      "nodeId": "arcane-lance-rayglowlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayglowmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayjag-rayline",
+     "source": {
+      "nodeId": "arcane-lance-rayjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayline",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-raylinemat-rayline",
+     "source": {
+      "nodeId": "arcane-lance-raylinemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayline",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-raywin-rayline",
+     "source": {
+      "nodeId": "arcane-lance-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-rayline",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-rayline-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-rayline",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 20
+    },
+    {
+     "id": "arcane-lance-e-rayenv-raylinelvl",
+     "source": {
+      "nodeId": "arcane-lance-rayenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-raylinelvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-raylinelvl-raylinemat",
+     "source": {
+      "nodeId": "arcane-lance-raylinelvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-raylinemat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-node-target-sparks",
+     "source": {
+      "nodeId": "arcane-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sparks",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-impact-sparks",
+     "source": {
+      "nodeId": "arcane-lance-impact",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sparks",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sparks-sparkip",
+     "source": {
+      "nodeId": "arcane-lance-sparks",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sparkip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sparkip-sparkg",
+     "source": {
+      "nodeId": "arcane-lance-sparkip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sparkg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sparkg-sparkdrag",
+     "source": {
+      "nodeId": "arcane-lance-sparkg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sparkdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sparkdrag-sparkfloor",
+     "source": {
+      "nodeId": "arcane-lance-sparkdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sparkfloor",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sparkfloor-sparktrail",
+     "source": {
+      "nodeId": "arcane-lance-sparkfloor",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sparktrail",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sparkmat-sparktrail",
+     "source": {
+      "nodeId": "arcane-lance-sparkmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-sparktrail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-sparktrail-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-sparktrail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 21
+    },
+    {
+     "id": "arcane-lance-e-node-source-srclight",
+     "source": {
+      "nodeId": "arcane-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-srclight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-srclightwin-srclight",
+     "source": {
+      "nodeId": "arcane-lance-srclightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-srclight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-srclight-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-srclight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 22
+    },
+    {
+     "id": "arcane-lance-e-floor-hitlight",
+     "source": {
+      "nodeId": "arcane-lance-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hitlight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-impact-hitlight",
+     "source": {
+      "nodeId": "arcane-lance-impact",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-hitlight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-hitlight-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-hitlight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 23
+    },
+    {
+     "id": "arcane-lance-e-impact-flash",
+     "source": {
+      "nodeId": "arcane-lance-impact",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-flash",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-impact-shake",
+     "source": {
+      "nodeId": "arcane-lance-impact",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-shake",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-flash-out-presentation",
+     "source": {
+      "nodeId": "arcane-lance-flash",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-presentation",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-shake-out-presentation",
+     "source": {
+      "nodeId": "arcane-lance-shake",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-presentation",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "arcane-lance-e-node-target-arcs",
+     "source": {
+      "nodeId": "arcane-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcs",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arcs-arcjag",
+     "source": {
+      "nodeId": "arcane-lance-arcs",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcjag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-residue-resclk",
+     "source": {
+      "nodeId": "arcane-lance-residue",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-resclk",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-resclk-resdec",
+     "source": {
+      "nodeId": "arcane-lance-resclk",
+      "port": "localSeconds"
+     },
+     "target": {
+      "nodeId": "arcane-lance-resdec",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-resdec-resexp",
+     "source": {
+      "nodeId": "arcane-lance-resdec",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-resexp",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-resexp-resenv",
+     "source": {
+      "nodeId": "arcane-lance-resexp",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-resenv",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-resflk-resenv",
+     "source": {
+      "nodeId": "arcane-lance-resflk",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-resenv",
+      "port": "b"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arcjag-arcglow",
+     "source": {
+      "nodeId": "arcane-lance-arcjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcglow",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arcglowmat-arcglow",
+     "source": {
+      "nodeId": "arcane-lance-arcglowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcglow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-residue-arcglow",
+     "source": {
+      "nodeId": "arcane-lance-residue",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcglow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arcglow-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-arcglow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 24
+    },
+    {
+     "id": "arcane-lance-e-resenv-arcglowlvl",
+     "source": {
+      "nodeId": "arcane-lance-resenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcglowlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arcglowlvl-arcglowmat",
+     "source": {
+      "nodeId": "arcane-lance-arcglowlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcglowmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arcjag-arcline",
+     "source": {
+      "nodeId": "arcane-lance-arcjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcline",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arclinemat-arcline",
+     "source": {
+      "nodeId": "arcane-lance-arclinemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcline",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-residue-arcline",
+     "source": {
+      "nodeId": "arcane-lance-residue",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arcline",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arcline-out-visual",
+     "source": {
+      "nodeId": "arcane-lance-arcline",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-visual",
+      "port": "in"
+     },
+     "order": 25
+    },
+    {
+     "id": "arcane-lance-e-resenv-arclinelvl",
+     "source": {
+      "nodeId": "arcane-lance-resenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arclinelvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-arclinelvl-arclinemat",
+     "source": {
+      "nodeId": "arcane-lance-arclinelvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "arcane-lance-arclinemat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-charge-out-charge-start",
+     "source": {
+      "nodeId": "arcane-lance-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-charge-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-beam-out-beam-start",
+     "source": {
+      "nodeId": "arcane-lance-beam",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-beam-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "arcane-lance-e-impact-out-impact-start",
+     "source": {
+      "nodeId": "arcane-lance-impact",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "arcane-lance-out-impact-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-arcane-lance-start-at",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 547,
+   "step": 1,
+   "section": "Arcane Lance",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-charge",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "arcane-lance-beam",
+     "parameter": "startTicks",
+     "offset": 40
+    },
+    {
+     "nodeId": "arcane-lance-impact",
+     "parameter": "startTicks",
+     "offset": 43
+    },
+    {
+     "nodeId": "arcane-lance-raywin",
+     "parameter": "startTicks",
+     "offset": 43
+    },
+    {
+     "nodeId": "arcane-lance-srclightwin",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "arcane-lance-residue",
+     "parameter": "startTicks",
+     "offset": 53
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-colour-shift",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Arcane Lance",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-gyro0mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-gyro1mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-gyro2mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-gyro3mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-tethermat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-beamhalomat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-beamoutermat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-beaminnermat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-beamcoremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-hx0glowmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-hx0linemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-hx1glowmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-hx1linemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-forkglowmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-forklinemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-wave0ribmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-wave1ribmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-wave2ribmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-rayglowmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-raylinemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-sparkmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-srclight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-hitlight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-arcglowmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arcane-lance-arclinemat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#1C8CFF"
+  },
+  {
+   "id": "ctl-arcane-lance-colour-main",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Bolt colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#1C8CFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#1C8CFF",
+    "alpha": 1
+   },
+   "section": "Arcane Lance",
+   "description": "Colour of just the bolt: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-gyro0mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-gyro1mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-gyro2mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-gyro3mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-tethermat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-beamhalomat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-beamoutermat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-beaminnermat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-beamcoremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-hx0glowmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-hx0linemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-hx1glowmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-hx1linemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-forkglowmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-forklinemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-wave0ribmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-wave1ribmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-wave2ribmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-rayglowmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-raylinemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-arcglowmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-arclinemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-colour-sparks",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#D8A8FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#D8A8FF",
+    "alpha": 1
+   },
+   "section": "Arcane Lance",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-motemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-sparkmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-colour-light",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FF5CE0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF5CE0",
+    "alpha": 1
+   },
+   "section": "Arcane Lance",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-srclight",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "arcane-lance-hitlight",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-turns",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Helix turns",
+   "type": "number",
+   "unit": "none",
+   "value": 7,
+   "default": 7,
+   "min": -16,
+   "max": 16,
+   "section": "Arcane Lance",
+   "description": "Arcane Lance: hx0.turns, hx1.turns",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-hx0",
+     "parameter": "turns"
+    },
+    {
+     "nodeId": "arcane-lance-hx1",
+     "parameter": "turns"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-width",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Lance width",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.035,
+   "default": 0.035,
+   "min": 0.001,
+   "max": 0.36842047091504593,
+   "section": "Arcane Lance",
+   "description": "Arcane Lance: beamcore.width, beaminner.width ×3.1429, beamouter.width ×9.7143, beamhalo.width ×27.1429",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-beamcore",
+     "parameter": "width"
+    },
+    {
+     "nodeId": "arcane-lance-beaminner",
+     "parameter": "width",
+     "scale": 3.1429
+    },
+    {
+     "nodeId": "arcane-lance-beamouter",
+     "parameter": "width",
+     "scale": 9.7143
+    },
+    {
+     "nodeId": "arcane-lance-beamhalo",
+     "parameter": "width",
+     "scale": 27.1429
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-forks",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Fork count",
+   "type": "integer",
+   "unit": "none",
+   "value": 10,
+   "default": 10,
+   "min": 0,
+   "max": 64,
+   "step": 1,
+   "section": "Arcane Lance",
+   "description": "Arcane Lance: forks.count",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-forks",
+     "parameter": "count"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-sparks",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Impact sparks",
+   "type": "integer",
+   "unit": "none",
+   "value": 110,
+   "default": 110,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Arcane Lance",
+   "description": "Arcane Lance: sparks.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-sparks",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-shock",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Shockwave size",
+   "type": "number",
+   "unit": "meter",
+   "value": 2.2,
+   "default": 2.2,
+   "min": 0.0013749484394335214,
+   "max": 39.28655614048873,
+   "section": "Arcane Lance",
+   "description": "Arcane Lance: wave0.radius, wave1.radius ×0.7273, wave2.radius ×1.2727",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-wave0",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "arcane-lance-wave1",
+     "parameter": "radius",
+     "scale": 0.7273
+    },
+    {
+     "nodeId": "arcane-lance-wave2",
+     "parameter": "radius",
+     "scale": 1.2727
+    }
+   ]
+  },
+  {
+   "id": "ctl-arcane-lance-light",
+   "scopeGraphId": "graph-arcane-lance",
+   "label": "Impact light",
+   "type": "number",
+   "unit": "linearGain",
+   "value": 70,
+   "default": 70,
+   "min": 0,
+   "max": 100,
+   "section": "Arcane Lance",
+   "description": "Arcane Lance: hitlight.intensity",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arcane-lance-hitlight",
+     "parameter": "intensity"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "arcane-lance-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "arcane-lance-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "arcane-lance-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "arcane-lance-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "arcane-lance-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "arcane-lance-sfx-2-fade": {
+      "x": 1300,
+      "y": 380
+     },
+     "arcane-lance-sfx-3": {
+      "x": 0,
+      "y": 550
+     },
+     "arcane-lance-sfx-3-fade": {
+      "x": 260,
+      "y": 550
+     },
+     "arcane-lance-sfx-4": {
+      "x": 520,
+      "y": 550
+     },
+     "arcane-lance-sfx-4-fade": {
+      "x": 780,
+      "y": 550
+     },
+     "arcane-lance": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-arcane-lance": {
+    "nodes": {
+     "arcane-lance-floor": {
+      "x": 0,
+      "y": 0
+     },
+     "arcane-lance-charge": {
+      "x": 260,
+      "y": 0
+     },
+     "arcane-lance-gyro0mat": {
+      "x": 520,
+      "y": 0
+     },
+     "arcane-lance-gyro0": {
+      "x": 780,
+      "y": 0
+     },
+     "arcane-lance-gyro1mat": {
+      "x": 1040,
+      "y": 0
+     },
+     "arcane-lance-gyro1": {
+      "x": 1300,
+      "y": 0
+     },
+     "arcane-lance-gyro2mat": {
+      "x": 0,
+      "y": 170
+     },
+     "arcane-lance-gyro2": {
+      "x": 260,
+      "y": 170
+     },
+     "arcane-lance-gyro3mat": {
+      "x": 520,
+      "y": 170
+     },
+     "arcane-lance-gyro3": {
+      "x": 780,
+      "y": 170
+     },
+     "arcane-lance-motes": {
+      "x": 1040,
+      "y": 170
+     },
+     "arcane-lance-moteip": {
+      "x": 1300,
+      "y": 170
+     },
+     "arcane-lance-pull": {
+      "x": 0,
+      "y": 340
+     },
+     "arcane-lance-motemat": {
+      "x": 260,
+      "y": 340
+     },
+     "arcane-lance-motetrail": {
+      "x": 520,
+      "y": 340
+     },
+     "arcane-lance-tethers": {
+      "x": 780,
+      "y": 340
+     },
+     "arcane-lance-tetherjag": {
+      "x": 1040,
+      "y": 340
+     },
+     "arcane-lance-tethermat": {
+      "x": 1300,
+      "y": 340
+     },
+     "arcane-lance-tether": {
+      "x": 0,
+      "y": 510
+     },
+     "arcane-lance-beam": {
+      "x": 260,
+      "y": 510
+     },
+     "arcane-lance-axis": {
+      "x": 520,
+      "y": 510
+     },
+     "arcane-lance-trunk": {
+      "x": 780,
+      "y": 510
+     },
+     "arcane-lance-shoot": {
+      "x": 1040,
+      "y": 510
+     },
+     "arcane-lance-trunkrev": {
+      "x": 1300,
+      "y": 510
+     },
+     "arcane-lance-axisrev": {
+      "x": 0,
+      "y": 680
+     },
+     "arcane-lance-beamclk": {
+      "x": 260,
+      "y": 680
+     },
+     "arcane-lance-beamdec": {
+      "x": 520,
+      "y": 680
+     },
+     "arcane-lance-beamexp": {
+      "x": 780,
+      "y": 680
+     },
+     "arcane-lance-beamflk": {
+      "x": 1040,
+      "y": 680
+     },
+     "arcane-lance-beamenv": {
+      "x": 1300,
+      "y": 680
+     },
+     "arcane-lance-beamhalomat": {
+      "x": 0,
+      "y": 850
+     },
+     "arcane-lance-beamhalo": {
+      "x": 260,
+      "y": 850
+     },
+     "arcane-lance-beamhalolvl": {
+      "x": 520,
+      "y": 850
+     },
+     "arcane-lance-beamoutermat": {
+      "x": 780,
+      "y": 850
+     },
+     "arcane-lance-beamouter": {
+      "x": 1040,
+      "y": 850
+     },
+     "arcane-lance-beamouterlvl": {
+      "x": 1300,
+      "y": 850
+     },
+     "arcane-lance-beaminnermat": {
+      "x": 0,
+      "y": 1020
+     },
+     "arcane-lance-beaminner": {
+      "x": 260,
+      "y": 1020
+     },
+     "arcane-lance-beaminnerlvl": {
+      "x": 520,
+      "y": 1020
+     },
+     "arcane-lance-beamcoremat": {
+      "x": 780,
+      "y": 1020
+     },
+     "arcane-lance-beamcore": {
+      "x": 1040,
+      "y": 1020
+     },
+     "arcane-lance-beamcorelvl": {
+      "x": 1300,
+      "y": 1020
+     },
+     "arcane-lance-hx0": {
+      "x": 0,
+      "y": 1190
+     },
+     "arcane-lance-hx0rev": {
+      "x": 260,
+      "y": 1190
+     },
+     "arcane-lance-hx0glowmat": {
+      "x": 520,
+      "y": 1190
+     },
+     "arcane-lance-hx0glow": {
+      "x": 780,
+      "y": 1190
+     },
+     "arcane-lance-hx0glowlvl": {
+      "x": 1040,
+      "y": 1190
+     },
+     "arcane-lance-hx0linemat": {
+      "x": 1300,
+      "y": 1190
+     },
+     "arcane-lance-hx0line": {
+      "x": 0,
+      "y": 1360
+     },
+     "arcane-lance-hx0linelvl": {
+      "x": 260,
+      "y": 1360
+     },
+     "arcane-lance-hx1": {
+      "x": 520,
+      "y": 1360
+     },
+     "arcane-lance-hx1rev": {
+      "x": 780,
+      "y": 1360
+     },
+     "arcane-lance-hx1glowmat": {
+      "x": 1040,
+      "y": 1360
+     },
+     "arcane-lance-hx1glow": {
+      "x": 1300,
+      "y": 1360
+     },
+     "arcane-lance-hx1glowlvl": {
+      "x": 0,
+      "y": 1530
+     },
+     "arcane-lance-hx1linemat": {
+      "x": 260,
+      "y": 1530
+     },
+     "arcane-lance-hx1line": {
+      "x": 520,
+      "y": 1530
+     },
+     "arcane-lance-hx1linelvl": {
+      "x": 780,
+      "y": 1530
+     },
+     "arcane-lance-forks": {
+      "x": 1040,
+      "y": 1530
+     },
+     "arcane-lance-forkjag": {
+      "x": 1300,
+      "y": 1530
+     },
+     "arcane-lance-forkrev": {
+      "x": 0,
+      "y": 1700
+     },
+     "arcane-lance-forkglowmat": {
+      "x": 260,
+      "y": 1700
+     },
+     "arcane-lance-forkglow": {
+      "x": 520,
+      "y": 1700
+     },
+     "arcane-lance-forkglowlvl": {
+      "x": 780,
+      "y": 1700
+     },
+     "arcane-lance-forklinemat": {
+      "x": 1040,
+      "y": 1700
+     },
+     "arcane-lance-forkline": {
+      "x": 1300,
+      "y": 1700
+     },
+     "arcane-lance-forklinelvl": {
+      "x": 0,
+      "y": 1870
+     },
+     "arcane-lance-impact": {
+      "x": 260,
+      "y": 1870
+     },
+     "arcane-lance-wave0": {
+      "x": 520,
+      "y": 1870
+     },
+     "arcane-lance-wave0r": {
+      "x": 780,
+      "y": 1870
+     },
+     "arcane-lance-wave0a": {
+      "x": 1040,
+      "y": 1870
+     },
+     "arcane-lance-wave0ribmat": {
+      "x": 1300,
+      "y": 1870
+     },
+     "arcane-lance-wave0rib": {
+      "x": 0,
+      "y": 2040
+     },
+     "arcane-lance-wave1": {
+      "x": 260,
+      "y": 2040
+     },
+     "arcane-lance-wave1r": {
+      "x": 520,
+      "y": 2040
+     },
+     "arcane-lance-wave1a": {
+      "x": 780,
+      "y": 2040
+     },
+     "arcane-lance-wave1ribmat": {
+      "x": 1040,
+      "y": 2040
+     },
+     "arcane-lance-wave1rib": {
+      "x": 1300,
+      "y": 2040
+     },
+     "arcane-lance-wave2": {
+      "x": 0,
+      "y": 2210
+     },
+     "arcane-lance-wave2r": {
+      "x": 260,
+      "y": 2210
+     },
+     "arcane-lance-wave2a": {
+      "x": 520,
+      "y": 2210
+     },
+     "arcane-lance-wave2ribmat": {
+      "x": 780,
+      "y": 2210
+     },
+     "arcane-lance-wave2rib": {
+      "x": 1040,
+      "y": 2210
+     },
+     "arcane-lance-raywin": {
+      "x": 1300,
+      "y": 2210
+     },
+     "arcane-lance-rays": {
+      "x": 0,
+      "y": 2380
+     },
+     "arcane-lance-rayjag": {
+      "x": 260,
+      "y": 2380
+     },
+     "arcane-lance-rayclk": {
+      "x": 520,
+      "y": 2380
+     },
+     "arcane-lance-raydec": {
+      "x": 780,
+      "y": 2380
+     },
+     "arcane-lance-rayexp": {
+      "x": 1040,
+      "y": 2380
+     },
+     "arcane-lance-rayflk": {
+      "x": 1300,
+      "y": 2380
+     },
+     "arcane-lance-rayenv": {
+      "x": 0,
+      "y": 2550
+     },
+     "arcane-lance-rayglowmat": {
+      "x": 260,
+      "y": 2550
+     },
+     "arcane-lance-rayglow": {
+      "x": 520,
+      "y": 2550
+     },
+     "arcane-lance-rayglowlvl": {
+      "x": 780,
+      "y": 2550
+     },
+     "arcane-lance-raylinemat": {
+      "x": 1040,
+      "y": 2550
+     },
+     "arcane-lance-rayline": {
+      "x": 1300,
+      "y": 2550
+     },
+     "arcane-lance-raylinelvl": {
+      "x": 0,
+      "y": 2720
+     },
+     "arcane-lance-sparks": {
+      "x": 260,
+      "y": 2720
+     },
+     "arcane-lance-sparkip": {
+      "x": 520,
+      "y": 2720
+     },
+     "arcane-lance-sparkg": {
+      "x": 780,
+      "y": 2720
+     },
+     "arcane-lance-sparkdrag": {
+      "x": 1040,
+      "y": 2720
+     },
+     "arcane-lance-sparkfloor": {
+      "x": 1300,
+      "y": 2720
+     },
+     "arcane-lance-sparkmat": {
+      "x": 0,
+      "y": 2890
+     },
+     "arcane-lance-sparktrail": {
+      "x": 260,
+      "y": 2890
+     },
+     "arcane-lance-srclightwin": {
+      "x": 520,
+      "y": 2890
+     },
+     "arcane-lance-srclight": {
+      "x": 780,
+      "y": 2890
+     },
+     "arcane-lance-hitlight": {
+      "x": 1040,
+      "y": 2890
+     },
+     "arcane-lance-flash": {
+      "x": 1300,
+      "y": 2890
+     },
+     "arcane-lance-shake": {
+      "x": 0,
+      "y": 3060
+     },
+     "arcane-lance-residue": {
+      "x": 260,
+      "y": 3060
+     },
+     "arcane-lance-arcs": {
+      "x": 520,
+      "y": 3060
+     },
+     "arcane-lance-arcjag": {
+      "x": 780,
+      "y": 3060
+     },
+     "arcane-lance-resclk": {
+      "x": 1040,
+      "y": 3060
+     },
+     "arcane-lance-resdec": {
+      "x": 1300,
+      "y": 3060
+     },
+     "arcane-lance-resexp": {
+      "x": 0,
+      "y": 3230
+     },
+     "arcane-lance-resflk": {
+      "x": 260,
+      "y": 3230
+     },
+     "arcane-lance-resenv": {
+      "x": 520,
+      "y": 3230
+     },
+     "arcane-lance-arcglowmat": {
+      "x": 780,
+      "y": 3230
+     },
+     "arcane-lance-arcglow": {
+      "x": 1040,
+      "y": 3230
+     },
+     "arcane-lance-arcglowlvl": {
+      "x": 1300,
+      "y": 3230
+     },
+     "arcane-lance-arclinemat": {
+      "x": 0,
+      "y": 3400
+     },
+     "arcane-lance-arcline": {
+      "x": 260,
+      "y": 3400
+     },
+     "arcane-lance-arclinelvl": {
+      "x": 520,
+      "y": 3400
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

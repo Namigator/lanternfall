@@ -1,0 +1,2521 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-bellSkin",
+ "name": "Lanternfall: bellSkin",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1.4,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0.9,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 193,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "light-blessing-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Light: blessing: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "light-blessing-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Light: blessing: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "light-blessing-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: blessing: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "heal-2",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.6,
+      "pitchRatio": 0.95,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-blessing-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Light: blessing: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.72,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "light-blessing-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: blessing: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "bell-5",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.8,
+      "pitchRatio": 0.9,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-blessing-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: blessing: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "bell-4",
+      "offsetTicks": 8,
+      "durationTicks": 80,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-blessing-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: blessing: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "magic-1",
+      "offsetTicks": 0,
+      "durationTicks": 90,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-blessing-sfx-4-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Light: blessing: sfx-4-fade",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-sfx-4-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.22,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "light-blessing",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Light: blessing",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing",
+     "params": {
+      "graphId": "graph-light-blessing"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "light-blessing-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "light-blessing-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "light-blessing-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-sfx-2-sfx-mix",
+     "source": {
+      "nodeId": "light-blessing-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "light-blessing-e-sfx-3-sfx-mix",
+     "source": {
+      "nodeId": "light-blessing-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "light-blessing-e-sfx-4-sfx-4-fade",
+     "source": {
+      "nodeId": "light-blessing-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-4-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-sfx-4-fade-sfx-mix",
+     "source": {
+      "nodeId": "light-blessing-sfx-4-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "light-blessing-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "light-blessing-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "light-blessing-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-group-visual",
+     "source": {
+      "nodeId": "light-blessing",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-group-charge-start",
+     "source": {
+      "nodeId": "light-blessing",
+      "port": "charge-start"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-group-pulse-start",
+     "source": {
+      "nodeId": "light-blessing",
+      "port": "pulse-start"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-group-pulse-start-2",
+     "source": {
+      "nodeId": "light-blessing",
+      "port": "pulse-start"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-group-pulse-start-3",
+     "source": {
+      "nodeId": "light-blessing",
+      "port": "pulse-start"
+     },
+     "target": {
+      "nodeId": "light-blessing-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-light-blessing",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "charge-start",
+     "label": "Charge-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "pulse-start",
+     "label": "Pulse-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "light-blessing-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "light-blessing-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "light-blessing-charge",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: blessing: charge",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-charge",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 36,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-blessing-pulse",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: blessing: pulse",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-pulse",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 54,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-blessing-gather",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Light: blessing: gather",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-gather",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.6,
+      "burst": 24,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0.1,
+      "lifetimeMin": 0.6,
+      "lifetimeMax": 0.6
+     }
+    },
+    {
+     "id": "light-blessing-gatherip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Light: blessing: gatherip",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-gatherip",
+     "params": {
+      "sizeMin": 0.04,
+      "sizeMax": 0.07
+     }
+    },
+    {
+     "id": "light-blessing-gatherpull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Light: blessing: gatherpull",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-gatherpull",
+     "params": {
+      "acceleration": 9,
+      "softRadius": 0.15,
+      "killRadius": 0.06
+     }
+    },
+    {
+     "id": "light-blessing-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: blessing: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-motemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-blessing-gatherbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Light: blessing: gatherbb",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-gatherbb",
+     "params": {}
+    },
+    {
+     "id": "light-blessing-chargemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: blessing: chargemat",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-chargemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF4DC",
+       "alpha": 1
+      },
+      "emission": 1,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-blessing-chargecore",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: blessing: chargecore",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-chargecore",
+     "params": {
+      "size": 0.3,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 1,
+         "y": 0.9
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-blessing-coremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: blessing: coremat",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-coremat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFFFFF",
+       "alpha": 1
+      },
+      "emission": 1.5,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-blessing-core",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: blessing: core",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-core",
+     "params": {
+      "size": 0.4,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.06,
+         "y": 0.8
+        },
+        {
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0.3
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.06,
+         "y": 0.9
+        },
+        {
+         "x": 0.5,
+         "y": 0.4
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-blessing-halomat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: blessing: halomat",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-halomat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "opacity": 0.35,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-blessing-halo",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: blessing: halo",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-halo",
+     "params": {
+      "size": 3,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.4
+        },
+        {
+         "x": 0.06,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1.2
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.9
+        },
+        {
+         "x": 0.2,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-blessing-rays",
+     "type": "RadialPath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: rays",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-rays",
+     "params": {
+      "mode": "sphere",
+      "count": 14,
+      "lengthMin": 0.8,
+      "lengthMax": 1.8,
+      "coneAngle": 0.52
+     }
+    },
+    {
+     "id": "light-blessing-raywin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: blessing: raywin",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-raywin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 32,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-blessing-rayclock",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Light: blessing: rayclock",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-rayclock",
+     "params": {}
+    },
+    {
+     "id": "light-blessing-rayshoot",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: rayshoot",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-rayshoot",
+     "params": {
+      "operation": "multiply",
+      "b": 8,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-blessing-rayreveal",
+     "type": "RevealPath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: rayreveal",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-rayreveal",
+     "params": {}
+    },
+    {
+     "id": "light-blessing-raydim",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: raydim",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-raydim",
+     "params": {
+      "operation": "multiply",
+      "b": -0.9,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-blessing-rayfade",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: rayfade",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-rayfade",
+     "params": {
+      "operation": "add",
+      "b": 0.9,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-blessing-raymat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: blessing: raymat",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-raymat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF0CC",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-blessing-raysrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: blessing: raysrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-raysrib",
+     "params": {
+      "width": 0.04,
+      "endFade": 0.25,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.25
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-blessing-ringwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: blessing: ringwin",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-ringwin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 26,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-blessing-ringclock",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Light: blessing: ringclock",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-ringclock",
+     "params": {}
+    },
+    {
+     "id": "light-blessing-ringsize",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: ringsize",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-ringsize",
+     "params": {
+      "operation": "max",
+      "b": 0.1,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-blessing-ringdim",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: ringdim",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-ringdim",
+     "params": {
+      "operation": "multiply",
+      "b": -0.6,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-blessing-ringfade",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: ringfade",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-ringfade",
+     "params": {
+      "operation": "add",
+      "b": 0.6,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-blessing-ringmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: blessing: ringmat",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-ringmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      },
+      "emission": 0.2,
+      "recolorFrom": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-blessing-floor",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Light: blessing: floor",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-floor",
+     "params": {
+      "offset": [
+       0,
+       -0.97,
+       0
+      ]
+     }
+    },
+    {
+     "id": "light-blessing-haloring",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: haloring",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-haloring",
+     "params": {
+      "radius": 2,
+      "samples": 96,
+      "orientation": [
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "id": "light-blessing-haloringrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: blessing: haloringrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-haloringrib",
+     "params": {
+      "width": 0.02,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "light-blessing-groundring",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Light: blessing: groundring",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-groundring",
+     "params": {
+      "radius": 2,
+      "samples": 96,
+      "orientation": [
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "id": "light-blessing-groundringrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: blessing: groundringrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-groundringrib",
+     "params": {
+      "width": 0.02,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "light-blessing-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Light: blessing: motes",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.2,
+      "burst": 90,
+      "rate": 0,
+      "speedMin": 0.3,
+      "speedMax": 1,
+      "lifetimeMin": 1.4,
+      "lifetimeMax": 2.6
+     }
+    },
+    {
+     "id": "light-blessing-moteip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Light: blessing: moteip",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-moteip",
+     "params": {
+      "sizeMin": 0.03,
+      "sizeMax": 0.06
+     }
+    },
+    {
+     "id": "light-blessing-motedrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Light: blessing: motedrag",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-motedrag",
+     "params": {
+      "coefficient": 0.5
+     }
+    },
+    {
+     "id": "light-blessing-motebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Light: blessing: motebb",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-motebb",
+     "params": {
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.7,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-blessing-lightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: blessing: lightwin",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-lightwin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 40,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-blessing-lamp",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Light: blessing: lamp",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-lamp",
+     "params": {
+      "color": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      },
+      "intensity": 30,
+      "range": 6,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.15,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-blessing-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "light-blessing-out-charge-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: charge-start",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-out-charge-start",
+     "params": {
+      "portId": "charge-start"
+     }
+    },
+    {
+     "id": "light-blessing-out-pulse-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: pulse-start",
+     "enabled": true,
+     "randomStreamId": "rs-light-blessing-out-pulse-start",
+     "params": {
+      "portId": "pulse-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "light-blessing-e-node-target-gather",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-gather",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-charge-gather",
+     "source": {
+      "nodeId": "light-blessing-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-blessing-gather",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-gather-gatherip",
+     "source": {
+      "nodeId": "light-blessing-gather",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-blessing-gatherip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-gatherip-gatherpull",
+     "source": {
+      "nodeId": "light-blessing-gatherip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-blessing-gatherpull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-node-target-gatherpull",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-gatherpull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-gatherpull-gatherbb",
+     "source": {
+      "nodeId": "light-blessing-gatherpull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-blessing-gatherbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-motemat-gatherbb",
+     "source": {
+      "nodeId": "light-blessing-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-blessing-gatherbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-gatherbb-out-visual",
+     "source": {
+      "nodeId": "light-blessing-gatherbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-node-target-chargecore",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-chargecore",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-chargemat-chargecore",
+     "source": {
+      "nodeId": "light-blessing-chargemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-blessing-chargecore",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-charge-chargecore",
+     "source": {
+      "nodeId": "light-blessing-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-chargecore",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-chargecore-out-visual",
+     "source": {
+      "nodeId": "light-blessing-chargecore",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "light-blessing-e-node-target-core",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-coremat-core",
+     "source": {
+      "nodeId": "light-blessing-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-blessing-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-pulse-core",
+     "source": {
+      "nodeId": "light-blessing-pulse",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-core-out-visual",
+     "source": {
+      "nodeId": "light-blessing-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "light-blessing-e-node-target-halo",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-halo",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-halomat-halo",
+     "source": {
+      "nodeId": "light-blessing-halomat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-blessing-halo",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-pulse-halo",
+     "source": {
+      "nodeId": "light-blessing-pulse",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-halo",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-halo-out-visual",
+     "source": {
+      "nodeId": "light-blessing-halo",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "light-blessing-e-raywin-rayclock",
+     "source": {
+      "nodeId": "light-blessing-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-rayclock",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-node-target-rays",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-rays",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-rayclock-rayshoot",
+     "source": {
+      "nodeId": "light-blessing-rayclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-blessing-rayshoot",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-rays-rayreveal",
+     "source": {
+      "nodeId": "light-blessing-rays",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-blessing-rayreveal",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-rayshoot-rayreveal",
+     "source": {
+      "nodeId": "light-blessing-rayshoot",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-blessing-rayreveal",
+      "port": "fraction"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-rayclock-raydim",
+     "source": {
+      "nodeId": "light-blessing-rayclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-blessing-raydim",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-raydim-rayfade",
+     "source": {
+      "nodeId": "light-blessing-raydim",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-blessing-rayfade",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-rayfade-raymat",
+     "source": {
+      "nodeId": "light-blessing-rayfade",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-blessing-raymat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-rayreveal-raysrib",
+     "source": {
+      "nodeId": "light-blessing-rayreveal",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-blessing-raysrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-raymat-raysrib",
+     "source": {
+      "nodeId": "light-blessing-raymat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-blessing-raysrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-raywin-raysrib",
+     "source": {
+      "nodeId": "light-blessing-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-raysrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-raysrib-out-visual",
+     "source": {
+      "nodeId": "light-blessing-raysrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "light-blessing-e-ringwin-ringclock",
+     "source": {
+      "nodeId": "light-blessing-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-ringclock",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringclock-ringsize",
+     "source": {
+      "nodeId": "light-blessing-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-blessing-ringsize",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringclock-ringdim",
+     "source": {
+      "nodeId": "light-blessing-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-blessing-ringdim",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringdim-ringfade",
+     "source": {
+      "nodeId": "light-blessing-ringdim",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-blessing-ringfade",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringfade-ringmat",
+     "source": {
+      "nodeId": "light-blessing-ringfade",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-blessing-ringmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-node-target-floor",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-floor",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-node-target-haloring",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-haloring",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringsize-haloring",
+     "source": {
+      "nodeId": "light-blessing-ringsize",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-blessing-haloring",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-haloring-haloringrib",
+     "source": {
+      "nodeId": "light-blessing-haloring",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-blessing-haloringrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringmat-haloringrib",
+     "source": {
+      "nodeId": "light-blessing-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-blessing-haloringrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringwin-haloringrib",
+     "source": {
+      "nodeId": "light-blessing-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-haloringrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-haloringrib-out-visual",
+     "source": {
+      "nodeId": "light-blessing-haloringrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "light-blessing-e-floor-groundring",
+     "source": {
+      "nodeId": "light-blessing-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-groundring",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringsize-groundring",
+     "source": {
+      "nodeId": "light-blessing-ringsize",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-blessing-groundring",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-groundring-groundringrib",
+     "source": {
+      "nodeId": "light-blessing-groundring",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-blessing-groundringrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringmat-groundringrib",
+     "source": {
+      "nodeId": "light-blessing-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-blessing-groundringrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-ringwin-groundringrib",
+     "source": {
+      "nodeId": "light-blessing-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-groundringrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-groundringrib-out-visual",
+     "source": {
+      "nodeId": "light-blessing-groundringrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "light-blessing-e-node-target-motes",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-pulse-motes",
+     "source": {
+      "nodeId": "light-blessing-pulse",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-blessing-motes",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-motes-moteip",
+     "source": {
+      "nodeId": "light-blessing-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-blessing-moteip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-moteip-motedrag",
+     "source": {
+      "nodeId": "light-blessing-moteip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-blessing-motedrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-motedrag-motebb",
+     "source": {
+      "nodeId": "light-blessing-motedrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-blessing-motebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-motemat-motebb",
+     "source": {
+      "nodeId": "light-blessing-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-blessing-motebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-motebb-out-visual",
+     "source": {
+      "nodeId": "light-blessing-motebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "light-blessing-e-node-target-lamp",
+     "source": {
+      "nodeId": "light-blessing-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-blessing-lamp",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-lightwin-lamp",
+     "source": {
+      "nodeId": "light-blessing-lightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-blessing-lamp",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-lamp-out-visual",
+     "source": {
+      "nodeId": "light-blessing-lamp",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-visual",
+      "port": "in"
+     },
+     "order": 8
+    },
+    {
+     "id": "light-blessing-e-charge-out-charge-start",
+     "source": {
+      "nodeId": "light-blessing-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-charge-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-blessing-e-pulse-out-pulse-start",
+     "source": {
+      "nodeId": "light-blessing-pulse",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-blessing-out-pulse-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-light-blessing-start-at",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 564,
+   "step": 1,
+   "section": "Light: blessing",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-charge",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "light-blessing-pulse",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-blessing-raywin",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-blessing-ringwin",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-blessing-lightwin",
+     "parameter": "startTicks",
+     "offset": 36
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-colour-shift",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": -12,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Light: blessing",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-blessing-chargemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-blessing-coremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-blessing-halomat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-blessing-raymat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-blessing-ringmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-blessing-lamp",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FFD890"
+  },
+  {
+   "id": "ctl-light-blessing-colour-main",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Rays colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFD890",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFD890",
+    "alpha": 1
+   },
+   "section": "Light: blessing",
+   "description": "Colour of just the rays: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-chargemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-blessing-coremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-blessing-halomat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-blessing-raymat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-colour-sparks",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFF1D0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFF1D0",
+    "alpha": 1
+   },
+   "section": "Light: blessing",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-motemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-colour-flash",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFE2A8",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFE2A8",
+    "alpha": 1
+   },
+   "section": "Light: blessing",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-ringmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-colour-light",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFD9A0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFD9A0",
+    "alpha": 1
+   },
+   "section": "Light: blessing",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-lamp",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-rays",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Ray count",
+   "type": "integer",
+   "unit": "none",
+   "value": 14,
+   "default": 14,
+   "min": 1,
+   "max": 128,
+   "step": 1,
+   "section": "Light: blessing",
+   "description": "Light: blessing: rays.count",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-rays",
+     "parameter": "count"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-length",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Ray length",
+   "type": "number",
+   "unit": "meter",
+   "value": 1.8,
+   "default": 1.8,
+   "min": 0.0022727272727272726,
+   "max": 50,
+   "section": "Light: blessing",
+   "description": "Light: blessing: rays.lengthMax, rays.lengthMin ×0.44",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-rays",
+     "parameter": "lengthMax"
+    },
+    {
+     "nodeId": "light-blessing-rays",
+     "parameter": "lengthMin",
+     "scale": 0.44
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-pulse",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Pulse size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.4,
+   "default": 0.4,
+   "min": 0.001,
+   "max": 20,
+   "section": "Light: blessing",
+   "description": "Light: blessing: core.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-core",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-halo",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Halo softness",
+   "type": "number",
+   "unit": "meter",
+   "value": 3,
+   "default": 3,
+   "min": 0.001,
+   "max": 20,
+   "section": "Light: blessing",
+   "description": "Light: blessing: halo.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-halo",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-motes",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Mote amount",
+   "type": "integer",
+   "unit": "none",
+   "value": 90,
+   "default": 90,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Light: blessing",
+   "description": "Light: blessing: motes.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-motes",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-blessing-light",
+   "scopeGraphId": "graph-light-blessing",
+   "label": "Brightness",
+   "type": "number",
+   "unit": "linearGain",
+   "value": 30,
+   "default": 30,
+   "min": 0,
+   "max": 100,
+   "section": "Light: blessing",
+   "description": "Light: blessing: lamp.intensity",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-blessing-lamp",
+     "parameter": "intensity"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "light-blessing-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "light-blessing-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "light-blessing-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "light-blessing-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "light-blessing-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "light-blessing-sfx-3": {
+      "x": 1300,
+      "y": 380
+     },
+     "light-blessing-sfx-4": {
+      "x": 0,
+      "y": 550
+     },
+     "light-blessing-sfx-4-fade": {
+      "x": 260,
+      "y": 550
+     },
+     "light-blessing": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-light-blessing": {
+    "nodes": {
+     "light-blessing-charge": {
+      "x": 0,
+      "y": 0
+     },
+     "light-blessing-pulse": {
+      "x": 260,
+      "y": 0
+     },
+     "light-blessing-gather": {
+      "x": 520,
+      "y": 0
+     },
+     "light-blessing-gatherip": {
+      "x": 780,
+      "y": 0
+     },
+     "light-blessing-gatherpull": {
+      "x": 1040,
+      "y": 0
+     },
+     "light-blessing-motemat": {
+      "x": 1300,
+      "y": 0
+     },
+     "light-blessing-gatherbb": {
+      "x": 0,
+      "y": 170
+     },
+     "light-blessing-chargemat": {
+      "x": 260,
+      "y": 170
+     },
+     "light-blessing-chargecore": {
+      "x": 520,
+      "y": 170
+     },
+     "light-blessing-coremat": {
+      "x": 780,
+      "y": 170
+     },
+     "light-blessing-core": {
+      "x": 1040,
+      "y": 170
+     },
+     "light-blessing-halomat": {
+      "x": 1300,
+      "y": 170
+     },
+     "light-blessing-halo": {
+      "x": 0,
+      "y": 340
+     },
+     "light-blessing-rays": {
+      "x": 260,
+      "y": 340
+     },
+     "light-blessing-raywin": {
+      "x": 520,
+      "y": 340
+     },
+     "light-blessing-rayclock": {
+      "x": 780,
+      "y": 340
+     },
+     "light-blessing-rayshoot": {
+      "x": 1040,
+      "y": 340
+     },
+     "light-blessing-rayreveal": {
+      "x": 1300,
+      "y": 340
+     },
+     "light-blessing-raydim": {
+      "x": 0,
+      "y": 510
+     },
+     "light-blessing-rayfade": {
+      "x": 260,
+      "y": 510
+     },
+     "light-blessing-raymat": {
+      "x": 520,
+      "y": 510
+     },
+     "light-blessing-raysrib": {
+      "x": 780,
+      "y": 510
+     },
+     "light-blessing-ringwin": {
+      "x": 1040,
+      "y": 510
+     },
+     "light-blessing-ringclock": {
+      "x": 1300,
+      "y": 510
+     },
+     "light-blessing-ringsize": {
+      "x": 0,
+      "y": 680
+     },
+     "light-blessing-ringdim": {
+      "x": 260,
+      "y": 680
+     },
+     "light-blessing-ringfade": {
+      "x": 520,
+      "y": 680
+     },
+     "light-blessing-ringmat": {
+      "x": 780,
+      "y": 680
+     },
+     "light-blessing-floor": {
+      "x": 1040,
+      "y": 680
+     },
+     "light-blessing-haloring": {
+      "x": 1300,
+      "y": 680
+     },
+     "light-blessing-haloringrib": {
+      "x": 0,
+      "y": 850
+     },
+     "light-blessing-groundring": {
+      "x": 260,
+      "y": 850
+     },
+     "light-blessing-groundringrib": {
+      "x": 520,
+      "y": 850
+     },
+     "light-blessing-motes": {
+      "x": 780,
+      "y": 850
+     },
+     "light-blessing-moteip": {
+      "x": 1040,
+      "y": 850
+     },
+     "light-blessing-motedrag": {
+      "x": 1300,
+      "y": 850
+     },
+     "light-blessing-motebb": {
+      "x": 0,
+      "y": 1020
+     },
+     "light-blessing-lightwin": {
+      "x": 260,
+      "y": 1020
+     },
+     "light-blessing-lamp": {
+      "x": 520,
+      "y": 1020
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

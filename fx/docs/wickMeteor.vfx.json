@@ -1,0 +1,2973 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-wickMeteor",
+ "name": "Lanternfall: wickMeteor",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    -4,
+    10,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0.2,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 126,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "fireball-sim-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "fireball-sim-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "fireball-sim-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "fire-whoosh-1",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "fireball-sim-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.72,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "fireball-sim-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "fireball-pass-1",
+      "offsetTicks": 4,
+      "durationTicks": 90,
+      "gain": 0.9,
+      "pitchRatio": 0.95,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "fireball-sim-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.22,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "fireball-sim-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "fire-blast-1",
+      "offsetTicks": 0,
+      "durationTicks": 150,
+      "gain": 1.1,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "fireball-sim-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-3-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 2.2199999999999998,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "fireball-sim-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "fire-crackle-1",
+      "offsetTicks": 6,
+      "durationTicks": 70,
+      "gain": 0.4,
+      "pitchRatio": 1,
+      "sampleLoop": true
+     }
+    },
+    {
+     "id": "fireball-sim-sfx-4-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sfx-4-fade",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sfx-4-fade",
+     "params": {
+      "attack": 0.03,
+      "hold": 0.8866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "fireball-sim",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim",
+     "params": {
+      "graphId": "graph-fireball-sim"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "fireball-sim-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "fireball-sim-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "fireball-sim-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "fireball-sim-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "fireball-sim-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "fireball-sim-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "fireball-sim-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "fireball-sim-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "fireball-sim-e-sfx-4-sfx-4-fade",
+     "source": {
+      "nodeId": "fireball-sim-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-4-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-sfx-4-fade-sfx-mix",
+     "source": {
+      "nodeId": "fireball-sim-sfx-4-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "fireball-sim-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "fireball-sim-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "fireball-sim-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-group-visual",
+     "source": {
+      "nodeId": "fireball-sim",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-group-flight-start",
+     "source": {
+      "nodeId": "fireball-sim",
+      "port": "flight-start"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-group-flight-start-2",
+     "source": {
+      "nodeId": "fireball-sim",
+      "port": "flight-start"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-group-impactwin-start",
+     "source": {
+      "nodeId": "fireball-sim",
+      "port": "impactwin-start"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-group-impactwin-start-2",
+     "source": {
+      "nodeId": "fireball-sim",
+      "port": "impactwin-start"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fireball-sim",
+      "port": "source"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fireball-sim",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-fireball-sim",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    },
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "flight-start",
+     "label": "Flight-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "impactwin-start",
+     "label": "Impactwin-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "fireball-sim-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "fireball-sim-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "fireball-sim-arc",
+     "type": "BezierPath",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: arc",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-arc",
+     "params": {
+      "startHandle": [
+       1.5,
+       1.6,
+       0
+      ],
+      "endHandle": [
+       -1,
+       1.2,
+       0
+      ],
+      "samples": 48,
+      "turnWithTarget": true
+     }
+    },
+    {
+     "id": "fireball-sim-flight",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: flight",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-flight",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 42,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "fireball-sim-ball",
+     "type": "PathFollower",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: ball",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-ball",
+     "params": {
+      "durationTicks": 40,
+      "easing": "linear"
+     }
+    },
+    {
+     "id": "fireball-sim-coremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: coremat",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-coremat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "variant": 1,
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFC070",
+       "alpha": 1
+      },
+      "emission": 0.7,
+      "recolorFrom": {
+       "srgb": "#FF2407",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF2407",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-core",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: core",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-core",
+     "params": {
+      "size": 0.45,
+      "spin": 6
+     }
+    },
+    {
+     "id": "fireball-sim-trailem",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: trailem",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-trailem",
+     "params": {
+      "shape": "cone",
+      "radius": 0.28,
+      "rate": 650,
+      "burst": 0,
+      "speedMin": 1,
+      "speedMax": 2.5,
+      "lifetimeMin": 0.18,
+      "lifetimeMax": 0.35,
+      "coneAngle": 0.15,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "axisMode": "motionBackward"
+     }
+    },
+    {
+     "id": "fireball-sim-trailip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: trailip",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-trailip",
+     "params": {
+      "sizeMin": 0.12,
+      "sizeMax": 0.22,
+      "rotationMin": 0,
+      "rotationMax": 0,
+      "angularVelocityMin": 0,
+      "angularVelocityMax": 0
+     }
+    },
+    {
+     "id": "fireball-sim-lift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: lift",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-lift",
+     "params": {
+      "acceleration": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "fireball-sim-turb",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: turb",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-turb",
+     "params": {
+      "amplitude": 0.9,
+      "frequency": 1.2,
+      "evolution": 1.5
+     }
+    },
+    {
+     "id": "fireball-sim-flamemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: flamemat",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-flamemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "flame-tongue-a",
+      "blend": "additive",
+      "opacity": 0.22,
+      "recolorFrom": {
+       "srgb": "#FF2407",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF2407",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-flames",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: flames",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-flames",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1.1
+        },
+        {
+         "x": 0.3,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.35
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFD880",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.15,
+         "color": {
+          "srgb": "#FFA030",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.4,
+         "color": {
+          "srgb": "#F05A10",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.75,
+         "color": {
+          "srgb": "#A01810",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#4A0610",
+          "alpha": 1
+         }
+        }
+       ]
+      },
+      "alignment": "velocity",
+      "stretchRatio": 5,
+      "pivot": 0
+     }
+    },
+    {
+     "id": "fireball-sim-balllight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: balllight",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-balllight",
+     "params": {
+      "color": {
+       "srgb": "#FF9040",
+       "alpha": 1
+      },
+      "intensity": 12,
+      "range": 5,
+      "flicker": 0.3,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FF9040",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF9040",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-boom",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: boom",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-boom",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.1,
+      "burst": 120,
+      "rate": 0,
+      "speedMin": 2,
+      "speedMax": 7,
+      "lifetimeMin": 0.4,
+      "lifetimeMax": 1,
+      "useEventPosition": true
+     }
+    },
+    {
+     "id": "fireball-sim-boomip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: boomip",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-boomip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.04,
+      "rotationMin": 0,
+      "rotationMax": 0,
+      "angularVelocityMin": 0,
+      "angularVelocityMax": 0
+     }
+    },
+    {
+     "id": "fireball-sim-boomgrav",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: boomgrav",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-boomgrav",
+     "params": {}
+    },
+    {
+     "id": "fireball-sim-boomdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: boomdrag",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-boomdrag",
+     "params": {
+      "coefficient": 1.2
+     }
+    },
+    {
+     "id": "fireball-sim-boomground",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: boomground",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-boomground",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.3,
+      "friction": 0.5
+     }
+    },
+    {
+     "id": "fireball-sim-sparkmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sparkmat",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sparkmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "spark-streak",
+      "blend": "additive",
+      "recolorFrom": {
+       "srgb": "#FF7020",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF7020",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-sparks",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: sparks",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-sparks",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 5,
+      "pivot": 0.8,
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.5,
+         "color": {
+          "srgb": "#FFA040",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#A02000",
+          "alpha": 0
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-impactwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: impactwin",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-impactwin",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 30,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "fireball-sim-flash",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: flash",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-flash",
+     "params": {
+      "size": 3,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.3
+        },
+        {
+         "x": 0.2,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1.3
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverWindow": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.3,
+         "color": {
+          "srgb": "#FFA050",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#FF3010",
+          "alpha": 1
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-impactlight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: impactlight",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-impactlight",
+     "params": {
+      "color": {
+       "srgb": "#FFA050",
+       "alpha": 1
+      },
+      "intensity": 80,
+      "range": 7,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FF9040",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF9040",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-streakmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: streakmat",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-streakmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF9A40",
+       "alpha": 1
+      },
+      "emission": 1,
+      "opacity": 0.3,
+      "recolorFrom": {
+       "srgb": "#FF7020",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF7020",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-streak",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: streak",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-streak",
+     "params": {
+      "history": 0.3,
+      "width": 0.22,
+      "endFade": 0.45
+     }
+    },
+    {
+     "id": "fireball-sim-bodymat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: bodymat",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-bodymat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "sim-fireball",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFB060",
+       "alpha": 1
+      },
+      "emission": 0.85,
+      "opacity": 0.95,
+      "recolorFrom": {
+       "srgb": "#FF2407",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF2407",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-body",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: body",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-body",
+     "params": {
+      "size": 1.05,
+      "spin": 3
+     }
+    },
+    {
+     "id": "fireball-sim-smokeem",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: smokeem",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-smokeem",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.2,
+      "rate": 90,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "burst": 0,
+      "speedMin": 0.1,
+      "speedMax": 0.4,
+      "lifetimeMin": 0.8,
+      "lifetimeMax": 1.4
+     }
+    },
+    {
+     "id": "fireball-sim-smokeip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: smokeip",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-smokeip",
+     "params": {
+      "sizeMin": 0.9,
+      "sizeMax": 1.5,
+      "rotationMin": -3,
+      "rotationMax": 3,
+      "angularVelocityMin": -0.6,
+      "angularVelocityMax": 0.6
+     }
+    },
+    {
+     "id": "fireball-sim-smokelift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: smokelift",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-smokelift",
+     "params": {
+      "acceleration": [
+       0,
+       0.8,
+       0
+      ]
+     }
+    },
+    {
+     "id": "fireball-sim-smokemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: smokemat",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-smokemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "sim-smoke-wispy",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#3A302A",
+       "alpha": 1
+      },
+      "opacity": 0.55,
+      "recolorFrom": {
+       "srgb": "#3A302A",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#3A302A",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-smoke",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: smoke",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-smoke",
+     "params": {
+      "flipbookMode": "overLife",
+      "renderOrderOffset": -1,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 1.9
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.2,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-emberem",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: emberem",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-emberem",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.3,
+      "rate": 220,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "burst": 0,
+      "speedMin": 0.4,
+      "speedMax": 1.8,
+      "lifetimeMin": 0.4,
+      "lifetimeMax": 0.9
+     }
+    },
+    {
+     "id": "fireball-sim-emberip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: emberip",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-emberip",
+     "params": {
+      "sizeMin": 0.04,
+      "sizeMax": 0.09,
+      "rotationMin": 0,
+      "rotationMax": 0,
+      "angularVelocityMin": 0,
+      "angularVelocityMax": 0
+     }
+    },
+    {
+     "id": "fireball-sim-emberturb",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: emberturb",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-emberturb",
+     "params": {
+      "amplitude": 2.5,
+      "frequency": 1.5,
+      "evolution": 2
+     }
+    },
+    {
+     "id": "fireball-sim-embermat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: embermat",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-embermat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "spark-streak",
+      "blend": "additive",
+      "recolorFrom": {
+       "srgb": "#FF7020",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF7020",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-embers",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: embers",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-embers",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 2,
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.7,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFE080",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.5,
+         "color": {
+          "srgb": "#FF7020",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#801008",
+          "alpha": 1
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-blastem",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: blastem",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-blastem",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.3,
+      "burst": 7,
+      "rate": 0,
+      "speedMin": 0.6,
+      "speedMax": 1.8,
+      "lifetimeMin": 0.55,
+      "lifetimeMax": 0.9,
+      "useEventPosition": true
+     }
+    },
+    {
+     "id": "fireball-sim-blastip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: blastip",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-blastip",
+     "params": {
+      "sizeMin": 1.6,
+      "sizeMax": 2.6,
+      "rotationMin": -3,
+      "rotationMax": 3,
+      "angularVelocityMin": -1,
+      "angularVelocityMax": 1
+     }
+    },
+    {
+     "id": "fireball-sim-blastmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: blastmat",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-blastmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "sim-explosion",
+      "blend": "additive",
+      "opacity": 0.95,
+      "recolorFrom": {
+       "srgb": "#FF2407",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF2407",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-blast",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fireball: simulated: blast",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-blast",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.5
+        },
+        {
+         "x": 0.3,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1.3
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.6,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.4,
+         "color": {
+          "srgb": "#FFB050",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#802008",
+          "alpha": 1
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fireball-sim-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "fireball-sim-out-flight-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: flight-start",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-out-flight-start",
+     "params": {
+      "portId": "flight-start"
+     }
+    },
+    {
+     "id": "fireball-sim-out-impactwin-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: impactwin-start",
+     "enabled": true,
+     "randomStreamId": "rs-fireball-sim-out-impactwin-start",
+     "params": {
+      "portId": "impactwin-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "fireball-sim-e-node-source-arc",
+     "source": {
+      "nodeId": "fireball-sim-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fireball-sim-arc",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-node-target-arc",
+     "source": {
+      "nodeId": "fireball-sim-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fireball-sim-arc",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-arc-ball",
+     "source": {
+      "nodeId": "fireball-sim-arc",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "fireball-sim-ball",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flight-ball",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-ball",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-ball-core",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "fireball-sim-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-coremat-core",
+     "source": {
+      "nodeId": "fireball-sim-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flight-core",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-ball-trailem",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "fireball-sim-trailem",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flight-trailem",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-trailem",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-trailem-trailip",
+     "source": {
+      "nodeId": "fireball-sim-trailem",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-trailip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-trailip-lift",
+     "source": {
+      "nodeId": "fireball-sim-trailip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-lift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-lift-turb",
+     "source": {
+      "nodeId": "fireball-sim-lift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-turb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-turb-flames",
+     "source": {
+      "nodeId": "fireball-sim-turb",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-flames",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flamemat-flames",
+     "source": {
+      "nodeId": "fireball-sim-flamemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-flames",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-ball-balllight",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "fireball-sim-balllight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flight-balllight",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-balllight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-ball-boom",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "arrival"
+     },
+     "target": {
+      "nodeId": "fireball-sim-boom",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-boom-boomip",
+     "source": {
+      "nodeId": "fireball-sim-boom",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-boomip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-boomip-boomgrav",
+     "source": {
+      "nodeId": "fireball-sim-boomip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-boomgrav",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-boomgrav-boomdrag",
+     "source": {
+      "nodeId": "fireball-sim-boomgrav",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-boomdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-boomdrag-boomground",
+     "source": {
+      "nodeId": "fireball-sim-boomdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-boomground",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-boomground-sparks",
+     "source": {
+      "nodeId": "fireball-sim-boomground",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sparks",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-sparkmat-sparks",
+     "source": {
+      "nodeId": "fireball-sim-sparkmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-sparks",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-ball-impactwin",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "arrival"
+     },
+     "target": {
+      "nodeId": "fireball-sim-impactwin",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-node-target-flash",
+     "source": {
+      "nodeId": "fireball-sim-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fireball-sim-flash",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-coremat-flash",
+     "source": {
+      "nodeId": "fireball-sim-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-flash",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-impactwin-flash",
+     "source": {
+      "nodeId": "fireball-sim-impactwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-flash",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-node-target-impactlight",
+     "source": {
+      "nodeId": "fireball-sim-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fireball-sim-impactlight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-impactwin-impactlight",
+     "source": {
+      "nodeId": "fireball-sim-impactwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-impactlight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flames-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-flames",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-core-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "fireball-sim-e-sparks-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-sparks",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "fireball-sim-e-flash-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-flash",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "fireball-sim-e-balllight-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-balllight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "fireball-sim-e-impactlight-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-impactlight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "fireball-sim-e-ball-streak",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "fireball-sim-streak",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-streakmat-streak",
+     "source": {
+      "nodeId": "fireball-sim-streakmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-streak",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flight-streak",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-streak",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-streak-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-streak",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "fireball-sim-e-ball-body",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "fireball-sim-body",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-bodymat-body",
+     "source": {
+      "nodeId": "fireball-sim-bodymat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-body",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flight-body",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-body",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-body-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-body",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "fireball-sim-e-ball-smokeem",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "fireball-sim-smokeem",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flight-smokeem",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-smokeem",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-smokeem-smokeip",
+     "source": {
+      "nodeId": "fireball-sim-smokeem",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-smokeip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-smokeip-smokelift",
+     "source": {
+      "nodeId": "fireball-sim-smokeip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-smokelift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-smokelift-smoke",
+     "source": {
+      "nodeId": "fireball-sim-smokelift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-smoke",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-smokemat-smoke",
+     "source": {
+      "nodeId": "fireball-sim-smokemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-smoke",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-smoke-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-smoke",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 8
+    },
+    {
+     "id": "fireball-sim-e-ball-emberem",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "fireball-sim-emberem",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-flight-emberem",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fireball-sim-emberem",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-emberem-emberip",
+     "source": {
+      "nodeId": "fireball-sim-emberem",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-emberip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-emberip-emberturb",
+     "source": {
+      "nodeId": "fireball-sim-emberip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-emberturb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-emberturb-embers",
+     "source": {
+      "nodeId": "fireball-sim-emberturb",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-embers",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-embermat-embers",
+     "source": {
+      "nodeId": "fireball-sim-embermat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-embers",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-embers-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-embers",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 9
+    },
+    {
+     "id": "fireball-sim-e-ball-blastem",
+     "source": {
+      "nodeId": "fireball-sim-ball",
+      "port": "arrival"
+     },
+     "target": {
+      "nodeId": "fireball-sim-blastem",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-blastem-blastip",
+     "source": {
+      "nodeId": "fireball-sim-blastem",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-blastip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-blastip-blast",
+     "source": {
+      "nodeId": "fireball-sim-blastip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fireball-sim-blast",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-blastmat-blast",
+     "source": {
+      "nodeId": "fireball-sim-blastmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fireball-sim-blast",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-blast-out-visual",
+     "source": {
+      "nodeId": "fireball-sim-blast",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-visual",
+      "port": "in"
+     },
+     "order": 10
+    },
+    {
+     "id": "fireball-sim-e-flight-out-flight-start",
+     "source": {
+      "nodeId": "fireball-sim-flight",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-flight-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "fireball-sim-e-impactwin-out-impactwin-start",
+     "source": {
+      "nodeId": "fireball-sim-impactwin",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "fireball-sim-out-impactwin-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-fireball-sim-start-at",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "section": "Fireball: simulated",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-flight",
+     "parameter": "startTicks"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-colour-shift",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Fireball: simulated",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-coremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-flamemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-balllight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-sparkmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-impactlight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-streakmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-bodymat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-smokemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-embermat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fireball-sim-blastmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FF2407"
+  },
+  {
+   "id": "ctl-fireball-sim-colour-main",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Flame colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FF2407",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF2407",
+    "alpha": 1
+   },
+   "section": "Fireball: simulated",
+   "description": "Colour of just the flame: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-coremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fireball-sim-flamemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fireball-sim-bodymat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fireball-sim-blastmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-colour-sparks",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Embers colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FF7020",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF7020",
+    "alpha": 1
+   },
+   "section": "Fireball: simulated",
+   "description": "Colour of just the embers: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-sparkmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fireball-sim-streakmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fireball-sim-embermat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-colour-smoke",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Smoke & dust colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#3A302A",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#3A302A",
+    "alpha": 1
+   },
+   "section": "Fireball: simulated",
+   "description": "Colour of just the smoke & dust: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-smokemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-colour-light",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FF9040",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF9040",
+    "alpha": 1
+   },
+   "section": "Fireball: simulated",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-balllight",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fireball-sim-impactlight",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-travel",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Travel ticks",
+   "type": "integer",
+   "unit": "tick",
+   "value": 30,
+   "default": 40,
+   "min": 1,
+   "max": 598,
+   "step": 1,
+   "section": "Fireball: simulated",
+   "description": "Fireball: simulated: ball.durationTicks, flight.durationTicks",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-ball",
+     "parameter": "durationTicks"
+    },
+    {
+     "nodeId": "fireball-sim-flight",
+     "parameter": "durationTicks",
+     "offset": 2
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-trail",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Trail density",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 650,
+   "default": 650,
+   "min": 0,
+   "max": 4096,
+   "section": "Fireball: simulated",
+   "description": "Fireball: simulated: trailem.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-trailem",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-smoke",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Smoke density",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 90,
+   "default": 90,
+   "min": 0,
+   "max": 4096,
+   "section": "Fireball: simulated",
+   "description": "Fireball: simulated: smokeem.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-smokeem",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-core",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Core size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.45,
+   "default": 0.45,
+   "min": 0.001,
+   "max": 20,
+   "section": "Fireball: simulated",
+   "description": "Fireball: simulated: core.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-core",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-blast",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Impact fire",
+   "type": "integer",
+   "unit": "none",
+   "value": 7,
+   "default": 7,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Fireball: simulated",
+   "description": "Fireball: simulated: blastem.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-blastem",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-impact",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Impact sparks",
+   "type": "integer",
+   "unit": "none",
+   "value": 120,
+   "default": 120,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Fireball: simulated",
+   "description": "Fireball: simulated: boom.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-boom",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-flash",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Flash size",
+   "type": "number",
+   "unit": "meter",
+   "value": 3,
+   "default": 3,
+   "min": 0.001,
+   "max": 20,
+   "section": "Fireball: simulated",
+   "description": "Fireball: simulated: flash.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-flash",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fireball-sim-light",
+   "scopeGraphId": "graph-fireball-sim",
+   "label": "Ball light",
+   "type": "number",
+   "unit": "linearGain",
+   "value": 12,
+   "default": 12,
+   "min": 0,
+   "max": 100,
+   "section": "Fireball: simulated",
+   "description": "Fireball: simulated: balllight.intensity",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fireball-sim-balllight",
+     "parameter": "intensity"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "fireball-sim-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "fireball-sim-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "fireball-sim-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "fireball-sim-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "fireball-sim-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "fireball-sim-sfx-2-fade": {
+      "x": 1300,
+      "y": 380
+     },
+     "fireball-sim-sfx-3": {
+      "x": 0,
+      "y": 550
+     },
+     "fireball-sim-sfx-3-fade": {
+      "x": 260,
+      "y": 550
+     },
+     "fireball-sim-sfx-4": {
+      "x": 520,
+      "y": 550
+     },
+     "fireball-sim-sfx-4-fade": {
+      "x": 780,
+      "y": 550
+     },
+     "fireball-sim": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-fireball-sim": {
+    "nodes": {
+     "fireball-sim-arc": {
+      "x": 0,
+      "y": 0
+     },
+     "fireball-sim-flight": {
+      "x": 260,
+      "y": 0
+     },
+     "fireball-sim-ball": {
+      "x": 520,
+      "y": 0
+     },
+     "fireball-sim-coremat": {
+      "x": 780,
+      "y": 0
+     },
+     "fireball-sim-core": {
+      "x": 1040,
+      "y": 0
+     },
+     "fireball-sim-trailem": {
+      "x": 1300,
+      "y": 0
+     },
+     "fireball-sim-trailip": {
+      "x": 0,
+      "y": 170
+     },
+     "fireball-sim-lift": {
+      "x": 260,
+      "y": 170
+     },
+     "fireball-sim-turb": {
+      "x": 520,
+      "y": 170
+     },
+     "fireball-sim-flamemat": {
+      "x": 780,
+      "y": 170
+     },
+     "fireball-sim-flames": {
+      "x": 1040,
+      "y": 170
+     },
+     "fireball-sim-balllight": {
+      "x": 1300,
+      "y": 170
+     },
+     "fireball-sim-boom": {
+      "x": 0,
+      "y": 340
+     },
+     "fireball-sim-boomip": {
+      "x": 260,
+      "y": 340
+     },
+     "fireball-sim-boomgrav": {
+      "x": 520,
+      "y": 340
+     },
+     "fireball-sim-boomdrag": {
+      "x": 780,
+      "y": 340
+     },
+     "fireball-sim-boomground": {
+      "x": 1040,
+      "y": 340
+     },
+     "fireball-sim-sparkmat": {
+      "x": 1300,
+      "y": 340
+     },
+     "fireball-sim-sparks": {
+      "x": 0,
+      "y": 510
+     },
+     "fireball-sim-impactwin": {
+      "x": 260,
+      "y": 510
+     },
+     "fireball-sim-flash": {
+      "x": 520,
+      "y": 510
+     },
+     "fireball-sim-impactlight": {
+      "x": 780,
+      "y": 510
+     },
+     "fireball-sim-streakmat": {
+      "x": 1040,
+      "y": 510
+     },
+     "fireball-sim-streak": {
+      "x": 1300,
+      "y": 510
+     },
+     "fireball-sim-bodymat": {
+      "x": 0,
+      "y": 680
+     },
+     "fireball-sim-body": {
+      "x": 260,
+      "y": 680
+     },
+     "fireball-sim-smokeem": {
+      "x": 520,
+      "y": 680
+     },
+     "fireball-sim-smokeip": {
+      "x": 780,
+      "y": 680
+     },
+     "fireball-sim-smokelift": {
+      "x": 1040,
+      "y": 680
+     },
+     "fireball-sim-smokemat": {
+      "x": 1300,
+      "y": 680
+     },
+     "fireball-sim-smoke": {
+      "x": 0,
+      "y": 850
+     },
+     "fireball-sim-emberem": {
+      "x": 260,
+      "y": 850
+     },
+     "fireball-sim-emberip": {
+      "x": 520,
+      "y": 850
+     },
+     "fireball-sim-emberturb": {
+      "x": 780,
+      "y": 850
+     },
+     "fireball-sim-embermat": {
+      "x": 1040,
+      "y": 850
+     },
+     "fireball-sim-embers": {
+      "x": 1300,
+      "y": 850
+     },
+     "fireball-sim-blastem": {
+      "x": 0,
+      "y": 1020
+     },
+     "fireball-sim-blastip": {
+      "x": 260,
+      "y": 1020
+     },
+     "fireball-sim-blastmat": {
+      "x": 520,
+      "y": 1020
+     },
+     "fireball-sim-blast": {
+      "x": 780,
+      "y": 1020
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

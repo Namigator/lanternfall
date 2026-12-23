@@ -1,0 +1,2944 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-wickRing",
+ "name": "Lanternfall: wickRing",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    0.2,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    2.6,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 153,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "fire-burst-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "fire-burst-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "fire-burst-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "fire-ignite-2",
+      "offsetTicks": 0,
+      "durationTicks": 34,
+      "gain": 0.7,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "fire-burst-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "fire-blast-2",
+      "offsetTicks": 0,
+      "durationTicks": 130,
+      "gain": 1,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "fire-burst-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.8866666666666665,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "fire-burst-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "fire-crackle-1",
+      "offsetTicks": 6,
+      "durationTicks": 40,
+      "gain": 0.4,
+      "pitchRatio": 1,
+      "sampleLoop": true
+     }
+    },
+    {
+     "id": "fire-burst-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-sfx-3-fade",
+     "params": {
+      "attack": 0.03,
+      "hold": 0.3866666666666666,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "fire-burst",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst",
+     "params": {
+      "graphId": "graph-fire-burst"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "fire-burst-e-sfx-1-sfx-mix",
+     "source": {
+      "nodeId": "fire-burst-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "fire-burst-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "fire-burst-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "fire-burst-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "fire-burst-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "fire-burst-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "fire-burst-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "fire-burst-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "fire-burst-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-group-visual",
+     "source": {
+      "nodeId": "fire-burst",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-group-ignite-start",
+     "source": {
+      "nodeId": "fire-burst",
+      "port": "ignite-start"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-group-ignite-start-2",
+     "source": {
+      "nodeId": "fire-burst",
+      "port": "ignite-start"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-group-emit-start",
+     "source": {
+      "nodeId": "fire-burst",
+      "port": "emit-start"
+     },
+     "target": {
+      "nodeId": "fire-burst-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst",
+      "port": "source"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-fire-burst",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    },
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "ignite-start",
+     "label": "Ignite-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "emit-start",
+     "label": "Emit-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "fire-burst-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "fire-burst-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "fire-burst-emit",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: emit",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-emit",
+     "params": {
+      "startTicks": 12,
+      "durationTicks": 27,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "fire-burst-ignite",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: ignite",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-ignite",
+     "params": {
+      "startTicks": 12,
+      "durationTicks": 6,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "fire-burst-ignitemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: ignitemat",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-ignitemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFE9B0",
+       "alpha": 1
+      },
+      "emission": 1.5,
+      "recolorFrom": {
+       "srgb": "#FFE9B0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFE9B0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fire-burst-ignition",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: ignition",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-ignition",
+     "params": {
+      "size": 0.4,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.37
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fire-burst-core",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: core",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-core",
+     "params": {
+      "shape": "cone",
+      "radius": 0.035,
+      "burst": 0,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "coneAngle": 0.366,
+      "rate": 220,
+      "speedMin": 11,
+      "speedMax": 14,
+      "lifetimeMin": 0.3,
+      "lifetimeMax": 0.5
+     }
+    },
+    {
+     "id": "fire-burst-coreip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: coreip",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-coreip",
+     "params": {
+      "sizeMin": 0.1,
+      "sizeMax": 0.14,
+      "randomFrameStart": true
+     }
+    },
+    {
+     "id": "fire-burst-coredrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: coredrag",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-coredrag",
+     "params": {
+      "coefficient": 0.6
+     }
+    },
+    {
+     "id": "fire-burst-corenoise",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: corenoise",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-corenoise",
+     "params": {
+      "mode": "curl",
+      "amplitude": 4,
+      "frequency": 0.7,
+      "evolution": 1.1
+     }
+    },
+    {
+     "id": "fire-burst-corelift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: corelift",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-corelift",
+     "params": {
+      "acceleration": [
+       0,
+       0.6,
+       0
+      ]
+     }
+    },
+    {
+     "id": "fire-burst-coremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: coremat",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-coremat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "flame-tongue-b",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF1C8",
+       "alpha": 1
+      },
+      "opacity": 0.3,
+      "emission": 0.2,
+      "recolorFrom": {
+       "srgb": "#FF9232",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF9232",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fire-burst-corebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: corebb",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-corebb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 2.2,
+      "pivot": 0.25,
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1.2
+        },
+        {
+         "x": 0.4,
+         "y": 4
+        },
+        {
+         "x": 1,
+         "y": 0.2
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.08,
+         "y": 1
+        },
+        {
+         "x": 0.6,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.5,
+         "color": {
+          "srgb": "#FFE08A",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#FF9A40",
+          "alpha": 0.5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fire-burst-tonguea",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tonguea",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tonguea",
+     "params": {
+      "shape": "cone",
+      "radius": 0.035,
+      "burst": 0,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "coneAngle": 0.61,
+      "rate": 420,
+      "speedMin": 10,
+      "speedMax": 14,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.4
+     }
+    },
+    {
+     "id": "fire-burst-tongueaip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tongueaip",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tongueaip",
+     "params": {
+      "sizeMin": 0.1,
+      "sizeMax": 0.15,
+      "randomFrameStart": true
+     }
+    },
+    {
+     "id": "fire-burst-tongueadrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tongueadrag",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tongueadrag",
+     "params": {
+      "coefficient": 0.9
+     }
+    },
+    {
+     "id": "fire-burst-tongueanoise",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tongueanoise",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tongueanoise",
+     "params": {
+      "mode": "curl",
+      "amplitude": 4,
+      "frequency": 0.7,
+      "evolution": 1.1
+     }
+    },
+    {
+     "id": "fire-burst-tonguealift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tonguealift",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tonguealift",
+     "params": {
+      "acceleration": [
+       0,
+       1.2,
+       0
+      ]
+     }
+    },
+    {
+     "id": "fire-burst-tongueamat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tongueamat",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tongueamat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "flame-tongue-a",
+      "blend": "additive",
+      "opacity": 0.11,
+      "emission": 0,
+      "dissolve": 0.85,
+      "dissolveStart": 0.45,
+      "dissolveSoftness": 0.1,
+      "dissolveEdge": 0.04,
+      "dissolveEdgeColor": {
+       "srgb": "#FFB040",
+       "alpha": 1
+      },
+      "recolorFrom": {
+       "srgb": "#FF9232",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF9232",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fire-burst-tongueabb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tongueabb",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tongueabb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 1.5,
+      "pivot": 0.3,
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.45,
+         "y": 3
+        },
+        {
+         "x": 1,
+         "y": 1.7999999999999998
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.06,
+         "y": 1
+        },
+        {
+         "x": 0.6,
+         "y": 0.75
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFF6D8",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.25,
+         "color": {
+          "srgb": "#FFC05A",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.6,
+         "color": {
+          "srgb": "#F0602A",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#6A1808",
+          "alpha": 0.4
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fire-burst-tongueb",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tongueb",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tongueb",
+     "params": {
+      "shape": "cone",
+      "radius": 0.035,
+      "burst": 0,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "coneAngle": 0.61,
+      "rate": 420,
+      "speedMin": 10,
+      "speedMax": 14,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.4
+     }
+    },
+    {
+     "id": "fire-burst-tonguebip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tonguebip",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tonguebip",
+     "params": {
+      "sizeMin": 0.1,
+      "sizeMax": 0.15,
+      "randomFrameStart": true
+     }
+    },
+    {
+     "id": "fire-burst-tonguebdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tonguebdrag",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tonguebdrag",
+     "params": {
+      "coefficient": 0.9
+     }
+    },
+    {
+     "id": "fire-burst-tonguebnoise",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tonguebnoise",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tonguebnoise",
+     "params": {
+      "mode": "curl",
+      "amplitude": 4,
+      "frequency": 0.7,
+      "evolution": 1.1
+     }
+    },
+    {
+     "id": "fire-burst-tongueblift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tongueblift",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tongueblift",
+     "params": {
+      "acceleration": [
+       0,
+       1.2,
+       0
+      ]
+     }
+    },
+    {
+     "id": "fire-burst-tonguebmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tonguebmat",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tonguebmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "flame-tongue-b",
+      "blend": "additive",
+      "opacity": 0.11,
+      "emission": 0,
+      "dissolve": 0.85,
+      "dissolveStart": 0.45,
+      "dissolveSoftness": 0.1,
+      "dissolveEdge": 0.04,
+      "dissolveEdgeColor": {
+       "srgb": "#FFB040",
+       "alpha": 1
+      },
+      "recolorFrom": {
+       "srgb": "#FF9232",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF9232",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fire-burst-tonguebbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: tonguebbb",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-tonguebbb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 1.5,
+      "pivot": 0.3,
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.45,
+         "y": 3
+        },
+        {
+         "x": 1,
+         "y": 1.7999999999999998
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.06,
+         "y": 1
+        },
+        {
+         "x": 0.6,
+         "y": 0.75
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFF6D8",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.25,
+         "color": {
+          "srgb": "#FFC05A",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.6,
+         "color": {
+          "srgb": "#F0602A",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#6A1808",
+          "alpha": 0.4
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fire-burst-embers",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: embers",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-embers",
+     "params": {
+      "shape": "cone",
+      "radius": 0.035,
+      "burst": 0,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "coneAngle": 1.83,
+      "rate": 70,
+      "speedMin": 3,
+      "speedMax": 6,
+      "lifetimeMin": 0.5,
+      "lifetimeMax": 1.2
+     }
+    },
+    {
+     "id": "fire-burst-emberip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: emberip",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-emberip",
+     "params": {
+      "sizeMin": 0.015,
+      "sizeMax": 0.035
+     }
+    },
+    {
+     "id": "fire-burst-emberlift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: emberlift",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-emberlift",
+     "params": {
+      "acceleration": [
+       0,
+       1.8,
+       0
+      ]
+     }
+    },
+    {
+     "id": "fire-burst-emberdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: emberdrag",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-emberdrag",
+     "params": {
+      "coefficient": 1.1
+     }
+    },
+    {
+     "id": "fire-burst-embernoise",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: embernoise",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-embernoise",
+     "params": {
+      "mode": "curl",
+      "amplitude": 2.5,
+      "frequency": 1.4,
+      "evolution": 1.5
+     }
+    },
+    {
+     "id": "fire-burst-embermat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: embermat",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-embermat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "spark-streak",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFB060",
+       "alpha": 1
+      },
+      "emission": 1.2,
+      "recolorFrom": {
+       "srgb": "#FF8A30",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF8A30",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fire-burst-emberbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: emberbb",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-emberbb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 3,
+      "pivot": 0.8,
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.7,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fire-burst-embertrailmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: embertrailmat",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-embertrailmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF8A30",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "opacity": 0.7,
+      "recolorFrom": {
+       "srgb": "#FF8A30",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF8A30",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fire-burst-embertrail",
+     "type": "ParticleTrail",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: embertrail",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-embertrail",
+     "params": {
+      "history": 0.08,
+      "width": 0.01,
+      "endFade": 0.4
+     }
+    },
+    {
+     "id": "fire-burst-smoke",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: smoke",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-smoke",
+     "params": {
+      "shape": "cone",
+      "radius": 0.035,
+      "burst": 0,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "coneAngle": 0.915,
+      "rate": 24,
+      "speedMin": 7,
+      "speedMax": 9.799999999999999,
+      "lifetimeMin": 1,
+      "lifetimeMax": 1.9
+     }
+    },
+    {
+     "id": "fire-burst-smokeip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: smokeip",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-smokeip",
+     "params": {
+      "sizeMin": 0.2,
+      "sizeMax": 0.3,
+      "randomFrameStart": true,
+      "rotationMin": 0,
+      "rotationMax": 6.283,
+      "angularVelocityMin": -0.4,
+      "angularVelocityMax": 0.4
+     }
+    },
+    {
+     "id": "fire-burst-smokedrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: smokedrag",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-smokedrag",
+     "params": {
+      "coefficient": 1.6
+     }
+    },
+    {
+     "id": "fire-burst-smokelift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: smokelift",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-smokelift",
+     "params": {
+      "acceleration": [
+       0,
+       1.4,
+       0
+      ]
+     }
+    },
+    {
+     "id": "fire-burst-smokenoise",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: smokenoise",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-smokenoise",
+     "params": {
+      "mode": "curl",
+      "amplitude": 1.2,
+      "frequency": 0.5,
+      "evolution": 0.6
+     }
+    },
+    {
+     "id": "fire-burst-smokemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: smokemat",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-smokemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#8A8078",
+       "alpha": 1
+      },
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#8A8078",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A8078",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fire-burst-smokebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: smokebb",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-smokebb",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 4
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.05
+        },
+        {
+         "x": 0.35,
+         "y": 0.25
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fire-burst-lightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: lightwin",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-lightwin",
+     "params": {
+      "startTicks": 12,
+      "durationTicks": 47,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "fire-burst-light",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Fire: wide burst: light",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-light",
+     "params": {
+      "color": {
+       "srgb": "#FF8A3A",
+       "alpha": 1
+      },
+      "intensity": 35,
+      "range": 6,
+      "flicker": 0.3,
+      "flickerRate": 10,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.06,
+         "y": 1
+        },
+        {
+         "x": 0.574468085106383,
+         "y": 0.9
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FF8A3A",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF8A3A",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "fire-burst-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "fire-burst-out-ignite-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: ignite-start",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-out-ignite-start",
+     "params": {
+      "portId": "ignite-start"
+     }
+    },
+    {
+     "id": "fire-burst-out-emit-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: emit-start",
+     "enabled": true,
+     "randomStreamId": "rs-fire-burst-out-emit-start",
+     "params": {
+      "portId": "emit-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "fire-burst-e-node-source-ignition",
+     "source": {
+      "nodeId": "fire-burst-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-ignition",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-ignitemat-ignition",
+     "source": {
+      "nodeId": "fire-burst-ignitemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fire-burst-ignition",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-ignite-ignition",
+     "source": {
+      "nodeId": "fire-burst-ignite",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fire-burst-ignition",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-ignition-out-visual",
+     "source": {
+      "nodeId": "fire-burst-ignition",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-node-source-core",
+     "source": {
+      "nodeId": "fire-burst-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-node-target-core",
+     "source": {
+      "nodeId": "fire-burst-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-core",
+      "port": "aim"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emit-core",
+     "source": {
+      "nodeId": "fire-burst-emit",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fire-burst-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-coreip-coredrag",
+     "source": {
+      "nodeId": "fire-burst-coreip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-coredrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-coredrag-corenoise",
+     "source": {
+      "nodeId": "fire-burst-coredrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-corenoise",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-corenoise-corelift",
+     "source": {
+      "nodeId": "fire-burst-corenoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-corelift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-core-coreip",
+     "source": {
+      "nodeId": "fire-burst-core",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-coreip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-corelift-corebb",
+     "source": {
+      "nodeId": "fire-burst-corelift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-corebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-coremat-corebb",
+     "source": {
+      "nodeId": "fire-burst-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fire-burst-corebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-corebb-out-visual",
+     "source": {
+      "nodeId": "fire-burst-corebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "fire-burst-e-node-source-tonguea",
+     "source": {
+      "nodeId": "fire-burst-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguea",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-node-target-tonguea",
+     "source": {
+      "nodeId": "fire-burst-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguea",
+      "port": "aim"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emit-tonguea",
+     "source": {
+      "nodeId": "fire-burst-emit",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguea",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tonguea-tongueaip",
+     "source": {
+      "nodeId": "fire-burst-tonguea",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueaip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tongueaip-tongueadrag",
+     "source": {
+      "nodeId": "fire-burst-tongueaip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueadrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tongueadrag-tongueanoise",
+     "source": {
+      "nodeId": "fire-burst-tongueadrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueanoise",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tongueanoise-tonguealift",
+     "source": {
+      "nodeId": "fire-burst-tongueanoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguealift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tonguealift-tongueabb",
+     "source": {
+      "nodeId": "fire-burst-tonguealift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueabb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tongueamat-tongueabb",
+     "source": {
+      "nodeId": "fire-burst-tongueamat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueabb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tongueabb-out-visual",
+     "source": {
+      "nodeId": "fire-burst-tongueabb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "fire-burst-e-node-source-tongueb",
+     "source": {
+      "nodeId": "fire-burst-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueb",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-node-target-tongueb",
+     "source": {
+      "nodeId": "fire-burst-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueb",
+      "port": "aim"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emit-tongueb",
+     "source": {
+      "nodeId": "fire-burst-emit",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueb",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tongueb-tonguebip",
+     "source": {
+      "nodeId": "fire-burst-tongueb",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguebip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tonguebip-tonguebdrag",
+     "source": {
+      "nodeId": "fire-burst-tonguebip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguebdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tonguebdrag-tonguebnoise",
+     "source": {
+      "nodeId": "fire-burst-tonguebdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguebnoise",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tonguebnoise-tongueblift",
+     "source": {
+      "nodeId": "fire-burst-tonguebnoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tongueblift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tongueblift-tonguebbb",
+     "source": {
+      "nodeId": "fire-burst-tongueblift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguebbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tonguebmat-tonguebbb",
+     "source": {
+      "nodeId": "fire-burst-tonguebmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fire-burst-tonguebbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-tonguebbb-out-visual",
+     "source": {
+      "nodeId": "fire-burst-tonguebbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "fire-burst-e-node-source-embers",
+     "source": {
+      "nodeId": "fire-burst-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-embers",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-node-target-embers",
+     "source": {
+      "nodeId": "fire-burst-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-embers",
+      "port": "aim"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emit-embers",
+     "source": {
+      "nodeId": "fire-burst-emit",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fire-burst-embers",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-embers-emberip",
+     "source": {
+      "nodeId": "fire-burst-embers",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-emberip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emberip-emberlift",
+     "source": {
+      "nodeId": "fire-burst-emberip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-emberlift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emberlift-emberdrag",
+     "source": {
+      "nodeId": "fire-burst-emberlift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-emberdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emberdrag-embernoise",
+     "source": {
+      "nodeId": "fire-burst-emberdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-embernoise",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-embernoise-emberbb",
+     "source": {
+      "nodeId": "fire-burst-embernoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-emberbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-embermat-emberbb",
+     "source": {
+      "nodeId": "fire-burst-embermat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fire-burst-emberbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emberbb-out-visual",
+     "source": {
+      "nodeId": "fire-burst-emberbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "fire-burst-e-embernoise-embertrail",
+     "source": {
+      "nodeId": "fire-burst-embernoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-embertrail",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-embertrailmat-embertrail",
+     "source": {
+      "nodeId": "fire-burst-embertrailmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fire-burst-embertrail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-embertrail-out-visual",
+     "source": {
+      "nodeId": "fire-burst-embertrail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "fire-burst-e-node-source-smoke",
+     "source": {
+      "nodeId": "fire-burst-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-smoke",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-node-target-smoke",
+     "source": {
+      "nodeId": "fire-burst-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-smoke",
+      "port": "aim"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emit-smoke",
+     "source": {
+      "nodeId": "fire-burst-emit",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fire-burst-smoke",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-smoke-smokeip",
+     "source": {
+      "nodeId": "fire-burst-smoke",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-smokeip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-smokeip-smokedrag",
+     "source": {
+      "nodeId": "fire-burst-smokeip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-smokedrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-smokedrag-smokelift",
+     "source": {
+      "nodeId": "fire-burst-smokedrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-smokelift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-smokelift-smokenoise",
+     "source": {
+      "nodeId": "fire-burst-smokelift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-smokenoise",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-smokenoise-smokebb",
+     "source": {
+      "nodeId": "fire-burst-smokenoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fire-burst-smokebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-smokemat-smokebb",
+     "source": {
+      "nodeId": "fire-burst-smokemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fire-burst-smokebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-smokebb-out-visual",
+     "source": {
+      "nodeId": "fire-burst-smokebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "fire-burst-e-node-source-light",
+     "source": {
+      "nodeId": "fire-burst-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fire-burst-light",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-lightwin-light",
+     "source": {
+      "nodeId": "fire-burst-lightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fire-burst-light",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-light-out-visual",
+     "source": {
+      "nodeId": "fire-burst-light",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "fire-burst-e-ignite-out-ignite-start",
+     "source": {
+      "nodeId": "fire-burst-ignite",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-ignite-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "fire-burst-e-emit-out-emit-start",
+     "source": {
+      "nodeId": "fire-burst-emit",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "fire-burst-out-emit-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-fire-burst-start-at",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 588,
+   "step": 1,
+   "section": "Fire: wide burst",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-emit",
+     "parameter": "startTicks",
+     "offset": 12
+    },
+    {
+     "nodeId": "fire-burst-ignite",
+     "parameter": "startTicks",
+     "offset": 12
+    },
+    {
+     "nodeId": "fire-burst-lightwin",
+     "parameter": "startTicks",
+     "offset": 12
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-colour-shift",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Fire: wide burst",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-ignitemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fire-burst-coremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fire-burst-tongueamat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fire-burst-tonguebmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fire-burst-embermat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fire-burst-embertrailmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fire-burst-smokemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "fire-burst-light",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FF8A30"
+  },
+  {
+   "id": "ctl-fire-burst-colour-main",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Flame colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FF9232",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF9232",
+    "alpha": 1
+   },
+   "section": "Fire: wide burst",
+   "description": "Colour of just the flame: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-coremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fire-burst-tongueamat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fire-burst-tonguebmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-colour-sparks",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Embers colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FF8A30",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF8A30",
+    "alpha": 1
+   },
+   "section": "Fire: wide burst",
+   "description": "Colour of just the embers: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-embermat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "fire-burst-embertrailmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-colour-smoke",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Smoke & dust colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#8A8078",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#8A8078",
+    "alpha": 1
+   },
+   "section": "Fire: wide burst",
+   "description": "Colour of just the smoke & dust: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-smokemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-colour-flash",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFE9B0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFE9B0",
+    "alpha": 1
+   },
+   "section": "Fire: wide burst",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-ignitemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-colour-light",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FF8A3A",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF8A3A",
+    "alpha": 1
+   },
+   "section": "Fire: wide burst",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-light",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-reach",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Reach",
+   "type": "number",
+   "unit": "metersPerSecond",
+   "value": 14,
+   "default": 14,
+   "min": 0,
+   "max": 100,
+   "section": "Fire: wide burst",
+   "description": "Fire: wide burst: tonguea.speedMax, tonguea.speedMin ×0.7, tongueb.speedMax, tongueb.speedMin ×0.7",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-tonguea",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "fire-burst-tonguea",
+     "parameter": "speedMin",
+     "scale": 0.7
+    },
+    {
+     "nodeId": "fire-burst-tongueb",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "fire-burst-tongueb",
+     "parameter": "speedMin",
+     "scale": 0.7
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-cone",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Cone width",
+   "type": "number",
+   "unit": "radian",
+   "value": 0.61,
+   "default": 0.61,
+   "min": 0,
+   "max": 3.141592653589793,
+   "section": "Fire: wide burst",
+   "description": "Fire: wide burst: tonguea.coneAngle, tongueb.coneAngle",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-tonguea",
+     "parameter": "coneAngle"
+    },
+    {
+     "nodeId": "fire-burst-tongueb",
+     "parameter": "coneAngle"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-size",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Flame size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.15,
+   "default": 0.15,
+   "min": 0.0016129032258064516,
+   "max": 20,
+   "section": "Fire: wide burst",
+   "description": "Fire: wide burst: tongueaip.sizeMax, tongueaip.sizeMin ×0.62, tonguebip.sizeMax, tonguebip.sizeMin ×0.62",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-tongueaip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "fire-burst-tongueaip",
+     "parameter": "sizeMin",
+     "scale": 0.62
+    },
+    {
+     "nodeId": "fire-burst-tonguebip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "fire-burst-tonguebip",
+     "parameter": "sizeMin",
+     "scale": 0.62
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-turbulence",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Turbulence",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 4,
+   "default": 4,
+   "min": 0,
+   "max": 100,
+   "section": "Fire: wide burst",
+   "description": "Fire: wide burst: tongueanoise.amplitude, tonguebnoise.amplitude",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-tongueanoise",
+     "parameter": "amplitude"
+    },
+    {
+     "nodeId": "fire-burst-tonguebnoise",
+     "parameter": "amplitude"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-smoke",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Smoke amount",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 24,
+   "default": 24,
+   "min": 0,
+   "max": 4096,
+   "section": "Fire: wide burst",
+   "description": "Fire: wide burst: smoke.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-smoke",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fire-burst-embers",
+   "scopeGraphId": "graph-fire-burst",
+   "label": "Ember amount",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 70,
+   "default": 70,
+   "min": 0,
+   "max": 4096,
+   "section": "Fire: wide burst",
+   "description": "Fire: wide burst: embers.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fire-burst-embers",
+     "parameter": "rate"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "fire-burst-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "fire-burst-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "fire-burst-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "fire-burst-sfx-2": {
+      "x": 780,
+      "y": 380
+     },
+     "fire-burst-sfx-2-fade": {
+      "x": 1040,
+      "y": 380
+     },
+     "fire-burst-sfx-3": {
+      "x": 1300,
+      "y": 380
+     },
+     "fire-burst-sfx-3-fade": {
+      "x": 0,
+      "y": 550
+     },
+     "fire-burst": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-fire-burst": {
+    "nodes": {
+     "fire-burst-emit": {
+      "x": 0,
+      "y": 0
+     },
+     "fire-burst-ignite": {
+      "x": 260,
+      "y": 0
+     },
+     "fire-burst-ignitemat": {
+      "x": 520,
+      "y": 0
+     },
+     "fire-burst-ignition": {
+      "x": 780,
+      "y": 0
+     },
+     "fire-burst-core": {
+      "x": 1040,
+      "y": 0
+     },
+     "fire-burst-coreip": {
+      "x": 1300,
+      "y": 0
+     },
+     "fire-burst-coredrag": {
+      "x": 0,
+      "y": 170
+     },
+     "fire-burst-corenoise": {
+      "x": 260,
+      "y": 170
+     },
+     "fire-burst-corelift": {
+      "x": 520,
+      "y": 170
+     },
+     "fire-burst-coremat": {
+      "x": 780,
+      "y": 170
+     },
+     "fire-burst-corebb": {
+      "x": 1040,
+      "y": 170
+     },
+     "fire-burst-tonguea": {
+      "x": 1300,
+      "y": 170
+     },
+     "fire-burst-tongueaip": {
+      "x": 0,
+      "y": 340
+     },
+     "fire-burst-tongueadrag": {
+      "x": 260,
+      "y": 340
+     },
+     "fire-burst-tongueanoise": {
+      "x": 520,
+      "y": 340
+     },
+     "fire-burst-tonguealift": {
+      "x": 780,
+      "y": 340
+     },
+     "fire-burst-tongueamat": {
+      "x": 1040,
+      "y": 340
+     },
+     "fire-burst-tongueabb": {
+      "x": 1300,
+      "y": 340
+     },
+     "fire-burst-tongueb": {
+      "x": 0,
+      "y": 510
+     },
+     "fire-burst-tonguebip": {
+      "x": 260,
+      "y": 510
+     },
+     "fire-burst-tonguebdrag": {
+      "x": 520,
+      "y": 510
+     },
+     "fire-burst-tonguebnoise": {
+      "x": 780,
+      "y": 510
+     },
+     "fire-burst-tongueblift": {
+      "x": 1040,
+      "y": 510
+     },
+     "fire-burst-tonguebmat": {
+      "x": 1300,
+      "y": 510
+     },
+     "fire-burst-tonguebbb": {
+      "x": 0,
+      "y": 680
+     },
+     "fire-burst-embers": {
+      "x": 260,
+      "y": 680
+     },
+     "fire-burst-emberip": {
+      "x": 520,
+      "y": 680
+     },
+     "fire-burst-emberlift": {
+      "x": 780,
+      "y": 680
+     },
+     "fire-burst-emberdrag": {
+      "x": 1040,
+      "y": 680
+     },
+     "fire-burst-embernoise": {
+      "x": 1300,
+      "y": 680
+     },
+     "fire-burst-embermat": {
+      "x": 0,
+      "y": 850
+     },
+     "fire-burst-emberbb": {
+      "x": 260,
+      "y": 850
+     },
+     "fire-burst-embertrailmat": {
+      "x": 520,
+      "y": 850
+     },
+     "fire-burst-embertrail": {
+      "x": 780,
+      "y": 850
+     },
+     "fire-burst-smoke": {
+      "x": 1040,
+      "y": 850
+     },
+     "fire-burst-smokeip": {
+      "x": 1300,
+      "y": 850
+     },
+     "fire-burst-smokedrag": {
+      "x": 0,
+      "y": 1020
+     },
+     "fire-burst-smokelift": {
+      "x": 260,
+      "y": 1020
+     },
+     "fire-burst-smokenoise": {
+      "x": 520,
+      "y": 1020
+     },
+     "fire-burst-smokemat": {
+      "x": 780,
+      "y": 1020
+     },
+     "fire-burst-smokebb": {
+      "x": 1040,
+      "y": 1020
+     },
+     "fire-burst-lightwin": {
+      "x": 1300,
+      "y": 1020
+     },
+     "fire-burst-light": {
+      "x": 0,
+      "y": 1190
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

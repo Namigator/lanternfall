@@ -1,0 +1,2773 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-bellSlam",
+ "name": "Lanternfall: bellSlam",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    -1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 216,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "earth-heavy-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "earth-heavy-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "earth-heavy-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "rock-fall-2",
+      "offsetTicks": 0,
+      "durationTicks": 20,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-heavy-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "boom-10",
+      "offsetTicks": 0,
+      "durationTicks": 80,
+      "gain": 1.2,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-heavy-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "thunder-2",
+      "offsetTicks": 0,
+      "durationTicks": 220,
+      "gain": 0.65,
+      "pitchRatio": 0.55,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-heavy-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-sfx-3-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 3.3866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "earth-heavy-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "rock-break-1",
+      "offsetTicks": 0,
+      "durationTicks": 30,
+      "gain": 0.7,
+      "pitchRatio": 0.9,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-heavy-sfx-5",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: sfx-5",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-sfx-5",
+     "params": {
+      "source": "sample",
+      "sound": "rock-fall-1",
+      "offsetTicks": 25,
+      "durationTicks": 50,
+      "gain": 0.5,
+      "pitchRatio": 0.9,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-heavy",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy",
+     "params": {
+      "graphId": "graph-earth-heavy"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "earth-heavy-e-sfx-1-sfx-mix",
+     "source": {
+      "nodeId": "earth-heavy-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-sfx-2-sfx-mix",
+     "source": {
+      "nodeId": "earth-heavy-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "earth-heavy-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "earth-heavy-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "earth-heavy-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "earth-heavy-e-sfx-4-sfx-mix",
+     "source": {
+      "nodeId": "earth-heavy-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "earth-heavy-e-sfx-5-sfx-mix",
+     "source": {
+      "nodeId": "earth-heavy-sfx-5",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 4
+    },
+    {
+     "id": "earth-heavy-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "earth-heavy-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "earth-heavy-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-group-visual",
+     "source": {
+      "nodeId": "earth-heavy",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-group-pulsewin-start",
+     "source": {
+      "nodeId": "earth-heavy",
+      "port": "pulsewin-start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-group-erupt-start",
+     "source": {
+      "nodeId": "earth-heavy",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-group-erupt-start-2",
+     "source": {
+      "nodeId": "earth-heavy",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-group-erupt-start-3",
+     "source": {
+      "nodeId": "earth-heavy",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-group-erupt-start-4",
+     "source": {
+      "nodeId": "earth-heavy",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-sfx-5",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-earth-heavy",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "pulsewin-start",
+     "label": "Pulsewin-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "erupt-start",
+     "label": "Erupt-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "earth-heavy-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "earth-heavy-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "earth-heavy-erupt",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: erupt",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-erupt",
+     "params": {
+      "startTicks": 30,
+      "durationTicks": 30,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "earth-heavy-floor",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: floor",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-floor",
+     "params": {
+      "offset": [
+       0,
+       0.02,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-heavy-pulsewin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: pulsewin",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-pulsewin",
+     "params": {
+      "startTicks": 12,
+      "durationTicks": 18,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "earth-heavy-pulsemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: pulsemat",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-pulsemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "ripple-ring",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#7A6A58",
+       "alpha": 1
+      },
+      "opacity": 0.7,
+      "recolorFrom": {
+       "srgb": "#7A6A58",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A6A58",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-pulse",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: pulse",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-pulse",
+     "params": {
+      "size": 2.8,
+      "alignment": "worldAxis",
+      "worldAxis": [
+       0,
+       1,
+       0
+      ],
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.14
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-rockmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: rockmat",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-rockmat",
+     "params": {
+      "blend": "normal",
+      "tint": {
+       "srgb": "#7A6654",
+       "alpha": 1
+      },
+      "roughness": 0.85,
+      "metalness": 0,
+      "emission": 0,
+      "reflection": 0.3,
+      "surfaceDetail": 0.75,
+      "detailScale": 5,
+      "colorVariation": 0.7,
+      "recolorFrom": {
+       "srgb": "#7A6654",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A6654",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-lightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: lightwin",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-lightwin",
+     "params": {
+      "startTicks": 24,
+      "durationTicks": 150,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "earth-heavy-lamp",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: lamp",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-lamp",
+     "params": {
+      "offset": [
+       1.8,
+       3.5,
+       2.4
+      ]
+     }
+    },
+    {
+     "id": "earth-heavy-light",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: light",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-light",
+     "params": {
+      "color": {
+       "srgb": "#FFE6CC",
+       "alpha": 1
+      },
+      "intensity": 14,
+      "range": 10,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.05,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FFE6CC",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFE6CC",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-stonesa",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesa",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesa",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.55,
+      "radius": 0.5,
+      "burst": 3,
+      "rate": 0,
+      "speedMin": 1.5,
+      "speedMax": 3.2,
+      "lifetimeMin": 2.4,
+      "lifetimeMax": 2.9
+     }
+    },
+    {
+     "id": "earth-heavy-stonesaip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesaip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesaip",
+     "params": {
+      "sizeMin": 0.35,
+      "sizeMax": 0.7,
+      "angularVelocityMin": -5,
+      "angularVelocityMax": 5
+     }
+    },
+    {
+     "id": "earth-heavy-stonesag",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesag",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-heavy-stonesadrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesadrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesadrag",
+     "params": {
+      "coefficient": 0.15
+     }
+    },
+    {
+     "id": "earth-heavy-stonesafloorhit",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesafloorhit",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesafloorhit",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.15,
+      "friction": 0.7,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "earth-heavy-stonesamesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesamesh",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesamesh",
+     "params": {
+      "mesh": "rock-a",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.85,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-stonesb",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesb",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesb",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.55,
+      "radius": 0.5,
+      "burst": 3,
+      "rate": 0,
+      "speedMin": 1.5,
+      "speedMax": 3.2,
+      "lifetimeMin": 2.4,
+      "lifetimeMax": 2.9
+     }
+    },
+    {
+     "id": "earth-heavy-stonesbip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesbip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesbip",
+     "params": {
+      "sizeMin": 0.35,
+      "sizeMax": 0.7,
+      "angularVelocityMin": -5,
+      "angularVelocityMax": 5
+     }
+    },
+    {
+     "id": "earth-heavy-stonesbg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesbg",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesbg",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-heavy-stonesbdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesbdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesbdrag",
+     "params": {
+      "coefficient": 0.15
+     }
+    },
+    {
+     "id": "earth-heavy-stonesbfloorhit",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesbfloorhit",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesbfloorhit",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.15,
+      "friction": 0.7,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "earth-heavy-stonesbmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesbmesh",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesbmesh",
+     "params": {
+      "mesh": "rock-b",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.85,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-stonesc",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonesc",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonesc",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.55,
+      "radius": 0.5,
+      "burst": 3,
+      "rate": 0,
+      "speedMin": 1.5,
+      "speedMax": 3.2,
+      "lifetimeMin": 2.4,
+      "lifetimeMax": 2.9
+     }
+    },
+    {
+     "id": "earth-heavy-stonescip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonescip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonescip",
+     "params": {
+      "sizeMin": 0.35,
+      "sizeMax": 0.7,
+      "angularVelocityMin": -5,
+      "angularVelocityMax": 5
+     }
+    },
+    {
+     "id": "earth-heavy-stonescg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonescg",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonescg",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-heavy-stonescdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonescdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonescdrag",
+     "params": {
+      "coefficient": 0.15
+     }
+    },
+    {
+     "id": "earth-heavy-stonescfloorhit",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonescfloorhit",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonescfloorhit",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.15,
+      "friction": 0.7,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "earth-heavy-stonescmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: stonescmesh",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-stonescmesh",
+     "params": {
+      "mesh": "rock-c",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.85,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-chips",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: chips",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-chips",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.8,
+      "radius": 0.4,
+      "burst": 24,
+      "rate": 0,
+      "speedMin": 1.5,
+      "speedMax": 4,
+      "lifetimeMin": 0.5,
+      "lifetimeMax": 1.5
+     }
+    },
+    {
+     "id": "earth-heavy-chipip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: chipip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-chipip",
+     "params": {
+      "sizeMin": 0.04,
+      "sizeMax": 0.12,
+      "angularVelocityMin": -9,
+      "angularVelocityMax": 9
+     }
+    },
+    {
+     "id": "earth-heavy-chipsg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: chipsg",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-chipsg",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-heavy-chipsdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: chipsdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-chipsdrag",
+     "params": {
+      "coefficient": 0.15
+     }
+    },
+    {
+     "id": "earth-heavy-chipsfloorhit",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: chipsfloorhit",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-chipsfloorhit",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.15,
+      "friction": 0.7,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "earth-heavy-chipmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: chipmesh",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-chipmesh",
+     "params": {
+      "mesh": "rock-c",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-dust",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: dust",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-dust",
+     "params": {
+      "shape": "disc",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "radius": 0.5,
+      "burst": 30,
+      "rate": 14,
+      "speedMin": 0.3,
+      "speedMax": 1.2,
+      "lifetimeMin": 1,
+      "lifetimeMax": 2.5
+     }
+    },
+    {
+     "id": "earth-heavy-dustip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: dustip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-dustip",
+     "params": {
+      "sizeMin": 0.3,
+      "sizeMax": 0.5,
+      "randomFrameStart": true,
+      "rotationMin": 0,
+      "rotationMax": 6.283,
+      "angularVelocityMin": -0.3,
+      "angularVelocityMax": 0.3
+     }
+    },
+    {
+     "id": "earth-heavy-dustdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: dustdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-dustdrag",
+     "params": {
+      "coefficient": 1.4
+     }
+    },
+    {
+     "id": "earth-heavy-dustlift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: dustlift",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-dustlift",
+     "params": {
+      "acceleration": [
+       0,
+       0.35,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-heavy-dustnoise",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: dustnoise",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-dustnoise",
+     "params": {
+      "mode": "curl",
+      "amplitude": 0.6,
+      "frequency": 0.6,
+      "evolution": 0.4
+     }
+    },
+    {
+     "id": "earth-heavy-dustmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: dustmat",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-dustmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#A89A86",
+       "alpha": 1
+      },
+      "opacity": 1,
+      "groundFade": 0.25,
+      "recolorFrom": {
+       "srgb": "#A89A86",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#A89A86",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-dustbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: dustbb",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-dustbb",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 2.6
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.12,
+         "y": 0.55
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-puffs",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: puffs",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-puffs",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.05,
+      "burst": 2,
+      "rate": 0,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "lifetimeMin": 0.6,
+      "lifetimeMax": 1.1,
+      "useEventPosition": true
+     }
+    },
+    {
+     "id": "earth-heavy-puffip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: puffip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-puffip",
+     "params": {
+      "sizeMin": 0.2,
+      "sizeMax": 0.35,
+      "randomFrameStart": true
+     }
+    },
+    {
+     "id": "earth-heavy-puffdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: puffdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-puffdrag",
+     "params": {
+      "coefficient": 1.6
+     }
+    },
+    {
+     "id": "earth-heavy-puffbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: heavy eruption: puffbb",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-puffbb",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 1.8
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-heavy-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "earth-heavy-out-pulsewin-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: pulsewin-start",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-out-pulsewin-start",
+     "params": {
+      "portId": "pulsewin-start"
+     }
+    },
+    {
+     "id": "earth-heavy-out-erupt-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: erupt-start",
+     "enabled": true,
+     "randomStreamId": "rs-earth-heavy-out-erupt-start",
+     "params": {
+      "portId": "erupt-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "earth-heavy-e-node-target-floor",
+     "source": {
+      "nodeId": "earth-heavy-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-floor",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-floor-pulse",
+     "source": {
+      "nodeId": "earth-heavy-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-pulse",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-pulsemat-pulse",
+     "source": {
+      "nodeId": "earth-heavy-pulsemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-heavy-pulse",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-pulsewin-pulse",
+     "source": {
+      "nodeId": "earth-heavy-pulsewin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "earth-heavy-pulse",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-pulse-out-visual",
+     "source": {
+      "nodeId": "earth-heavy-pulse",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-node-target-lamp",
+     "source": {
+      "nodeId": "earth-heavy-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-lamp",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-lamp-light",
+     "source": {
+      "nodeId": "earth-heavy-lamp",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-light",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-lightwin-light",
+     "source": {
+      "nodeId": "earth-heavy-lightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "earth-heavy-light",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-light-out-visual",
+     "source": {
+      "nodeId": "earth-heavy-light",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "earth-heavy-e-node-target-stonesa",
+     "source": {
+      "nodeId": "earth-heavy-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesa",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-erupt-stonesa",
+     "source": {
+      "nodeId": "earth-heavy-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesa",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesa-stonesaip",
+     "source": {
+      "nodeId": "earth-heavy-stonesa",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesaip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesaip-stonesag",
+     "source": {
+      "nodeId": "earth-heavy-stonesaip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesag-stonesadrag",
+     "source": {
+      "nodeId": "earth-heavy-stonesag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesadrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesadrag-stonesafloorhit",
+     "source": {
+      "nodeId": "earth-heavy-stonesadrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesafloorhit",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesafloorhit-stonesamesh",
+     "source": {
+      "nodeId": "earth-heavy-stonesafloorhit",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesamesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-rockmat-stonesamesh",
+     "source": {
+      "nodeId": "earth-heavy-rockmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesamesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesamesh-out-visual",
+     "source": {
+      "nodeId": "earth-heavy-stonesamesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "earth-heavy-e-node-target-stonesb",
+     "source": {
+      "nodeId": "earth-heavy-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesb",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-erupt-stonesb",
+     "source": {
+      "nodeId": "earth-heavy-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesb",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesb-stonesbip",
+     "source": {
+      "nodeId": "earth-heavy-stonesb",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesbip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesbip-stonesbg",
+     "source": {
+      "nodeId": "earth-heavy-stonesbip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesbg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesbg-stonesbdrag",
+     "source": {
+      "nodeId": "earth-heavy-stonesbg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesbdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesbdrag-stonesbfloorhit",
+     "source": {
+      "nodeId": "earth-heavy-stonesbdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesbfloorhit",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesbfloorhit-stonesbmesh",
+     "source": {
+      "nodeId": "earth-heavy-stonesbfloorhit",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesbmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-rockmat-stonesbmesh",
+     "source": {
+      "nodeId": "earth-heavy-rockmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesbmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesbmesh-out-visual",
+     "source": {
+      "nodeId": "earth-heavy-stonesbmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "earth-heavy-e-node-target-stonesc",
+     "source": {
+      "nodeId": "earth-heavy-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesc",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-erupt-stonesc",
+     "source": {
+      "nodeId": "earth-heavy-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonesc",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesc-stonescip",
+     "source": {
+      "nodeId": "earth-heavy-stonesc",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonescip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonescip-stonescg",
+     "source": {
+      "nodeId": "earth-heavy-stonescip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonescg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonescg-stonescdrag",
+     "source": {
+      "nodeId": "earth-heavy-stonescg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonescdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonescdrag-stonescfloorhit",
+     "source": {
+      "nodeId": "earth-heavy-stonescdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonescfloorhit",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonescfloorhit-stonescmesh",
+     "source": {
+      "nodeId": "earth-heavy-stonescfloorhit",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonescmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-rockmat-stonescmesh",
+     "source": {
+      "nodeId": "earth-heavy-rockmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-heavy-stonescmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonescmesh-out-visual",
+     "source": {
+      "nodeId": "earth-heavy-stonescmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "earth-heavy-e-node-target-chips",
+     "source": {
+      "nodeId": "earth-heavy-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-chips",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-erupt-chips",
+     "source": {
+      "nodeId": "earth-heavy-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-chips",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-chips-chipip",
+     "source": {
+      "nodeId": "earth-heavy-chips",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-chipip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-chipip-chipsg",
+     "source": {
+      "nodeId": "earth-heavy-chipip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-chipsg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-chipsg-chipsdrag",
+     "source": {
+      "nodeId": "earth-heavy-chipsg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-chipsdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-chipsdrag-chipsfloorhit",
+     "source": {
+      "nodeId": "earth-heavy-chipsdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-chipsfloorhit",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-chipsfloorhit-chipmesh",
+     "source": {
+      "nodeId": "earth-heavy-chipsfloorhit",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-chipmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-rockmat-chipmesh",
+     "source": {
+      "nodeId": "earth-heavy-rockmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-heavy-chipmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-chipmesh-out-visual",
+     "source": {
+      "nodeId": "earth-heavy-chipmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "earth-heavy-e-floor-dust",
+     "source": {
+      "nodeId": "earth-heavy-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dust",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-erupt-dust",
+     "source": {
+      "nodeId": "earth-heavy-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dust",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-erupt-dust-2",
+     "source": {
+      "nodeId": "earth-heavy-erupt",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dust",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-dust-dustip",
+     "source": {
+      "nodeId": "earth-heavy-dust",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dustip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-dustip-dustdrag",
+     "source": {
+      "nodeId": "earth-heavy-dustip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dustdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-dustdrag-dustlift",
+     "source": {
+      "nodeId": "earth-heavy-dustdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dustlift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-dustlift-dustnoise",
+     "source": {
+      "nodeId": "earth-heavy-dustlift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dustnoise",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-dustnoise-dustbb",
+     "source": {
+      "nodeId": "earth-heavy-dustnoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dustbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-dustmat-dustbb",
+     "source": {
+      "nodeId": "earth-heavy-dustmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-heavy-dustbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-dustbb-out-visual",
+     "source": {
+      "nodeId": "earth-heavy-dustbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "earth-heavy-e-stonesafloorhit-puffs",
+     "source": {
+      "nodeId": "earth-heavy-stonesafloorhit",
+      "port": "collision"
+     },
+     "target": {
+      "nodeId": "earth-heavy-puffs",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-stonesbfloorhit-puffs",
+     "source": {
+      "nodeId": "earth-heavy-stonesbfloorhit",
+      "port": "collision"
+     },
+     "target": {
+      "nodeId": "earth-heavy-puffs",
+      "port": "trigger"
+     },
+     "order": 1
+    },
+    {
+     "id": "earth-heavy-e-stonescfloorhit-puffs",
+     "source": {
+      "nodeId": "earth-heavy-stonescfloorhit",
+      "port": "collision"
+     },
+     "target": {
+      "nodeId": "earth-heavy-puffs",
+      "port": "trigger"
+     },
+     "order": 2
+    },
+    {
+     "id": "earth-heavy-e-puffs-puffip",
+     "source": {
+      "nodeId": "earth-heavy-puffs",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-puffip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-puffip-puffdrag",
+     "source": {
+      "nodeId": "earth-heavy-puffip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-puffdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-puffdrag-puffbb",
+     "source": {
+      "nodeId": "earth-heavy-puffdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-heavy-puffbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-dustmat-puffbb",
+     "source": {
+      "nodeId": "earth-heavy-dustmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-heavy-puffbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-puffbb-out-visual",
+     "source": {
+      "nodeId": "earth-heavy-puffbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "earth-heavy-e-pulsewin-out-pulsewin-start",
+     "source": {
+      "nodeId": "earth-heavy-pulsewin",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-pulsewin-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-heavy-e-erupt-out-erupt-start",
+     "source": {
+      "nodeId": "earth-heavy-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-heavy-out-erupt-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-earth-heavy-start-at",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 570,
+   "step": 1,
+   "section": "Earth: heavy eruption",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-erupt",
+     "parameter": "startTicks",
+     "offset": 30
+    },
+    {
+     "nodeId": "earth-heavy-pulsewin",
+     "parameter": "startTicks",
+     "offset": 12
+    },
+    {
+     "nodeId": "earth-heavy-lightwin",
+     "parameter": "startTicks",
+     "offset": 24
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-colour-shift",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Earth: heavy eruption",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-pulsemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "earth-heavy-rockmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "earth-heavy-light",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "earth-heavy-dustmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FFE6CC"
+  },
+  {
+   "id": "ctl-earth-heavy-colour-main",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Rock colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#7A6654",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#7A6654",
+    "alpha": 1
+   },
+   "section": "Earth: heavy eruption",
+   "description": "Colour of just the rock: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-rockmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-colour-smoke",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Smoke & dust colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#A89A86",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#A89A86",
+    "alpha": 1
+   },
+   "section": "Earth: heavy eruption",
+   "description": "Colour of just the smoke & dust: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-dustmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-colour-flash",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#7A6A58",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#7A6A58",
+    "alpha": 1
+   },
+   "section": "Earth: heavy eruption",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-pulsemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-colour-light",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFE6CC",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFE6CC",
+    "alpha": 1
+   },
+   "section": "Earth: heavy eruption",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-light",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-stones",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Stones per shape",
+   "type": "integer",
+   "unit": "none",
+   "value": 3,
+   "default": 3,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Earth: heavy eruption",
+   "description": "Earth: heavy eruption: stonesa.burst, stonesb.burst, stonesc.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-stonesa",
+     "parameter": "burst"
+    },
+    {
+     "nodeId": "earth-heavy-stonesb",
+     "parameter": "burst"
+    },
+    {
+     "nodeId": "earth-heavy-stonesc",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-size",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Stone size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.7,
+   "default": 0.7,
+   "min": 0.002,
+   "max": 20,
+   "section": "Earth: heavy eruption",
+   "description": "Earth: heavy eruption: stonesaip.sizeMax, stonesbip.sizeMax, stonescip.sizeMax, stonesaip.sizeMin ×0.5, stonesbip.sizeMin ×0.5, stonescip.sizeMin ×0.5",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-stonesaip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "earth-heavy-stonesbip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "earth-heavy-stonescip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "earth-heavy-stonesaip",
+     "parameter": "sizeMin",
+     "scale": 0.5
+    },
+    {
+     "nodeId": "earth-heavy-stonesbip",
+     "parameter": "sizeMin",
+     "scale": 0.5
+    },
+    {
+     "nodeId": "earth-heavy-stonescip",
+     "parameter": "sizeMin",
+     "scale": 0.5
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-force",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Eruption force",
+   "type": "number",
+   "unit": "metersPerSecond",
+   "value": 3.2,
+   "default": 3.2,
+   "min": 0,
+   "max": 83.33333333333334,
+   "section": "Earth: heavy eruption",
+   "description": "Earth: heavy eruption: stonesa.speedMax, stonesb.speedMax, stonesc.speedMax, chips.speedMax ×1.2, stonesa.speedMin ×0.4688, stonesb.speedMin ×0.4688, stonesc.speedMin ×0.4688, chips.speedMin ×0.4688",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-stonesa",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "earth-heavy-stonesb",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "earth-heavy-stonesc",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "earth-heavy-chips",
+     "parameter": "speedMax",
+     "scale": 1.2
+    },
+    {
+     "nodeId": "earth-heavy-stonesa",
+     "parameter": "speedMin",
+     "scale": 0.4688
+    },
+    {
+     "nodeId": "earth-heavy-stonesb",
+     "parameter": "speedMin",
+     "scale": 0.4688
+    },
+    {
+     "nodeId": "earth-heavy-stonesc",
+     "parameter": "speedMin",
+     "scale": 0.4688
+    },
+    {
+     "nodeId": "earth-heavy-chips",
+     "parameter": "speedMin",
+     "scale": 0.4688
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-spread",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Spread",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.5,
+   "default": 0.5,
+   "min": 0,
+   "max": 20,
+   "section": "Earth: heavy eruption",
+   "description": "Earth: heavy eruption: stonesa.radius, stonesb.radius, stonesc.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-stonesa",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "earth-heavy-stonesb",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "earth-heavy-stonesc",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-bounce",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Bounce",
+   "type": "number",
+   "unit": "normalized",
+   "value": 0.15,
+   "default": 0.15,
+   "min": 0,
+   "max": 1,
+   "section": "Earth: heavy eruption",
+   "description": "Earth: heavy eruption: stonesafloorhit.restitution, stonesbfloorhit.restitution, stonescfloorhit.restitution",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-stonesafloorhit",
+     "parameter": "restitution"
+    },
+    {
+     "nodeId": "earth-heavy-stonesbfloorhit",
+     "parameter": "restitution"
+    },
+    {
+     "nodeId": "earth-heavy-stonescfloorhit",
+     "parameter": "restitution"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-heavy-dust",
+   "scopeGraphId": "graph-earth-heavy",
+   "label": "Dust density",
+   "type": "integer",
+   "unit": "none",
+   "value": 30,
+   "default": 30,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Earth: heavy eruption",
+   "description": "Earth: heavy eruption: dust.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-heavy-dust",
+     "parameter": "burst"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "earth-heavy-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "earth-heavy-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "earth-heavy-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "earth-heavy-sfx-2": {
+      "x": 780,
+      "y": 380
+     },
+     "earth-heavy-sfx-3": {
+      "x": 1040,
+      "y": 380
+     },
+     "earth-heavy-sfx-3-fade": {
+      "x": 1300,
+      "y": 380
+     },
+     "earth-heavy-sfx-4": {
+      "x": 0,
+      "y": 550
+     },
+     "earth-heavy-sfx-5": {
+      "x": 260,
+      "y": 550
+     },
+     "earth-heavy": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-earth-heavy": {
+    "nodes": {
+     "earth-heavy-erupt": {
+      "x": 0,
+      "y": 0
+     },
+     "earth-heavy-floor": {
+      "x": 260,
+      "y": 0
+     },
+     "earth-heavy-pulsewin": {
+      "x": 520,
+      "y": 0
+     },
+     "earth-heavy-pulsemat": {
+      "x": 780,
+      "y": 0
+     },
+     "earth-heavy-pulse": {
+      "x": 1040,
+      "y": 0
+     },
+     "earth-heavy-rockmat": {
+      "x": 1300,
+      "y": 0
+     },
+     "earth-heavy-lightwin": {
+      "x": 0,
+      "y": 170
+     },
+     "earth-heavy-lamp": {
+      "x": 260,
+      "y": 170
+     },
+     "earth-heavy-light": {
+      "x": 520,
+      "y": 170
+     },
+     "earth-heavy-stonesa": {
+      "x": 780,
+      "y": 170
+     },
+     "earth-heavy-stonesaip": {
+      "x": 1040,
+      "y": 170
+     },
+     "earth-heavy-stonesag": {
+      "x": 1300,
+      "y": 170
+     },
+     "earth-heavy-stonesadrag": {
+      "x": 0,
+      "y": 340
+     },
+     "earth-heavy-stonesafloorhit": {
+      "x": 260,
+      "y": 340
+     },
+     "earth-heavy-stonesamesh": {
+      "x": 520,
+      "y": 340
+     },
+     "earth-heavy-stonesb": {
+      "x": 780,
+      "y": 340
+     },
+     "earth-heavy-stonesbip": {
+      "x": 1040,
+      "y": 340
+     },
+     "earth-heavy-stonesbg": {
+      "x": 1300,
+      "y": 340
+     },
+     "earth-heavy-stonesbdrag": {
+      "x": 0,
+      "y": 510
+     },
+     "earth-heavy-stonesbfloorhit": {
+      "x": 260,
+      "y": 510
+     },
+     "earth-heavy-stonesbmesh": {
+      "x": 520,
+      "y": 510
+     },
+     "earth-heavy-stonesc": {
+      "x": 780,
+      "y": 510
+     },
+     "earth-heavy-stonescip": {
+      "x": 1040,
+      "y": 510
+     },
+     "earth-heavy-stonescg": {
+      "x": 1300,
+      "y": 510
+     },
+     "earth-heavy-stonescdrag": {
+      "x": 0,
+      "y": 680
+     },
+     "earth-heavy-stonescfloorhit": {
+      "x": 260,
+      "y": 680
+     },
+     "earth-heavy-stonescmesh": {
+      "x": 520,
+      "y": 680
+     },
+     "earth-heavy-chips": {
+      "x": 780,
+      "y": 680
+     },
+     "earth-heavy-chipip": {
+      "x": 1040,
+      "y": 680
+     },
+     "earth-heavy-chipsg": {
+      "x": 1300,
+      "y": 680
+     },
+     "earth-heavy-chipsdrag": {
+      "x": 0,
+      "y": 850
+     },
+     "earth-heavy-chipsfloorhit": {
+      "x": 260,
+      "y": 850
+     },
+     "earth-heavy-chipmesh": {
+      "x": 520,
+      "y": 850
+     },
+     "earth-heavy-dust": {
+      "x": 780,
+      "y": 850
+     },
+     "earth-heavy-dustip": {
+      "x": 1040,
+      "y": 850
+     },
+     "earth-heavy-dustdrag": {
+      "x": 1300,
+      "y": 850
+     },
+     "earth-heavy-dustlift": {
+      "x": 0,
+      "y": 1020
+     },
+     "earth-heavy-dustnoise": {
+      "x": 260,
+      "y": 1020
+     },
+     "earth-heavy-dustmat": {
+      "x": 520,
+      "y": 1020
+     },
+     "earth-heavy-dustbb": {
+      "x": 780,
+      "y": 1020
+     },
+     "earth-heavy-puffs": {
+      "x": 1040,
+      "y": 1020
+     },
+     "earth-heavy-puffip": {
+      "x": 1300,
+      "y": 1020
+     },
+     "earth-heavy-puffdrag": {
+      "x": 0,
+      "y": 1190
+     },
+     "earth-heavy-puffbb": {
+      "x": 260,
+      "y": 1190
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

@@ -1,0 +1,839 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-guardSpark",
+ "name": "Lanternfall: guardSpark",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 142,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "spark-burst-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Spark burst: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "spark-burst-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Spark burst: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "spark-burst-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Spark burst: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "spark-1",
+      "offsetTicks": 0,
+      "durationTicks": 20,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "spark-burst",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Spark burst",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst",
+     "params": {
+      "graphId": "graph-spark-burst"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "spark-burst-e-sfx-1-sfx-mix",
+     "source": {
+      "nodeId": "spark-burst-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "spark-burst-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "spark-burst-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "spark-burst-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "spark-burst-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-group-visual",
+     "source": {
+      "nodeId": "spark-burst",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-group-sched-start",
+     "source": {
+      "nodeId": "spark-burst",
+      "port": "sched-start"
+     },
+     "target": {
+      "nodeId": "spark-burst-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "spark-burst",
+      "port": "source"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-spark-burst",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "sched-start",
+     "label": "Sched-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "spark-burst-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "spark-burst-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "target",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "spark-burst-sched",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Spark burst: sched",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-sched",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 1,
+      "mode": "repeat",
+      "repeatCount": 3,
+      "repeatIntervalTicks": 30
+     }
+    },
+    {
+     "id": "spark-burst-em",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Spark burst: em",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-em",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 1.1,
+      "radius": 0.05,
+      "burst": 90,
+      "rate": 0,
+      "speedMin": 3,
+      "speedMax": 8,
+      "lifetimeMin": 0.5,
+      "lifetimeMax": 1.1
+     }
+    },
+    {
+     "id": "spark-burst-ip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Spark burst: ip",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-ip",
+     "params": {
+      "sizeMin": 0.025,
+      "sizeMax": 0.045,
+      "rotationMin": 0,
+      "rotationMax": 0,
+      "angularVelocityMin": 0,
+      "angularVelocityMax": 0
+     }
+    },
+    {
+     "id": "spark-burst-grav",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Spark burst: grav",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-grav",
+     "params": {}
+    },
+    {
+     "id": "spark-burst-drag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Spark burst: drag",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-drag",
+     "params": {
+      "coefficient": 0.9
+     }
+    },
+    {
+     "id": "spark-burst-mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Spark burst: mat",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-mat",
+     "params": {
+      "blend": "additive",
+      "emission": 1
+     }
+    },
+    {
+     "id": "spark-burst-bb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Spark burst: bb",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-bb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 7,
+      "pivot": 0.85,
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.3,
+         "color": {
+          "srgb": "#FFC060",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.7,
+         "color": {
+          "srgb": "#FF4010",
+          "alpha": 0.8
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#801000",
+          "alpha": 0
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "spark-burst-trailmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Spark burst: trailmat",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-trailmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF9A40",
+       "alpha": 1
+      },
+      "opacity": 0.8
+     }
+    },
+    {
+     "id": "spark-burst-trail",
+     "type": "ParticleTrail",
+     "definitionVersion": 1,
+     "label": "Spark burst: trail",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-trail",
+     "params": {
+      "history": 0.25,
+      "width": 0.018,
+      "endFade": 0.4
+     }
+    },
+    {
+     "id": "spark-burst-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "spark-burst-out-sched-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: sched-start",
+     "enabled": true,
+     "randomStreamId": "rs-spark-burst-out-sched-start",
+     "params": {
+      "portId": "sched-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "spark-burst-e-node-source-em",
+     "source": {
+      "nodeId": "spark-burst-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "spark-burst-em",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-sched-em",
+     "source": {
+      "nodeId": "spark-burst-sched",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "spark-burst-em",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-em-ip",
+     "source": {
+      "nodeId": "spark-burst-em",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "spark-burst-ip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-ip-grav",
+     "source": {
+      "nodeId": "spark-burst-ip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "spark-burst-grav",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-grav-drag",
+     "source": {
+      "nodeId": "spark-burst-grav",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "spark-burst-drag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-drag-bb",
+     "source": {
+      "nodeId": "spark-burst-drag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "spark-burst-bb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-mat-bb",
+     "source": {
+      "nodeId": "spark-burst-mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "spark-burst-bb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-bb-out-visual",
+     "source": {
+      "nodeId": "spark-burst-bb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "spark-burst-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-drag-trail",
+     "source": {
+      "nodeId": "spark-burst-drag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "spark-burst-trail",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-trailmat-trail",
+     "source": {
+      "nodeId": "spark-burst-trailmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "spark-burst-trail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "spark-burst-e-trail-out-visual",
+     "source": {
+      "nodeId": "spark-burst-trail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "spark-burst-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "spark-burst-e-sched-out-sched-start",
+     "source": {
+      "nodeId": "spark-burst-sched",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "spark-burst-out-sched-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-spark-burst-start-at",
+   "scopeGraphId": "graph-spark-burst",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "section": "Spark burst",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "spark-burst-sched",
+     "parameter": "startTicks"
+    }
+   ]
+  },
+  {
+   "id": "ctl-spark-burst-colour-shift",
+   "scopeGraphId": "graph-spark-burst",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Spark burst",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "spark-burst-mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "spark-burst-trailmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FF4010"
+  },
+  {
+   "id": "ctl-spark-burst-count",
+   "scopeGraphId": "graph-spark-burst",
+   "label": "Sparks per burst",
+   "type": "integer",
+   "unit": "none",
+   "value": 90,
+   "default": 90,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Spark burst",
+   "description": "Spark burst: em.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "spark-burst-em",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-spark-burst-speed",
+   "scopeGraphId": "graph-spark-burst",
+   "label": "Speed",
+   "type": "number",
+   "unit": "metersPerSecond",
+   "value": 8,
+   "default": 8,
+   "min": 0,
+   "max": 100,
+   "section": "Spark burst",
+   "description": "Spark burst: em.speedMax, em.speedMin ×0.375",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "spark-burst-em",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "spark-burst-em",
+     "parameter": "speedMin",
+     "scale": 0.375
+    }
+   ]
+  },
+  {
+   "id": "ctl-spark-burst-size",
+   "scopeGraphId": "graph-spark-burst",
+   "label": "Spark size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.045,
+   "default": 0.045,
+   "min": 0.0018181818181818182,
+   "max": 20,
+   "section": "Spark burst",
+   "description": "Spark burst: ip.sizeMax, ip.sizeMin ×0.55",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "spark-burst-ip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "spark-burst-ip",
+     "parameter": "sizeMin",
+     "scale": 0.55
+    }
+   ]
+  },
+  {
+   "id": "ctl-spark-burst-trail",
+   "scopeGraphId": "graph-spark-burst",
+   "label": "Trail length",
+   "type": "number",
+   "unit": "second",
+   "value": 0.25,
+   "default": 0.25,
+   "min": 0.016666666666666666,
+   "max": 2,
+   "section": "Spark burst",
+   "description": "Spark burst: trail.history",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "spark-burst-trail",
+     "parameter": "history"
+    }
+   ]
+  },
+  {
+   "id": "ctl-spark-burst-gravity-drag",
+   "scopeGraphId": "graph-spark-burst",
+   "label": "Air drag",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 0.9,
+   "default": 0.9,
+   "min": 0,
+   "max": 20,
+   "section": "Spark burst",
+   "description": "Spark burst: drag.coefficient",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "spark-burst-drag",
+     "parameter": "coefficient"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "spark-burst-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "spark-burst-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "spark-burst-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "spark-burst": {
+      "x": -300,
+      "y": 540
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-spark-burst": {
+    "nodes": {
+     "spark-burst-sched": {
+      "x": 0,
+      "y": 0
+     },
+     "spark-burst-em": {
+      "x": 260,
+      "y": 0
+     },
+     "spark-burst-ip": {
+      "x": 520,
+      "y": 0
+     },
+     "spark-burst-grav": {
+      "x": 780,
+      "y": 0
+     },
+     "spark-burst-drag": {
+      "x": 1040,
+      "y": 0
+     },
+     "spark-burst-mat": {
+      "x": 1300,
+      "y": 0
+     },
+     "spark-burst-bb": {
+      "x": 0,
+      "y": 170
+     },
+     "spark-burst-trailmat": {
+      "x": 260,
+      "y": 170
+     },
+     "spark-burst-trail": {
+      "x": 520,
+      "y": 170
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

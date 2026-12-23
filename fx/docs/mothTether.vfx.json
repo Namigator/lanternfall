@@ -1,0 +1,965 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-mothTether",
+ "name": "Lanternfall: mothTether",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1.1,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    8,
+    1,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 120,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "arc-beam-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Arc beam: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "arc-beam-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Arc beam: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "arc-beam-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arc beam: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "hum-1",
+      "offsetTicks": 0,
+      "durationTicks": 70,
+      "gain": 0.7,
+      "pitchRatio": 1.1,
+      "sampleLoop": true
+     }
+    },
+    {
+     "id": "arc-beam-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Arc beam: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-sfx-1-fade",
+     "params": {
+      "attack": 0.03,
+      "hold": 0.8866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "arc-beam-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arc beam: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "spark-2",
+      "offsetTicks": 0,
+      "durationTicks": 8,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "arc-beam-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arc beam: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "spark-1",
+      "offsetTicks": 17,
+      "durationTicks": 14,
+      "gain": 0.4,
+      "pitchRatio": 1.1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "arc-beam-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arc beam: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "spark-2",
+      "offsetTicks": 33,
+      "durationTicks": 8,
+      "gain": 0.4,
+      "pitchRatio": 0.9,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "arc-beam-sfx-5",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Arc beam: sfx-5",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-sfx-5",
+     "params": {
+      "source": "sample",
+      "sound": "spark-1",
+      "offsetTicks": 52,
+      "durationTicks": 14,
+      "gain": 0.35,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "arc-beam",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Arc beam",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam",
+     "params": {
+      "graphId": "graph-arc-beam"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "arc-beam-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "arc-beam-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "arc-beam-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-sfx-2-sfx-mix",
+     "source": {
+      "nodeId": "arc-beam-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "arc-beam-e-sfx-3-sfx-mix",
+     "source": {
+      "nodeId": "arc-beam-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "arc-beam-e-sfx-4-sfx-mix",
+     "source": {
+      "nodeId": "arc-beam-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "arc-beam-e-sfx-5-sfx-mix",
+     "source": {
+      "nodeId": "arc-beam-sfx-5",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 4
+    },
+    {
+     "id": "arc-beam-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "arc-beam-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "arc-beam-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-group-visual",
+     "source": {
+      "nodeId": "arc-beam",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-group-on-start",
+     "source": {
+      "nodeId": "arc-beam",
+      "port": "on-start"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-group-on-start-2",
+     "source": {
+      "nodeId": "arc-beam",
+      "port": "on-start"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-group-on-start-3",
+     "source": {
+      "nodeId": "arc-beam",
+      "port": "on-start"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-group-on-start-4",
+     "source": {
+      "nodeId": "arc-beam",
+      "port": "on-start"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-group-on-start-5",
+     "source": {
+      "nodeId": "arc-beam",
+      "port": "on-start"
+     },
+     "target": {
+      "nodeId": "arc-beam-sfx-5",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arc-beam",
+      "port": "source"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arc-beam",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-arc-beam",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    },
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "on-start",
+     "label": "On-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "arc-beam-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "arc-beam-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "arc-beam-line",
+     "type": "LinePath",
+     "definitionVersion": 1,
+     "label": "Arc beam: line",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-line",
+     "params": {
+      "samples": 48
+     }
+    },
+    {
+     "id": "arc-beam-jag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Arc beam: jag",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-jag",
+     "params": {
+      "amplitude": 0.18,
+      "regenerationHz": 20,
+      "samples": 48
+     }
+    },
+    {
+     "id": "arc-beam-on",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Arc beam: on",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-on",
+     "params": {
+      "startTicks": 5,
+      "durationTicks": 70,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "arc-beam-arcmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arc beam: arcmat",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-arcmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "electric-arc",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#B8E2FF",
+       "alpha": 1
+      },
+      "emission": 1.5
+     }
+    },
+    {
+     "id": "arc-beam-core",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arc beam: core",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-core",
+     "params": {
+      "width": 0.6,
+      "endFade": 0.08
+     }
+    },
+    {
+     "id": "arc-beam-glowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Arc beam: glowmat",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-glowmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#3A7BFF",
+       "alpha": 1
+      },
+      "opacity": 0.35
+     }
+    },
+    {
+     "id": "arc-beam-halo",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Arc beam: halo",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-halo",
+     "params": {
+      "width": 0.35,
+      "endFade": 0.1
+     }
+    },
+    {
+     "id": "arc-beam-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "arc-beam-out-on-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: on-start",
+     "enabled": true,
+     "randomStreamId": "rs-arc-beam-out-on-start",
+     "params": {
+      "portId": "on-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "arc-beam-e-node-source-line",
+     "source": {
+      "nodeId": "arc-beam-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arc-beam-line",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-node-target-line",
+     "source": {
+      "nodeId": "arc-beam-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "arc-beam-line",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-line-jag",
+     "source": {
+      "nodeId": "arc-beam-line",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arc-beam-jag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-jag-core",
+     "source": {
+      "nodeId": "arc-beam-jag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arc-beam-core",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-line-halo",
+     "source": {
+      "nodeId": "arc-beam-line",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "arc-beam-halo",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-arcmat-core",
+     "source": {
+      "nodeId": "arc-beam-arcmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arc-beam-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-glowmat-halo",
+     "source": {
+      "nodeId": "arc-beam-glowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "arc-beam-halo",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-on-core",
+     "source": {
+      "nodeId": "arc-beam-on",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arc-beam-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-on-halo",
+     "source": {
+      "nodeId": "arc-beam-on",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "arc-beam-halo",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-halo-out-visual",
+     "source": {
+      "nodeId": "arc-beam-halo",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arc-beam-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "arc-beam-e-core-out-visual",
+     "source": {
+      "nodeId": "arc-beam-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "arc-beam-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "arc-beam-e-on-out-on-start",
+     "source": {
+      "nodeId": "arc-beam-on",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "arc-beam-out-on-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-arc-beam-start-at",
+   "scopeGraphId": "graph-arc-beam",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 595,
+   "step": 1,
+   "section": "Arc beam",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "arc-beam-on",
+     "parameter": "startTicks",
+     "offset": 5
+    }
+   ]
+  },
+  {
+   "id": "ctl-arc-beam-colour-shift",
+   "scopeGraphId": "graph-arc-beam",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Arc beam",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arc-beam-arcmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "arc-beam-glowmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#3A7BFF"
+  },
+  {
+   "id": "ctl-arc-beam-width",
+   "scopeGraphId": "graph-arc-beam",
+   "label": "Beam width",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.9,
+   "default": 0.6,
+   "min": 0.001,
+   "max": 10,
+   "section": "Arc beam",
+   "description": "Arc beam: core.width",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arc-beam-core",
+     "parameter": "width"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arc-beam-jagged",
+   "scopeGraphId": "graph-arc-beam",
+   "label": "Jaggedness",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.07,
+   "default": 0.18,
+   "min": 0,
+   "max": 10,
+   "section": "Arc beam",
+   "description": "Arc beam: jag.amplitude",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "arc-beam-jag",
+     "parameter": "amplitude"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arc-beam-flicker",
+   "scopeGraphId": "graph-arc-beam",
+   "label": "Re-roll rate",
+   "type": "number",
+   "unit": "hertz",
+   "value": 10,
+   "default": 20,
+   "min": 0,
+   "max": 60,
+   "section": "Arc beam",
+   "description": "Arc beam: jag.regenerationHz",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "arc-beam-jag",
+     "parameter": "regenerationHz"
+    }
+   ]
+  },
+  {
+   "id": "ctl-arc-beam-glow",
+   "scopeGraphId": "graph-arc-beam",
+   "label": "Glow width",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.35,
+   "default": 0.35,
+   "min": 0.001,
+   "max": 10,
+   "section": "Arc beam",
+   "description": "Arc beam: halo.width",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "arc-beam-halo",
+     "parameter": "width"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "arc-beam-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "arc-beam-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "arc-beam-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "arc-beam-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "arc-beam-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "arc-beam-sfx-3": {
+      "x": 1300,
+      "y": 380
+     },
+     "arc-beam-sfx-4": {
+      "x": 0,
+      "y": 550
+     },
+     "arc-beam-sfx-5": {
+      "x": 260,
+      "y": 550
+     },
+     "arc-beam": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-arc-beam": {
+    "nodes": {
+     "arc-beam-line": {
+      "x": 0,
+      "y": 0
+     },
+     "arc-beam-jag": {
+      "x": 260,
+      "y": 0
+     },
+     "arc-beam-on": {
+      "x": 520,
+      "y": 0
+     },
+     "arc-beam-arcmat": {
+      "x": 780,
+      "y": 0
+     },
+     "arc-beam-core": {
+      "x": 1040,
+      "y": 0
+     },
+     "arc-beam-glowmat": {
+      "x": 1300,
+      "y": 0
+     },
+     "arc-beam-halo": {
+      "x": 0,
+      "y": 170
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

@@ -1,0 +1,2198 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-kiteStep",
+ "name": "Lanternfall: kiteStep",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    6,
+    1,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 198,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "wind-cut-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "wind-cut-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "wind-cut-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "gust-6",
+      "offsetTicks": 0,
+      "durationTicks": 150,
+      "gain": 0.55,
+      "pitchRatio": 0.8,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "wind-cut-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "gust-5",
+      "offsetTicks": 14,
+      "durationTicks": 150,
+      "gain": 0.45,
+      "pitchRatio": 0.85,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "wind-cut-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 2.2199999999999998,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "wind-cut-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "gust-1",
+      "offsetTicks": 40,
+      "durationTicks": 138,
+      "gain": 0.75,
+      "pitchRatio": 1.08,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "wind-cut-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-3-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 2.0199999999999996,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "wind-cut-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "gust-5",
+      "offsetTicks": 59,
+      "durationTicks": 119,
+      "gain": 0.65,
+      "pitchRatio": 0.92,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "wind-cut-sfx-4-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-4-fade",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-4-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.7033333333333334,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "wind-cut-sfx-5",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-5",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-5",
+     "params": {
+      "source": "sample",
+      "sound": "gust-4",
+      "offsetTicks": 90,
+      "durationTicks": 88,
+      "gain": 0.65,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "wind-cut-sfx-6",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-6",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-6",
+     "params": {
+      "source": "sample",
+      "sound": "blade-3",
+      "offsetTicks": 0,
+      "durationTicks": 14,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "wind-cut-sfx-7",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: sfx-7",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-sfx-7",
+     "params": {
+      "source": "sample",
+      "sound": "swish-6",
+      "offsetTicks": 20,
+      "durationTicks": 15,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "wind-cut",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut",
+     "params": {
+      "graphId": "graph-wind-cut"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "wind-cut-e-sfx-1-sfx-mix",
+     "source": {
+      "nodeId": "wind-cut-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "wind-cut-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "wind-cut-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "wind-cut-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "wind-cut-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "wind-cut-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "wind-cut-e-sfx-4-sfx-4-fade",
+     "source": {
+      "nodeId": "wind-cut-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-4-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-sfx-4-fade-sfx-mix",
+     "source": {
+      "nodeId": "wind-cut-sfx-4-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "wind-cut-e-sfx-5-sfx-mix",
+     "source": {
+      "nodeId": "wind-cut-sfx-5",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 4
+    },
+    {
+     "id": "wind-cut-e-sfx-6-sfx-mix",
+     "source": {
+      "nodeId": "wind-cut-sfx-6",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 5
+    },
+    {
+     "id": "wind-cut-e-sfx-7-sfx-mix",
+     "source": {
+      "nodeId": "wind-cut-sfx-7",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 6
+    },
+    {
+     "id": "wind-cut-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "wind-cut-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "wind-cut-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-group-visual",
+     "source": {
+      "nodeId": "wind-cut",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-group-gust-start",
+     "source": {
+      "nodeId": "wind-cut",
+      "port": "gust-start"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-group-gust-start-2",
+     "source": {
+      "nodeId": "wind-cut",
+      "port": "gust-start"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-group-gust-start-3",
+     "source": {
+      "nodeId": "wind-cut",
+      "port": "gust-start"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-group-gust-start-4",
+     "source": {
+      "nodeId": "wind-cut",
+      "port": "gust-start"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-group-gust-start-5",
+     "source": {
+      "nodeId": "wind-cut",
+      "port": "gust-start"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-5",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-group-streakwin-start",
+     "source": {
+      "nodeId": "wind-cut",
+      "port": "streakwin-start"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-6",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-group-streakwin-start-2",
+     "source": {
+      "nodeId": "wind-cut",
+      "port": "streakwin-start"
+     },
+     "target": {
+      "nodeId": "wind-cut-sfx-7",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut",
+      "port": "source"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-wind-cut",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    },
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "gust-start",
+     "label": "Gust-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "streakwin-start",
+     "label": "Streakwin-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "wind-cut-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "wind-cut-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "wind-cut-gust",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: gust",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-gust",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 138,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "wind-cut-envelope",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: envelope",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-envelope",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.3,
+         "y": 0.4
+        },
+        {
+         "x": 0.5,
+         "y": 1
+        },
+        {
+         "x": 1.4667,
+         "y": 0.85
+        },
+        {
+         "x": 1.8,
+         "y": 0.6
+        },
+        {
+         "x": 2.3,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "wind-cut-helix0",
+     "type": "HelixPath",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: helix0",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-helix0",
+     "params": {
+      "radius": 0.16,
+      "turns": 0.35,
+      "phase": 0,
+      "spin": 0.8,
+      "taper": "both",
+      "samples": 72
+     }
+    },
+    {
+     "id": "wind-cut-ribmat0",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribmat0",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribmat0",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "variant": 0,
+      "blend": "normal",
+      "tint": {
+       "srgb": "#5A948F",
+       "alpha": 1
+      },
+      "emission": 0.25,
+      "uvScroll": [
+       -4,
+       0
+      ],
+      "uvDistort": 0.06,
+      "recolorFrom": {
+       "srgb": "#5A948F",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#5A948F",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "wind-cut-ribfade0",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribfade0",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribfade0",
+     "params": {
+      "operation": "multiply",
+      "b": 0.85,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "wind-cut-ribbon0",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribbon0",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribbon0",
+     "params": {
+      "width": 0.10500000000000001,
+      "endFade": 0.3,
+      "uvMode": "tile",
+      "uvTileLength": 1.4
+     }
+    },
+    {
+     "id": "wind-cut-helix1",
+     "type": "HelixPath",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: helix1",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-helix1",
+     "params": {
+      "radius": 0.18,
+      "turns": 0.35,
+      "phase": 2.464,
+      "spin": 1,
+      "taper": "both",
+      "samples": 72
+     }
+    },
+    {
+     "id": "wind-cut-ribmat1",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribmat1",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribmat1",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "variant": 1,
+      "blend": "normal",
+      "tint": {
+       "srgb": "#6FA9A4",
+       "alpha": 1
+      },
+      "emission": 0.25,
+      "uvScroll": [
+       -4.6,
+       0
+      ],
+      "uvDistort": 0.06,
+      "recolorFrom": {
+       "srgb": "#5A948F",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#5A948F",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "wind-cut-ribfade1",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribfade1",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribfade1",
+     "params": {
+      "operation": "multiply",
+      "b": 0.77,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "wind-cut-ribbon1",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribbon1",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribbon1",
+     "params": {
+      "width": 0.15000000000000002,
+      "endFade": 0.3,
+      "uvMode": "tile",
+      "uvTileLength": 1.4
+     }
+    },
+    {
+     "id": "wind-cut-helix2",
+     "type": "HelixPath",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: helix2",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-helix2",
+     "params": {
+      "radius": 0.2,
+      "turns": 0.35,
+      "phase": 4.929,
+      "spin": 0.8,
+      "taper": "both",
+      "samples": 72
+     }
+    },
+    {
+     "id": "wind-cut-ribmat2",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribmat2",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribmat2",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "variant": 2,
+      "blend": "normal",
+      "tint": {
+       "srgb": "#5A948F",
+       "alpha": 1
+      },
+      "emission": 0.25,
+      "uvScroll": [
+       -5.2,
+       0
+      ],
+      "uvDistort": 0.06,
+      "recolorFrom": {
+       "srgb": "#5A948F",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#5A948F",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "wind-cut-ribfade2",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribfade2",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribfade2",
+     "params": {
+      "operation": "multiply",
+      "b": 0.69,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "wind-cut-ribbon2",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: ribbon2",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-ribbon2",
+     "params": {
+      "width": 0.195,
+      "endFade": 0.3,
+      "uvMode": "tile",
+      "uvTileLength": 1.4
+     }
+    },
+    {
+     "id": "wind-cut-streakwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: streakwin",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-streakwin",
+     "params": {
+      "startTicks": 18,
+      "durationTicks": 90,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "wind-cut-streaks",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: streaks",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-streaks",
+     "params": {
+      "shape": "cone",
+      "coneAngle": 0.12,
+      "radius": 0.24,
+      "rate": 80,
+      "burst": 0,
+      "speedMin": 6,
+      "speedMax": 9,
+      "lifetimeMin": 0.3,
+      "lifetimeMax": 0.6,
+      "direction": [
+       1,
+       0,
+       0
+      ],
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.3
+        },
+        {
+         "x": 0.15,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "wind-cut-streakip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: streakip",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-streakip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.04
+     }
+    },
+    {
+     "id": "wind-cut-streakmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: streakmat",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-streakmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "spark-streak",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#88B8B4",
+       "alpha": 1
+      },
+      "opacity": 0.75,
+      "emission": 0.1,
+      "recolorFrom": {
+       "srgb": "#88B8B4",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#88B8B4",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "wind-cut-streakbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: streakbb",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-streakbb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 12,
+      "pivot": 0.7,
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.15,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "wind-cut-wisps",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: wisps",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-wisps",
+     "params": {
+      "shape": "cone",
+      "coneAngle": 0.25,
+      "radius": 0.2,
+      "rate": 5,
+      "burst": 0,
+      "speedMin": 2,
+      "speedMax": 3.5,
+      "lifetimeMin": 0.9,
+      "lifetimeMax": 1.5,
+      "direction": [
+       1,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "wind-cut-wispip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: wispip",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-wispip",
+     "params": {
+      "sizeMin": 0.35,
+      "sizeMax": 0.6,
+      "randomFrameStart": true,
+      "rotationMin": 0,
+      "rotationMax": 6.283,
+      "angularVelocityMin": -1,
+      "angularVelocityMax": 1
+     }
+    },
+    {
+     "id": "wind-cut-swirl",
+     "type": "Vortex",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: swirl",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-swirl",
+     "params": {
+      "axis": [
+       1,
+       0,
+       0
+      ],
+      "tangential": 2.5,
+      "inward": 0.2,
+      "falloff": 2,
+      "strength": 1
+     }
+    },
+    {
+     "id": "wind-cut-wispdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: wispdrag",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-wispdrag",
+     "params": {
+      "coefficient": 0.6
+     }
+    },
+    {
+     "id": "wind-cut-wispmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: wispmat",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-wispmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#9CC4C0",
+       "alpha": 1
+      },
+      "opacity": 0.2,
+      "recolorFrom": {
+       "srgb": "#9CC4C0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9CC4C0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "wind-cut-wispbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Wind: cutting gust: wispbb",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-wispbb",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 1.6
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.3,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "wind-cut-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "wind-cut-out-gust-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: gust-start",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-out-gust-start",
+     "params": {
+      "portId": "gust-start"
+     }
+    },
+    {
+     "id": "wind-cut-out-streakwin-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: streakwin-start",
+     "enabled": true,
+     "randomStreamId": "rs-wind-cut-out-streakwin-start",
+     "params": {
+      "portId": "streakwin-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "wind-cut-e-node-source-helix0",
+     "source": {
+      "nodeId": "wind-cut-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-helix0",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-node-target-helix0",
+     "source": {
+      "nodeId": "wind-cut-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-helix0",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-envelope-ribfade0",
+     "source": {
+      "nodeId": "wind-cut-envelope",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribfade0",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribfade0-ribmat0",
+     "source": {
+      "nodeId": "wind-cut-ribfade0",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribmat0",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-helix0-ribbon0",
+     "source": {
+      "nodeId": "wind-cut-helix0",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon0",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribmat0-ribbon0",
+     "source": {
+      "nodeId": "wind-cut-ribmat0",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon0",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-gust-ribbon0",
+     "source": {
+      "nodeId": "wind-cut-gust",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon0",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribbon0-out-visual",
+     "source": {
+      "nodeId": "wind-cut-ribbon0",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "wind-cut-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-node-source-helix1",
+     "source": {
+      "nodeId": "wind-cut-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-helix1",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-node-target-helix1",
+     "source": {
+      "nodeId": "wind-cut-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-helix1",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-envelope-ribfade1",
+     "source": {
+      "nodeId": "wind-cut-envelope",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribfade1",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribfade1-ribmat1",
+     "source": {
+      "nodeId": "wind-cut-ribfade1",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribmat1",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-helix1-ribbon1",
+     "source": {
+      "nodeId": "wind-cut-helix1",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon1",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribmat1-ribbon1",
+     "source": {
+      "nodeId": "wind-cut-ribmat1",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon1",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-gust-ribbon1",
+     "source": {
+      "nodeId": "wind-cut-gust",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon1",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribbon1-out-visual",
+     "source": {
+      "nodeId": "wind-cut-ribbon1",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "wind-cut-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "wind-cut-e-node-source-helix2",
+     "source": {
+      "nodeId": "wind-cut-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-helix2",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-node-target-helix2",
+     "source": {
+      "nodeId": "wind-cut-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-helix2",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-envelope-ribfade2",
+     "source": {
+      "nodeId": "wind-cut-envelope",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribfade2",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribfade2-ribmat2",
+     "source": {
+      "nodeId": "wind-cut-ribfade2",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribmat2",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-helix2-ribbon2",
+     "source": {
+      "nodeId": "wind-cut-helix2",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon2",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribmat2-ribbon2",
+     "source": {
+      "nodeId": "wind-cut-ribmat2",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon2",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-gust-ribbon2",
+     "source": {
+      "nodeId": "wind-cut-gust",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "wind-cut-ribbon2",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-ribbon2-out-visual",
+     "source": {
+      "nodeId": "wind-cut-ribbon2",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "wind-cut-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "wind-cut-e-node-source-streaks",
+     "source": {
+      "nodeId": "wind-cut-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-streaks",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-node-target-streaks",
+     "source": {
+      "nodeId": "wind-cut-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-streaks",
+      "port": "aim"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-streakwin-streaks",
+     "source": {
+      "nodeId": "wind-cut-streakwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "wind-cut-streaks",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-streaks-streakip",
+     "source": {
+      "nodeId": "wind-cut-streaks",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "wind-cut-streakip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-streakip-streakbb",
+     "source": {
+      "nodeId": "wind-cut-streakip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "wind-cut-streakbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-streakmat-streakbb",
+     "source": {
+      "nodeId": "wind-cut-streakmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "wind-cut-streakbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-streakbb-out-visual",
+     "source": {
+      "nodeId": "wind-cut-streakbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "wind-cut-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "wind-cut-e-node-source-wisps",
+     "source": {
+      "nodeId": "wind-cut-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-wisps",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-node-target-wisps",
+     "source": {
+      "nodeId": "wind-cut-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-wisps",
+      "port": "aim"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-streakwin-wisps",
+     "source": {
+      "nodeId": "wind-cut-streakwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "wind-cut-wisps",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-wisps-wispip",
+     "source": {
+      "nodeId": "wind-cut-wisps",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "wind-cut-wispip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-wispip-swirl",
+     "source": {
+      "nodeId": "wind-cut-wispip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "wind-cut-swirl",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-node-source-swirl",
+     "source": {
+      "nodeId": "wind-cut-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-swirl",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-node-target-swirl",
+     "source": {
+      "nodeId": "wind-cut-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "wind-cut-swirl",
+      "port": "aim"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-swirl-wispdrag",
+     "source": {
+      "nodeId": "wind-cut-swirl",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "wind-cut-wispdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-envelope-swirl",
+     "source": {
+      "nodeId": "wind-cut-envelope",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "wind-cut-swirl",
+      "port": "strength"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-wispdrag-wispbb",
+     "source": {
+      "nodeId": "wind-cut-wispdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "wind-cut-wispbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-wispmat-wispbb",
+     "source": {
+      "nodeId": "wind-cut-wispmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "wind-cut-wispbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-wispbb-out-visual",
+     "source": {
+      "nodeId": "wind-cut-wispbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "wind-cut-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "wind-cut-e-gust-out-gust-start",
+     "source": {
+      "nodeId": "wind-cut-gust",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "wind-cut-out-gust-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "wind-cut-e-streakwin-out-streakwin-start",
+     "source": {
+      "nodeId": "wind-cut-streakwin",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "wind-cut-out-streakwin-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-wind-cut-start-at",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 582,
+   "step": 1,
+   "section": "Wind: cutting gust",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-gust",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "wind-cut-streakwin",
+     "parameter": "startTicks",
+     "offset": 18
+    }
+   ]
+  },
+  {
+   "id": "ctl-wind-cut-colour-shift",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Wind: cutting gust",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-ribmat0",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "wind-cut-ribmat1",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "wind-cut-ribmat2",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "wind-cut-streakmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "wind-cut-wispmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#5A948F"
+  },
+  {
+   "id": "ctl-wind-cut-colour-main",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Wind colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#5FF0CC",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#5A948F",
+    "alpha": 1
+   },
+   "section": "Wind: cutting gust",
+   "description": "Colour of just the wind: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-ribmat0",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "wind-cut-ribmat1",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "wind-cut-ribmat2",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-wind-cut-colour-sparks",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#C8FFF0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#88B8B4",
+    "alpha": 1
+   },
+   "section": "Wind: cutting gust",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-streakmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-wind-cut-colour-smoke",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Wisps colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9CC4C0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9CC4C0",
+    "alpha": 1
+   },
+   "section": "Wind: cutting gust",
+   "description": "Colour of just the wisps: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-wispmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-wind-cut-width",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Gust width",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.5,
+   "default": 0.16,
+   "min": 0,
+   "max": 20,
+   "section": "Wind: cutting gust",
+   "description": "Wind: cutting gust: helix0.radius, helix1.radius, helix2.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-helix0",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "wind-cut-helix1",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "wind-cut-helix2",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-wind-cut-twist",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Twist",
+   "type": "number",
+   "unit": "none",
+   "value": 0.35,
+   "default": 0.35,
+   "min": -16,
+   "max": 16,
+   "section": "Wind: cutting gust",
+   "description": "Wind: cutting gust: helix0.turns, helix1.turns, helix2.turns",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-helix0",
+     "parameter": "turns"
+    },
+    {
+     "nodeId": "wind-cut-helix1",
+     "parameter": "turns"
+    },
+    {
+     "nodeId": "wind-cut-helix2",
+     "parameter": "turns"
+    }
+   ]
+  },
+  {
+   "id": "ctl-wind-cut-streaks",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Streak density",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 150,
+   "default": 80,
+   "min": 0,
+   "max": 4096,
+   "section": "Wind: cutting gust",
+   "description": "Wind: cutting gust: streaks.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-streaks",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-wind-cut-wisps",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Wisp amount",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 14,
+   "default": 5,
+   "min": 0,
+   "max": 4096,
+   "section": "Wind: cutting gust",
+   "description": "Wind: cutting gust: wisps.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-wisps",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-wind-cut-speed",
+   "scopeGraphId": "graph-wind-cut",
+   "label": "Travel speed",
+   "type": "number",
+   "unit": "metersPerSecond",
+   "value": 9,
+   "default": 9,
+   "min": 0,
+   "max": 100,
+   "section": "Wind: cutting gust",
+   "description": "Wind: cutting gust: streaks.speedMax, streaks.speedMin ×0.67",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "wind-cut-streaks",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "wind-cut-streaks",
+     "parameter": "speedMin",
+     "scale": 0.67
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "wind-cut-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "wind-cut-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "wind-cut-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "wind-cut-sfx-2": {
+      "x": 780,
+      "y": 380
+     },
+     "wind-cut-sfx-2-fade": {
+      "x": 1040,
+      "y": 380
+     },
+     "wind-cut-sfx-3": {
+      "x": 1300,
+      "y": 380
+     },
+     "wind-cut-sfx-3-fade": {
+      "x": 0,
+      "y": 550
+     },
+     "wind-cut-sfx-4": {
+      "x": 260,
+      "y": 550
+     },
+     "wind-cut-sfx-4-fade": {
+      "x": 520,
+      "y": 550
+     },
+     "wind-cut-sfx-5": {
+      "x": 780,
+      "y": 550
+     },
+     "wind-cut-sfx-6": {
+      "x": 1040,
+      "y": 550
+     },
+     "wind-cut-sfx-7": {
+      "x": 1300,
+      "y": 550
+     },
+     "wind-cut": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-wind-cut": {
+    "nodes": {
+     "wind-cut-gust": {
+      "x": 0,
+      "y": 0
+     },
+     "wind-cut-envelope": {
+      "x": 260,
+      "y": 0
+     },
+     "wind-cut-helix0": {
+      "x": 520,
+      "y": 0
+     },
+     "wind-cut-ribmat0": {
+      "x": 780,
+      "y": 0
+     },
+     "wind-cut-ribfade0": {
+      "x": 1040,
+      "y": 0
+     },
+     "wind-cut-ribbon0": {
+      "x": 1300,
+      "y": 0
+     },
+     "wind-cut-helix1": {
+      "x": 0,
+      "y": 170
+     },
+     "wind-cut-ribmat1": {
+      "x": 260,
+      "y": 170
+     },
+     "wind-cut-ribfade1": {
+      "x": 520,
+      "y": 170
+     },
+     "wind-cut-ribbon1": {
+      "x": 780,
+      "y": 170
+     },
+     "wind-cut-helix2": {
+      "x": 1040,
+      "y": 170
+     },
+     "wind-cut-ribmat2": {
+      "x": 1300,
+      "y": 170
+     },
+     "wind-cut-ribfade2": {
+      "x": 0,
+      "y": 340
+     },
+     "wind-cut-ribbon2": {
+      "x": 260,
+      "y": 340
+     },
+     "wind-cut-streakwin": {
+      "x": 520,
+      "y": 340
+     },
+     "wind-cut-streaks": {
+      "x": 780,
+      "y": 340
+     },
+     "wind-cut-streakip": {
+      "x": 1040,
+      "y": 340
+     },
+     "wind-cut-streakmat": {
+      "x": 1300,
+      "y": 340
+     },
+     "wind-cut-streakbb": {
+      "x": 0,
+      "y": 510
+     },
+     "wind-cut-wisps": {
+      "x": 260,
+      "y": 510
+     },
+     "wind-cut-wispip": {
+      "x": 520,
+      "y": 510
+     },
+     "wind-cut-swirl": {
+      "x": 780,
+      "y": 510
+     },
+     "wind-cut-wispdrag": {
+      "x": 1040,
+      "y": 510
+     },
+     "wind-cut-wispmat": {
+      "x": 1300,
+      "y": 510
+     },
+     "wind-cut-wispbb": {
+      "x": 0,
+      "y": 680
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}
