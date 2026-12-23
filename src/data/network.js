@@ -2,7 +2,7 @@
 // removed from DNS (checked 2026-12-23); when both networks are strict a relay is needed: see src/net/relay.js.
 export const STUN = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }];
 /** Shown on the title screen and in the zip's name, so two players can compare. Raise it for every file that is sent out. */
-export const BUILD = 7;
+export const BUILD = 8;
 /** Start of every room's name on the room server. Fixed from now on: RULES.version tells versions apart. */
 export const PREFIX = 'lanternfall-v3-';
 /** Codes of rooms shown in Open rooms, by kind, and so the most that can be listed at once. 5 letters each. Every look asks all of them, so keep it short. */

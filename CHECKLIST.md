@@ -33,4 +33,4 @@ Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test test
 - [x] Optional room password: wrong one refused, right one lets in, files up to version 6 told they need the newest · [RAN] · 2026-12-23
 - [x] Find an opponent: two players searching at once meet, and can search again after one leaves · [RAN] 13 s · 2026-12-23
 - [x] Phone camera: high behind the fighter, fixed direction, keeps both in view; the stick steers directly and moves aim at the opponent when it is at rest · [SAW] emulated · 2026-12-23
-- [ ] Relay on the website through the private link (mine/Turn-on-relay.html) · untested between two real strict networks
+- [ ] Relay built into the website for everyone · untested between two real strict networks

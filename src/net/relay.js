@@ -1,5 +1,6 @@
 // The servers that help two computers connect. A relay carries the match when both networks are strict; one player having it is enough.
-// Its login is never in the public page. It comes from relay.json in a private build (`vite build --mode relay`), or from a private
+// Its login is in the website (from the repo secret RELAY_JSON, the owner's choice) but never in the repo. It comes from relay.json in
+// a build with `--mode relay`, or, for a page built without it, from a private
 // link, #relay=<base64 of {server, username, password}>, which saves it in that browser only. `node tools/relay-link.mjs` makes the link.
 // Interface: ice() -> servers for RTCPeerConnection · relayOn() · relayInLink(hash) -> login or null · saveRelay(login or null).
 import { STUN } from '../data/network.js';

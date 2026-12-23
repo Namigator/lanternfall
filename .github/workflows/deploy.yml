@@ -24,7 +24,12 @@ jobs:
 
       - run: pnpm test
 
-      - run: pnpm run build
+      # The owner chose to ship the relay login in the public page (2026-12-23), so strangers on strict networks can play.
+      - run: printf '%s' "$RELAY_JSON" > relay.json
+        env:
+          RELAY_JSON: ${{ secrets.RELAY_JSON }}
+
+      - run: pnpm run build --mode relay
 
       - uses: xpodev/site-manager-deploy@v1
         with:
