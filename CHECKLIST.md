@@ -29,3 +29,8 @@ Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test test
 - [x] Phone against PC in an online room, also when the PC still has version 5 · [RAN] in step for 540 ticks on one PC · 2026-12-23
 - [ ] A real phone: speed, full screen, sound, safe areas around the notch · untested (emulated with the processor slowed 4x: about 34 fps)
 - [x] Hosted at https://demo.xpo.dev/avi/lanternfall/, deployed by every push to main; invite links fill in the room code · [RAN] PC and emulated phone fought in a room on the live page + [SAW] · 2026-12-23
+- [x] Open rooms list, up to 12 rooms at once · [RAN] + [SAW] PC and emulated phone · 2026-12-23
+- [x] Optional room password: wrong one refused, right one lets in, files up to version 6 told they need the newest · [RAN] · 2026-12-23
+- [x] Find an opponent: two players searching at once meet, and can search again after one leaves · [RAN] 13 s · 2026-12-23
+- [x] Phone camera: high behind the fighter, fixed direction, keeps both in view; the stick steers directly and moves aim at the opponent when it is at rest · [SAW] emulated · 2026-12-23
+- [ ] Relay on the website through the private link (mine/Turn-on-relay.html) · untested between two real strict networks

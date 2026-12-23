@@ -116,7 +116,7 @@ export class Stage {
       this.zones.forEach((m, i) => { const z = s.zones[i]; m.visible = !!z && !!z.radius; if (!m.visible) return; const u = m.material.uniforms; m.position.set(z.x, 0.03 + i * 0.002, z.z); m.scale.setScalar(z.radius); u.uC.value.set(FIGHTERS[s.f[z.who].id].color); u.uK.value = Math.min(1, z.t / z.delay); u.uA.value = z.t < z.delay ? 0.9 : 0.35; });
     }
     const pos = this.shown.map(v => v.pos); if (pos.length === 1) pos.push(pos[0]);
-    this.rig.update(dt, { mode: info.mode, state: s, side: info.side ?? 0, aim: info.aim, pos, aspect: this.camera.aspect, small: this.h <= 520 || this.w <= 1100 });
+    this.rig.update(dt, { mode: info.mode, state: s, side: info.side ?? 0, aim: info.aim, high: info.high, pos, aspect: this.camera.aspect, small: this.h <= 520 || this.w <= 1100 });
     this.camera.updateMatrixWorld();
     this.fx.update(info.frozen ? 0 : dt * 60, this.camera, dt * 60 * (info.frozen ? 0.55 : 1));
     this.arena.update(this.time); if (pos.length) this.arena.focus((pos[0].x + pos[1].x) / 2, (pos[0].z + pos[1].z) / 2);

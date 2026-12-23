@@ -1,5 +1,5 @@
 // Camera rig: behind the player, turned by the mouse, with cuts for the intro, ultimates, knock-outs and menus.
-// Interface: new CameraRig(camera) · update(dt, view) · shake(amount) · cutTo(side) · reset(). `view` = {mode, state, side, aim: {yaw, pitch}, pos: [V3, V3], aspect, small}. `small`: the select panels leave less room, left of the middle.
+// Interface: new CameraRig(camera) · update(dt, view) · shake(amount) · cutTo(side) · reset(). `view` = {mode, state, side, aim: {yaw, pitch}, pos: [V3, V3], aspect, small, high}. `high`: yaw of the phone camera, or null for the mouse camera. `small`: the select panels leave less room, left of the middle.
 import * as THREE from 'three';
 
 const V = THREE.Vector3, UP = new V(0, 1, 0), ease = u => u * u * (3 - 2 * u), clamp01 = u => Math.min(1, Math.max(0, u));
@@ -19,6 +19,19 @@ export class CameraRig {
     const pos = new V(this.anchor.x, 1.6 + this.anchor.y * 0.6, this.anchor.z).addScaledVector(right, aspect < 1 ? 0.5 : 1.05).addScaledVector(dir, -4.1); pos.y = Math.max(0.4, pos.y);
     return frame(pos, pos.clone().addScaledVector(dir, 10), 55);
   }
+  /** Phones: above and behind, always facing the same way. It leans toward the opponent and backs off to keep both in the picture. */
+  #high(me, foe, yaw, dt, aspect) {
+    const dir = new V(Math.sin(yaw), 0, Math.cos(yaw)), right = new V(-dir.z, 0, dir.x), a = new V(me.x, 0, me.z), b = new V(foe.x, 0, foe.z), fov = 46, wide = Math.tan(this.#fit(fov, aspect) * Math.PI / 360) * aspect;
+    const want = a.clone().lerp(b, 0.4), low = want.dot(dir) - Math.min(a.dot(dir), b.dot(dir)), side = Math.max(...[a, b].map(v => Math.abs(v.clone().sub(want).dot(right))));
+    const back = Math.min(11, Math.max(0, (low - 2.5) * 1.4, side * 1.2 / wide - 9.5));
+    // When even that is too narrow (upright phone, fighters far apart), the player's own fighter stays in view.
+    const off = a.clone().sub(want).dot(right), room = (9.5 + back) * wide * 0.72; if (Math.abs(off) > room) want.addScaledVector(right, off - Math.sign(off) * room);
+    this.anchor ??= want.clone(); this.anchor.lerp(want, 1 - Math.exp(-dt * 5)); this.back = (this.back ?? 0) + (back - (this.back ?? 0)) * (1 - Math.exp(-dt * 4));
+    const pos = this.anchor.clone().addScaledVector(dir, -7.6 - this.back); pos.y = 6.4 + this.back * 0.5;
+    return frame(pos, this.anchor.clone().addScaledVector(dir, 1.6 - this.back * 0.3).setY(0.6), fov);
+  }
+  /** Portrait and narrow windows need a wider view to keep both fighters in frame. */
+  #fit(fov, aspect) { return fov * (aspect < 1.4 ? Math.min(1.5, 1.4 / aspect) ** 0.7 : 1); }
   /** Side view that holds both fighters. */
   #wide(a, b, turn, k = 1) {
     const mid = a.clone().add(b).multiplyScalar(0.5), d = Math.hypot(a.x - b.x, a.z - b.z), ang = Math.atan2(b.x - a.x, b.z - a.z) + Math.PI / 2 + turn, r = (3.6 + d * 0.75) * k;
@@ -35,7 +48,7 @@ export class CameraRig {
     else if (mode === 'title') { const a = Math.sin(this.time * 0.07) * 0.35 + Math.PI; goal = frame(new V(Math.sin(a) * 7.4 + 1.6, 1.15, Math.cos(a) * 7.4), new V(2.3, 1.9, 0), 46); rate = 2; }
     else if (mode === 'select') { const x = view.small ? -0.45 : 0.15; goal = frame(new V(x, 1.35, -4.3), new V(x, 1.12, 0), 36); rate = 5; }
     else {
-      const me = pos[side], foe = pos[1 - side]; goal = this.#free(me, view.aim, dt, view.aspect); let exact = s.phase === 'fight';
+      const me = pos[side], foe = pos[1 - side]; goal = view.high == null ? this.#free(me, view.aim, dt, view.aspect) : this.#high(me, foe, view.high, dt, view.aspect); let exact = s.phase === 'fight';
       if (s.phase === 'intro') {
         const u = s.phaseT / 130;
         if (s.round === 1) { const a = this.#front(foe, s.f[1 - side], 3.1, 0.9 - u, 1.35, 1.2, 36); goal = u < 0.42 ? a : blend(this.#wide(me, foe, -0.5, 1.15), goal, ease(clamp01((u - 0.42) / 0.5))); rate = 30; if (u >= 0.42 && !this.swept) { this.swept = true; snap = true; } }
@@ -49,13 +62,14 @@ export class CameraRig {
       }
       snap ||= exact;
     }
-    // Portrait and narrow windows need a wider view to keep both fighters in frame.
-    const fov = goal.fov * (view.aspect < 1.4 ? Math.min(1.5, 1.4 / view.aspect) ** 0.7 : 1);
+    const fov = this.#fit(goal.fov, view.aspect);
     if (snap) this.now = frame(goal.pos.clone(), goal.look.clone(), fov);
     else { const k = 1 - Math.exp(-dt * rate); this.now.pos.lerp(goal.pos, k); this.now.look.lerp(goal.look, k); this.now.fov += (fov - this.now.fov) * k; }
     const q = this.trauma ** 2 * this.motion, t = this.time * 31, cam = this.camera;
     cam.position.copy(this.now.pos); cam.position.y = Math.max(0.35, cam.position.y); cam.lookAt(this.now.look);
     cam.position.x += Math.sin(t * 1.1) * q * 0.22; cam.position.y += Math.sin(t * 1.37 + 2) * q * 0.2; cam.rotateZ(Math.sin(t * 0.93 + 4) * q * 0.045);
-    if (Math.abs(cam.fov - this.now.fov) > 0.01) { cam.fov = this.now.fov; cam.updateProjectionMatrix(); }
+    // From above, the lanterns strung round the ring hang between the camera and the fight: start drawing past them.
+    const near = mode !== 'title' && mode !== 'select' && view.high != null && s.phase === 'fight' && !this.cut ? 5.5 : 0.1;
+    if (Math.abs(cam.fov - this.now.fov) > 0.01 || cam.near !== near) { cam.near = near; cam.fov = this.now.fov; cam.updateProjectionMatrix(); }
   }
 }
