@@ -25,7 +25,7 @@ Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test test
 - [ ] Gamepad · untested
 - [x] Room match between two different computers and networks (another country) · user tested · 2026-12-23 · re-test: connection code rewritten since
 - [x] Touch controls like phone arena games: stick, big attack button that finds the opponent, skills round it that tap or drag to aim, cancel cross, dodge and guard · [SAW] + [RAN] real multi-touch on an emulated Xiaomi 14T Pro, upright and sideways, tests/thumbs.test.mjs · 2026-12-23
-- [ ] BROKEN on the owner's Xiaomi 14T Pro in version 10 (no stick, attack, dodge, guard); version 11 shows them with Desktop site on or off when emulated · re-test on the real phone
+- [ ] BROKEN on the owner's Xiaomi 14T Pro in version 10 (no stick, attack, dodge, guard); version 12 shows them with Desktop site on or off when emulated · re-test on the real phone
 - [x] Every screen fits phones upright and sideways (390x844, 844x390, 640x360) and a tablet (1024x768), no overlapping buttons · [SAW] emulated · 2026-12-23
 - [x] Phone against PC in an online room, also when the PC still has version 5 · [RAN] in step for 540 ticks on one PC · 2026-12-23
 - [ ] A real phone: speed, full screen, sound, safe areas around the notch · untested (emulated with the processor slowed 4x: about 34 fps)

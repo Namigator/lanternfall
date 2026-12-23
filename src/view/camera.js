@@ -25,7 +25,7 @@ export class CameraRig {
     const want = a.clone().lerp(b, 0.4), low = want.dot(dir) - Math.min(a.dot(dir), b.dot(dir)), side = Math.max(...[a, b].map(v => Math.abs(v.clone().sub(want).dot(right))));
     const back = Math.min(11, Math.max(0.01, (low - 2.5) * 1.4, side * 1.2 / wide - 9.5));
     // When even that is too narrow, the player's own fighter stays in view, and clear of the buttons on a phone held sideways.
-    const off = a.clone().sub(want).dot(right), room = (9.5 + back) * wide * (aspect > 1 ? 0.4 : 0.72); if (Math.abs(off) > room) want.addScaledVector(right, off - Math.sign(off) * room);
+    const off = a.clone().sub(want).dot(right), deep = (7.6 + back + a.clone().sub(want).dot(dir)) * 0.85 + (5.8 + back * 0.5) * 0.53, room = deep * wide * (aspect > 1 ? 0.22 : 0.72); if (Math.abs(off) > room) want.addScaledVector(right, off - Math.sign(off) * room);
     if (!this.anchor || !this.pull) { this.anchor = want.clone(); this.back = back; this.pull = new V(); this.backPull = 0; }
     // A damped spring starts and stops gently, so a dash, a knockback or a network correction never jerks the picture.
     for (let left = Math.min(dt, 0.1), W = 4.2; left > 1e-5;) {
