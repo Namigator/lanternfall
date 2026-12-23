@@ -1,0 +1,2093 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-shadePuff",
+ "name": "Lanternfall: shadePuff",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 150,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "shadow-puff-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "shadow-puff-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "shadow-puff-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "shade-1",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "shadow-puff-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "shade-5",
+      "offsetTicks": 0,
+      "durationTicks": 40,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "shadow-puff-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.3866666666666666,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "shadow-puff-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "power-down-1",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "shadow-puff-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-sfx-3-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.72,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "shadow-puff",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff",
+     "params": {
+      "graphId": "graph-shadow-puff"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "shadow-puff-e-sfx-1-sfx-mix",
+     "source": {
+      "nodeId": "shadow-puff-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "shadow-puff-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "shadow-puff-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "shadow-puff-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "shadow-puff-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "shadow-puff-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "shadow-puff-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "shadow-puff-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "shadow-puff-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-group-visual",
+     "source": {
+      "nodeId": "shadow-puff",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-group-active-start",
+     "source": {
+      "nodeId": "shadow-puff",
+      "port": "active-start"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-group-collapse-start",
+     "source": {
+      "nodeId": "shadow-puff",
+      "port": "collapse-start"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-group-collapse-start-2",
+     "source": {
+      "nodeId": "shadow-puff",
+      "port": "collapse-start"
+     },
+     "target": {
+      "nodeId": "shadow-puff-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-shadow-puff",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "active-start",
+     "label": "Active-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "collapse-start",
+     "label": "Collapse-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "shadow-puff-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "shadow-puff-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "shadow-puff-active",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: active",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-active",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 60,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "shadow-puff-collapse",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: collapse",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-collapse",
+     "params": {
+      "startTicks": 60,
+      "durationTicks": 18,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "shadow-puff-body",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: body",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-body",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.55,
+      "rate": 14,
+      "burst": 10,
+      "speedMin": 0,
+      "speedMax": 0.15,
+      "lifetimeMin": 1,
+      "lifetimeMax": 1.4
+     }
+    },
+    {
+     "id": "shadow-puff-bodyip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: bodyip",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-bodyip",
+     "params": {
+      "sizeMin": 1,
+      "sizeMax": 1.4,
+      "randomFrameStart": true,
+      "rotationMin": 0,
+      "rotationMax": 6.283,
+      "angularVelocityMin": -0.5,
+      "angularVelocityMax": 0.5
+     }
+    },
+    {
+     "id": "shadow-puff-bodypull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: bodypull",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-bodypull",
+     "params": {
+      "acceleration": 0.6,
+      "softRadius": 0.4,
+      "killRadius": 0
+     }
+    },
+    {
+     "id": "shadow-puff-bodymat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: bodymat",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-bodymat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#161823",
+       "alpha": 1
+      },
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-bodybb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: bodybb",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-bodybb",
+     "params": {
+      "flipbookMode": "fps",
+      "flipbookFps": 6,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.6
+        },
+        {
+         "x": 0.5,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.8
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.2,
+         "y": 0.55
+        },
+        {
+         "x": 0.7,
+         "y": 0.45
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-wisps",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: wisps",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-wisps",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.1,
+      "rate": 60,
+      "burst": 40,
+      "speedMin": 1.5,
+      "speedMax": 2.5,
+      "lifetimeMin": 0.8,
+      "lifetimeMax": 1.5
+     }
+    },
+    {
+     "id": "shadow-puff-wispip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: wispip",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-wispip",
+     "params": {
+      "sizeMin": 0.3,
+      "sizeMax": 0.5,
+      "randomFrameStart": true
+     }
+    },
+    {
+     "id": "shadow-puff-swirl",
+     "type": "Vortex",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: swirl",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-swirl",
+     "params": {
+      "axis": [
+       0,
+       1,
+       0
+      ],
+      "tangential": 2.5,
+      "inward": 1.8,
+      "falloff": 2
+     }
+    },
+    {
+     "id": "shadow-puff-pull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: pull",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-pull",
+     "params": {
+      "acceleration": 5,
+      "softRadius": 0.3,
+      "killRadius": 0.08
+     }
+    },
+    {
+     "id": "shadow-puff-wispdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: wispdrag",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-wispdrag",
+     "params": {
+      "coefficient": 1.2
+     }
+    },
+    {
+     "id": "shadow-puff-wispmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: wispmat",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-wispmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#1E1D29",
+       "alpha": 1
+      },
+      "opacity": 0.9,
+      "dissolve": 0.6,
+      "dissolveStart": 0.5,
+      "dissolveSoftness": 0.2,
+      "recolorFrom": {
+       "srgb": "#1E1D29",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#1E1D29",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-wispbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: wispbb",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-wispbb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 2.4,
+      "pivot": 0.4,
+      "flipbookMode": "overLife",
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.2,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-accentmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: accentmat",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-accentmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#6A5C94",
+       "alpha": 1
+      },
+      "opacity": 0.18,
+      "emission": 0.2,
+      "recolorFrom": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-accentbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: accentbb",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-accentbb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 2.4,
+      "pivot": 0.4,
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1.1
+        },
+        {
+         "x": 1,
+         "y": 0.9
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.3,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-coremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: coremat",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-coremat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#0E0F16",
+       "alpha": 1
+      },
+      "opacity": 0.85,
+      "recolorFrom": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-core",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: core",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-core",
+     "params": {
+      "size": 1.2,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.9
+        },
+        {
+         "x": 0.8,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-corerimmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: corerimmat",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-corerimmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      },
+      "opacity": 0.25,
+      "emission": 0.2,
+      "recolorFrom": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A6AA8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-corerim",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: corerim",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-corerim",
+     "params": {
+      "size": 1.5,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-implode",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: implode",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-implode",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.9,
+      "burst": 40,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0.1,
+      "lifetimeMin": 0.3,
+      "lifetimeMax": 0.5
+     }
+    },
+    {
+     "id": "shadow-puff-implodeip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: implodeip",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-implodeip",
+     "params": {
+      "sizeMin": 0.1,
+      "sizeMax": 0.2,
+      "randomFrameStart": true
+     }
+    },
+    {
+     "id": "shadow-puff-implodepull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: implodepull",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-implodepull",
+     "params": {
+      "acceleration": 18,
+      "softRadius": 0.1,
+      "killRadius": 0.06
+     }
+    },
+    {
+     "id": "shadow-puff-implodebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: implodebb",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-implodebb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 3,
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-residuewin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: residuewin",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-residuewin",
+     "params": {
+      "startTicks": 78,
+      "durationTicks": 1,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "shadow-puff-residue",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: residue",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-residue",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.4,
+      "rate": 8,
+      "burst": 0,
+      "speedMin": 0.1,
+      "speedMax": 0.3,
+      "lifetimeMin": 0.4,
+      "lifetimeMax": 0.7
+     }
+    },
+    {
+     "id": "shadow-puff-residueip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: residueip",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-residueip",
+     "params": {
+      "sizeMin": 0.1,
+      "sizeMax": 0.2,
+      "randomFrameStart": true
+     }
+    },
+    {
+     "id": "shadow-puff-residuelift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: residuelift",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-residuelift",
+     "params": {
+      "acceleration": [
+       0,
+       0.4,
+       0
+      ]
+     }
+    },
+    {
+     "id": "shadow-puff-residuebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow: inward puff: residuebb",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-residuebb",
+     "params": {
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-puff-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "shadow-puff-out-active-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: active-start",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-out-active-start",
+     "params": {
+      "portId": "active-start"
+     }
+    },
+    {
+     "id": "shadow-puff-out-collapse-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: collapse-start",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-puff-out-collapse-start",
+     "params": {
+      "portId": "collapse-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "shadow-puff-e-node-target-body",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-body",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-active-body",
+     "source": {
+      "nodeId": "shadow-puff-active",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "shadow-puff-body",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-active-body-2",
+     "source": {
+      "nodeId": "shadow-puff-active",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "shadow-puff-body",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-body-bodyip",
+     "source": {
+      "nodeId": "shadow-puff-body",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-bodyip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-bodyip-bodypull",
+     "source": {
+      "nodeId": "shadow-puff-bodyip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-bodypull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-node-target-bodypull",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-bodypull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-bodypull-bodybb",
+     "source": {
+      "nodeId": "shadow-puff-bodypull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-bodybb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-bodymat-bodybb",
+     "source": {
+      "nodeId": "shadow-puff-bodymat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-puff-bodybb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-bodybb-out-visual",
+     "source": {
+      "nodeId": "shadow-puff-bodybb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-node-target-wisps",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-wisps",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-active-wisps",
+     "source": {
+      "nodeId": "shadow-puff-active",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "shadow-puff-wisps",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-active-wisps-2",
+     "source": {
+      "nodeId": "shadow-puff-active",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "shadow-puff-wisps",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-wisps-wispip",
+     "source": {
+      "nodeId": "shadow-puff-wisps",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-wispip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-wispip-wispdrag",
+     "source": {
+      "nodeId": "shadow-puff-wispip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-wispdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-wispdrag-swirl",
+     "source": {
+      "nodeId": "shadow-puff-wispdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-swirl",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-swirl-pull",
+     "source": {
+      "nodeId": "shadow-puff-swirl",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-pull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-node-target-swirl",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-swirl",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-node-target-pull",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-pull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-pull-wispbb",
+     "source": {
+      "nodeId": "shadow-puff-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-wispbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-wispmat-wispbb",
+     "source": {
+      "nodeId": "shadow-puff-wispmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-puff-wispbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-wispbb-out-visual",
+     "source": {
+      "nodeId": "shadow-puff-wispbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "shadow-puff-e-pull-accentbb",
+     "source": {
+      "nodeId": "shadow-puff-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-accentbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-accentmat-accentbb",
+     "source": {
+      "nodeId": "shadow-puff-accentmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-puff-accentbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-accentbb-out-visual",
+     "source": {
+      "nodeId": "shadow-puff-accentbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "shadow-puff-e-node-target-core",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-coremat-core",
+     "source": {
+      "nodeId": "shadow-puff-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-puff-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-collapse-core",
+     "source": {
+      "nodeId": "shadow-puff-collapse",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "shadow-puff-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-core-out-visual",
+     "source": {
+      "nodeId": "shadow-puff-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "shadow-puff-e-node-target-corerim",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-corerim",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-corerimmat-corerim",
+     "source": {
+      "nodeId": "shadow-puff-corerimmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-puff-corerim",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-collapse-corerim",
+     "source": {
+      "nodeId": "shadow-puff-collapse",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "shadow-puff-corerim",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-corerim-out-visual",
+     "source": {
+      "nodeId": "shadow-puff-corerim",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "shadow-puff-e-node-target-implode",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-implode",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-collapse-implode",
+     "source": {
+      "nodeId": "shadow-puff-collapse",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "shadow-puff-implode",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-implode-implodeip",
+     "source": {
+      "nodeId": "shadow-puff-implode",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-implodeip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-implodeip-implodepull",
+     "source": {
+      "nodeId": "shadow-puff-implodeip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-implodepull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-node-target-implodepull",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-implodepull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-implodepull-implodebb",
+     "source": {
+      "nodeId": "shadow-puff-implodepull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-implodebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-wispmat-implodebb",
+     "source": {
+      "nodeId": "shadow-puff-wispmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-puff-implodebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-implodebb-out-visual",
+     "source": {
+      "nodeId": "shadow-puff-implodebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "shadow-puff-e-node-target-residue",
+     "source": {
+      "nodeId": "shadow-puff-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-puff-residue",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-residuewin-residue",
+     "source": {
+      "nodeId": "shadow-puff-residuewin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "shadow-puff-residue",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-residue-residueip",
+     "source": {
+      "nodeId": "shadow-puff-residue",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-residueip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-residueip-residuelift",
+     "source": {
+      "nodeId": "shadow-puff-residueip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-residuelift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-residuelift-residuebb",
+     "source": {
+      "nodeId": "shadow-puff-residuelift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-puff-residuebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-wispmat-residuebb",
+     "source": {
+      "nodeId": "shadow-puff-wispmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-puff-residuebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-residuebb-out-visual",
+     "source": {
+      "nodeId": "shadow-puff-residuebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "shadow-puff-e-active-out-active-start",
+     "source": {
+      "nodeId": "shadow-puff-active",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-active-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-puff-e-collapse-out-collapse-start",
+     "source": {
+      "nodeId": "shadow-puff-collapse",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "shadow-puff-out-collapse-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-shadow-puff-start-at",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 522,
+   "step": 1,
+   "section": "Shadow: inward puff",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-active",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "shadow-puff-collapse",
+     "parameter": "startTicks",
+     "offset": 60
+    },
+    {
+     "nodeId": "shadow-puff-residuewin",
+     "parameter": "startTicks",
+     "offset": 78
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-puff-colour-shift",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Shadow: inward puff",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-bodymat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "shadow-puff-wispmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "shadow-puff-accentmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "shadow-puff-coremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "shadow-puff-corerimmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#7A6AA8"
+  },
+  {
+   "id": "ctl-shadow-puff-colour-main",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Shadow colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#7684C8",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#7A6AA8",
+    "alpha": 1
+   },
+   "section": "Shadow: inward puff",
+   "description": "Colour of just the shadow: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-bodymat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "shadow-puff-accentmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "shadow-puff-coremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "shadow-puff-corerimmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-puff-colour-smoke",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Wisps colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#1E1D29",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#1E1D29",
+    "alpha": 1
+   },
+   "section": "Shadow: inward puff",
+   "description": "Colour of just the wisps: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-wispmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-puff-radius",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Vortex radius",
+   "type": "number",
+   "unit": "meter",
+   "value": 1.5,
+   "default": 1.1,
+   "min": 0,
+   "max": 20,
+   "section": "Shadow: inward puff",
+   "description": "Shadow: inward puff: wisps.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-wisps",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-puff-inward",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Inward speed",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 1.8,
+   "default": 1.8,
+   "min": -100,
+   "max": 100,
+   "section": "Shadow: inward puff",
+   "description": "Shadow: inward puff: swirl.inward",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-swirl",
+     "parameter": "inward"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-puff-swirl",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Swirl",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 2.5,
+   "default": 2.5,
+   "min": -100,
+   "max": 100,
+   "section": "Shadow: inward puff",
+   "description": "Shadow: inward puff: swirl.tangential",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-swirl",
+     "parameter": "tangential"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-puff-density",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Body density",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 30,
+   "default": 14,
+   "min": 0,
+   "max": 4096,
+   "section": "Shadow: inward puff",
+   "description": "Shadow: inward puff: body.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-body",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-puff-edge",
+   "scopeGraphId": "graph-shadow-puff",
+   "label": "Edge visibility",
+   "type": "number",
+   "unit": "normalized",
+   "value": 0.18,
+   "default": 0.18,
+   "min": 0,
+   "max": 1,
+   "section": "Shadow: inward puff",
+   "description": "Shadow: inward puff: accentmat.opacity",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-puff-accentmat",
+     "parameter": "opacity"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "shadow-puff-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "shadow-puff-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "shadow-puff-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "shadow-puff-sfx-2": {
+      "x": 780,
+      "y": 380
+     },
+     "shadow-puff-sfx-2-fade": {
+      "x": 1040,
+      "y": 380
+     },
+     "shadow-puff-sfx-3": {
+      "x": 1300,
+      "y": 380
+     },
+     "shadow-puff-sfx-3-fade": {
+      "x": 0,
+      "y": 550
+     },
+     "shadow-puff": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-shadow-puff": {
+    "nodes": {
+     "shadow-puff-active": {
+      "x": 0,
+      "y": 0
+     },
+     "shadow-puff-collapse": {
+      "x": 260,
+      "y": 0
+     },
+     "shadow-puff-body": {
+      "x": 520,
+      "y": 0
+     },
+     "shadow-puff-bodyip": {
+      "x": 780,
+      "y": 0
+     },
+     "shadow-puff-bodypull": {
+      "x": 1040,
+      "y": 0
+     },
+     "shadow-puff-bodymat": {
+      "x": 1300,
+      "y": 0
+     },
+     "shadow-puff-bodybb": {
+      "x": 0,
+      "y": 170
+     },
+     "shadow-puff-wisps": {
+      "x": 260,
+      "y": 170
+     },
+     "shadow-puff-wispip": {
+      "x": 520,
+      "y": 170
+     },
+     "shadow-puff-swirl": {
+      "x": 780,
+      "y": 170
+     },
+     "shadow-puff-pull": {
+      "x": 1040,
+      "y": 170
+     },
+     "shadow-puff-wispdrag": {
+      "x": 1300,
+      "y": 170
+     },
+     "shadow-puff-wispmat": {
+      "x": 0,
+      "y": 340
+     },
+     "shadow-puff-wispbb": {
+      "x": 260,
+      "y": 340
+     },
+     "shadow-puff-accentmat": {
+      "x": 520,
+      "y": 340
+     },
+     "shadow-puff-accentbb": {
+      "x": 780,
+      "y": 340
+     },
+     "shadow-puff-coremat": {
+      "x": 1040,
+      "y": 340
+     },
+     "shadow-puff-core": {
+      "x": 1300,
+      "y": 340
+     },
+     "shadow-puff-corerimmat": {
+      "x": 0,
+      "y": 510
+     },
+     "shadow-puff-corerim": {
+      "x": 260,
+      "y": 510
+     },
+     "shadow-puff-implode": {
+      "x": 520,
+      "y": 510
+     },
+     "shadow-puff-implodeip": {
+      "x": 780,
+      "y": 510
+     },
+     "shadow-puff-implodepull": {
+      "x": 1040,
+      "y": 510
+     },
+     "shadow-puff-implodebb": {
+      "x": 1300,
+      "y": 510
+     },
+     "shadow-puff-residuewin": {
+      "x": 0,
+      "y": 680
+     },
+     "shadow-puff-residue": {
+      "x": 260,
+      "y": 680
+     },
+     "shadow-puff-residueip": {
+      "x": 520,
+      "y": 680
+     },
+     "shadow-puff-residuelift": {
+      "x": 780,
+      "y": 680
+     },
+     "shadow-puff-residuebb": {
+      "x": 1040,
+      "y": 680
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

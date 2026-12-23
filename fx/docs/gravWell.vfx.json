@@ -1,0 +1,1238 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-gravWell",
+ "name": "Lanternfall: gravWell",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    -1,
+    0.5,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0.5,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 258,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "shadow-vortex-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "shadow-vortex-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "shadow-vortex-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "shade-9",
+      "offsetTicks": 0,
+      "durationTicks": 150,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": true
+     }
+    },
+    {
+     "id": "shadow-vortex-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-sfx-1-fade",
+     "params": {
+      "attack": 0.03,
+      "hold": 2.2199999999999998,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "shadow-vortex-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "power-down-1",
+      "offsetTicks": 110,
+      "durationTicks": 60,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "shadow-vortex-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.72,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "shadow-vortex",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Shadow vortex",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex",
+     "params": {
+      "graphId": "graph-shadow-vortex"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "shadow-vortex-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "shadow-vortex-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "shadow-vortex-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "shadow-vortex-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "shadow-vortex-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "shadow-vortex-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "shadow-vortex-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "shadow-vortex-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-group-visual",
+     "source": {
+      "nodeId": "shadow-vortex",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-group-gather-start",
+     "source": {
+      "nodeId": "shadow-vortex",
+      "port": "gather-start"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-group-gather-start-2",
+     "source": {
+      "nodeId": "shadow-vortex",
+      "port": "gather-start"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-vortex",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-shadow-vortex",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "gather-start",
+     "label": "Gather-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "shadow-vortex-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "shadow-vortex-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "shadow-vortex-gather",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: gather",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-gather",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 150,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "shadow-vortex-wisps",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: wisps",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-wisps",
+     "params": {
+      "shape": "sphere",
+      "radius": 2,
+      "rate": 220,
+      "burst": 0,
+      "speedMin": 0,
+      "speedMax": 0.3,
+      "lifetimeMin": 1.2,
+      "lifetimeMax": 1.8
+     }
+    },
+    {
+     "id": "shadow-vortex-wispip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: wispip",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-wispip",
+     "params": {
+      "sizeMin": 0.35,
+      "sizeMax": 0.7,
+      "rotationMin": 0,
+      "rotationMax": 6.28,
+      "angularVelocityMin": -1.5,
+      "angularVelocityMax": 1.5,
+      "color": {
+       "srgb": "#2A1840",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-vortex-pull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: pull",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-pull",
+     "params": {
+      "acceleration": 9,
+      "softRadius": 0.3,
+      "killRadius": 0.2
+     }
+    },
+    {
+     "id": "shadow-vortex-swirl",
+     "type": "Vortex",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: swirl",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-swirl",
+     "params": {
+      "tangential": 7,
+      "inward": 0,
+      "falloff": 2.5
+     }
+    },
+    {
+     "id": "shadow-vortex-drag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: drag",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-drag",
+     "params": {
+      "coefficient": 1.3
+     }
+    },
+    {
+     "id": "shadow-vortex-wispmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: wispmat",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-wispmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "opacity": 0.75,
+      "recolorFrom": {
+       "srgb": "#7A55B8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A55B8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-vortex-wispbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: wispbb",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-wispbb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 1.8,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1.3
+        },
+        {
+         "x": 1,
+         "y": 0.4
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.25,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#7A55B8",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.6,
+         "color": {
+          "srgb": "#2A1846",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#07040D",
+          "alpha": 1
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-vortex-corematerial",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: corematerial",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-corematerial",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "variant": 1,
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9A4CFF",
+       "alpha": 1
+      },
+      "emission": 1.6,
+      "recolorFrom": {
+       "srgb": "#9A4CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9A4CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-vortex-core",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: core",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-core",
+     "params": {
+      "size": 2.2,
+      "spin": -2,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.3
+        },
+        {
+         "x": 0.9,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.2,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "shadow-vortex-lamp",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Shadow vortex: lamp",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-lamp",
+     "params": {
+      "color": {
+       "srgb": "#8A4CFF",
+       "alpha": 1
+      },
+      "intensity": 35,
+      "range": 5,
+      "flicker": 0.3,
+      "flickerRate": 6,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.3,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#8A4CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A4CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "shadow-vortex-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "shadow-vortex-out-gather-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: gather-start",
+     "enabled": true,
+     "randomStreamId": "rs-shadow-vortex-out-gather-start",
+     "params": {
+      "portId": "gather-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "shadow-vortex-e-node-target-wisps",
+     "source": {
+      "nodeId": "shadow-vortex-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-wisps",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-gather-wisps",
+     "source": {
+      "nodeId": "shadow-vortex-gather",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-wisps",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-wisps-wispip",
+     "source": {
+      "nodeId": "shadow-vortex-wisps",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-wispip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-wispip-pull",
+     "source": {
+      "nodeId": "shadow-vortex-wispip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-pull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-node-target-pull",
+     "source": {
+      "nodeId": "shadow-vortex-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-pull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-pull-swirl",
+     "source": {
+      "nodeId": "shadow-vortex-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-swirl",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-node-target-swirl",
+     "source": {
+      "nodeId": "shadow-vortex-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-swirl",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-swirl-drag",
+     "source": {
+      "nodeId": "shadow-vortex-swirl",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-drag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-drag-wispbb",
+     "source": {
+      "nodeId": "shadow-vortex-drag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-wispbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-wispmat-wispbb",
+     "source": {
+      "nodeId": "shadow-vortex-wispmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-wispbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-node-target-core",
+     "source": {
+      "nodeId": "shadow-vortex-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-corematerial-core",
+     "source": {
+      "nodeId": "shadow-vortex-corematerial",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-gather-core",
+     "source": {
+      "nodeId": "shadow-vortex-gather",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-node-target-lamp",
+     "source": {
+      "nodeId": "shadow-vortex-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-lamp",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-gather-lamp",
+     "source": {
+      "nodeId": "shadow-vortex-gather",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-lamp",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-wispbb-out-visual",
+     "source": {
+      "nodeId": "shadow-vortex-wispbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "shadow-vortex-e-core-out-visual",
+     "source": {
+      "nodeId": "shadow-vortex-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "shadow-vortex-e-lamp-out-visual",
+     "source": {
+      "nodeId": "shadow-vortex-lamp",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "shadow-vortex-e-gather-out-gather-start",
+     "source": {
+      "nodeId": "shadow-vortex-gather",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "shadow-vortex-out-gather-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-shadow-vortex-start-at",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "section": "Shadow vortex",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-gather",
+     "parameter": "startTicks"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-vortex-colour-shift",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Shadow vortex",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-wispmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "shadow-vortex-corematerial",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "shadow-vortex-lamp",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#9A4CFF"
+  },
+  {
+   "id": "ctl-shadow-vortex-colour-main",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Shadow colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9A4CFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9A4CFF",
+    "alpha": 1
+   },
+   "section": "Shadow vortex",
+   "description": "Colour of just the shadow: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-corematerial",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-vortex-colour-smoke",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Wisps colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#7A55B8",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#7A55B8",
+    "alpha": 1
+   },
+   "section": "Shadow vortex",
+   "description": "Colour of just the wisps: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-wispmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-vortex-colour-light",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#8A4CFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#8A4CFF",
+    "alpha": 1
+   },
+   "section": "Shadow vortex",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-lamp",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-vortex-wisps",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Wisp rate",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 150,
+   "default": 220,
+   "min": 0,
+   "max": 4096,
+   "section": "Shadow vortex",
+   "description": "Shadow vortex: wisps.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-wisps",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-vortex-radius",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Gather radius",
+   "type": "number",
+   "unit": "meter",
+   "value": 3.4,
+   "default": 2,
+   "min": 0,
+   "max": 20,
+   "section": "Shadow vortex",
+   "description": "Shadow vortex: wisps.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-wisps",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-vortex-pull",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Pull",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 7,
+   "default": 9,
+   "min": 0,
+   "max": 100,
+   "section": "Shadow vortex",
+   "description": "Shadow vortex: pull.acceleration",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-pull",
+     "parameter": "acceleration"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-vortex-swirl",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Swirl",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 9,
+   "default": 7,
+   "min": -100,
+   "max": 100,
+   "section": "Shadow vortex",
+   "description": "Shadow vortex: swirl.tangential",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-swirl",
+     "parameter": "tangential"
+    }
+   ]
+  },
+  {
+   "id": "ctl-shadow-vortex-core",
+   "scopeGraphId": "graph-shadow-vortex",
+   "label": "Core size",
+   "type": "number",
+   "unit": "meter",
+   "value": 1.5,
+   "default": 2.2,
+   "min": 0.001,
+   "max": 20,
+   "section": "Shadow vortex",
+   "description": "Shadow vortex: core.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "shadow-vortex-core",
+     "parameter": "size"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "shadow-vortex-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "shadow-vortex-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "shadow-vortex-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "shadow-vortex-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "shadow-vortex-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "shadow-vortex-sfx-2-fade": {
+      "x": 1300,
+      "y": 380
+     },
+     "shadow-vortex": {
+      "x": -300,
+      "y": 540
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-shadow-vortex": {
+    "nodes": {
+     "shadow-vortex-gather": {
+      "x": 0,
+      "y": 0
+     },
+     "shadow-vortex-wisps": {
+      "x": 260,
+      "y": 0
+     },
+     "shadow-vortex-wispip": {
+      "x": 520,
+      "y": 0
+     },
+     "shadow-vortex-pull": {
+      "x": 780,
+      "y": 0
+     },
+     "shadow-vortex-swirl": {
+      "x": 1040,
+      "y": 0
+     },
+     "shadow-vortex-drag": {
+      "x": 1300,
+      "y": 0
+     },
+     "shadow-vortex-wispmat": {
+      "x": 0,
+      "y": 170
+     },
+     "shadow-vortex-wispbb": {
+      "x": 260,
+      "y": 170
+     },
+     "shadow-vortex-corematerial": {
+      "x": 520,
+      "y": 170
+     },
+     "shadow-vortex-core": {
+      "x": 780,
+      "y": 170
+     },
+     "shadow-vortex-lamp": {
+      "x": 1040,
+      "y": 170
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

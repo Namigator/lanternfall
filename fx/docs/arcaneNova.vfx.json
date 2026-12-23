@@ -1,0 +1,4188 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-arcaneNova",
+ "name": "Lanternfall: arcaneNova",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    0.8,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0.6,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 208,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "charge-tethers-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "charge-tethers-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "charge-tethers-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-1",
+      "offsetTicks": 0,
+      "durationTicks": 90,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "charge-tethers-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.22,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "charge-tethers-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-3",
+      "offsetTicks": 10,
+      "durationTicks": 80,
+      "gain": 0.3,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "charge-tethers-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.0533333333333332,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "charge-tethers",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Charge tethers",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers",
+     "params": {
+      "graphId": "graph-charge-tethers"
+     }
+    },
+    {
+     "id": "energy-needle-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-1",
+      "offsetTicks": 0,
+      "durationTicks": 34,
+      "gain": 0.5,
+      "pitchRatio": 1.25,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "energy-needle-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.2866666666666666,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "energy-needle-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "gust-4",
+      "offsetTicks": 0,
+      "durationTicks": 40,
+      "gain": 0.7,
+      "pitchRatio": 1.3,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "energy-needle-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.3866666666666666,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "energy-needle-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "blade-1",
+      "offsetTicks": 0,
+      "durationTicks": 12,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "energy-needle-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "magic-womp-3",
+      "offsetTicks": 0,
+      "durationTicks": 90,
+      "gain": 0.6,
+      "pitchRatio": 1.2,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "energy-needle",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle",
+     "params": {
+      "graphId": "graph-energy-needle"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "charge-tethers-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "charge-tethers-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "charge-tethers-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "charge-tethers-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "charge-tethers-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "charge-tethers-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "charge-tethers-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "charge-tethers-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-group-visual",
+     "source": {
+      "nodeId": "charge-tethers",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-group-go-start",
+     "source": {
+      "nodeId": "charge-tethers",
+      "port": "go-start"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-group-go-start-2",
+     "source": {
+      "nodeId": "charge-tethers",
+      "port": "go-start"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "energy-needle-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "energy-needle-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "energy-needle-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "energy-needle-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "energy-needle-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "energy-needle-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "energy-needle-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "energy-needle-e-sfx-3-sfx-mix",
+     "source": {
+      "nodeId": "energy-needle-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 4
+    },
+    {
+     "id": "energy-needle-e-sfx-4-sfx-mix",
+     "source": {
+      "nodeId": "energy-needle-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 5
+    },
+    {
+     "id": "energy-needle-e-group-visual",
+     "source": {
+      "nodeId": "energy-needle",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 1
+    },
+    {
+     "id": "energy-needle-e-group-charge-start",
+     "source": {
+      "nodeId": "energy-needle",
+      "port": "charge-start"
+     },
+     "target": {
+      "nodeId": "energy-needle-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-group-flight-start",
+     "source": {
+      "nodeId": "energy-needle",
+      "port": "flight-start"
+     },
+     "target": {
+      "nodeId": "energy-needle-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-group-flight-start-2",
+     "source": {
+      "nodeId": "energy-needle",
+      "port": "flight-start"
+     },
+     "target": {
+      "nodeId": "energy-needle-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-group-ringwin-start",
+     "source": {
+      "nodeId": "energy-needle",
+      "port": "ringwin-start"
+     },
+     "target": {
+      "nodeId": "energy-needle-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle",
+      "port": "source"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-charge-tethers",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "go-start",
+     "label": "Go-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "charge-tethers-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "charge-tethers-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "target",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "charge-tethers-a",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Charge tethers: a",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-a",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "charge-tethers-go",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Charge tethers: go",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-go",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 90,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "charge-tethers-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Charge tethers: motes",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.2,
+      "burst": 27,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0.2,
+      "lifetimeMin": 1.4,
+      "lifetimeMax": 1.5
+     }
+    },
+    {
+     "id": "charge-tethers-ip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Charge tethers: ip",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-ip",
+     "params": {
+      "sizeMin": 0.05,
+      "sizeMax": 0.08
+     }
+    },
+    {
+     "id": "charge-tethers-pull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Charge tethers: pull",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-pull",
+     "params": {
+      "acceleration": 1.2,
+      "softRadius": 0.3,
+      "killRadius": 0.12
+     }
+    },
+    {
+     "id": "charge-tethers-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Charge tethers: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-motemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      },
+      "emission": 1,
+      "recolorFrom": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "charge-tethers-bb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Charge tethers: bb",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-bb",
+     "params": {}
+    },
+    {
+     "id": "charge-tethers-tethers",
+     "type": "ParticlePaths",
+     "definitionVersion": 1,
+     "label": "Charge tethers: tethers",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-tethers",
+     "params": {
+      "maxCount": 4,
+      "samples": 16
+     }
+    },
+    {
+     "id": "charge-tethers-jag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Charge tethers: jag",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-jag",
+     "params": {
+      "amplitude": 0.08,
+      "regenerationHz": 24
+     }
+    },
+    {
+     "id": "charge-tethers-arcmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Charge tethers: arcmat",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-arcmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#CFEBFF",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#CFEBFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#CFEBFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "charge-tethers-rib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Charge tethers: rib",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-rib",
+     "params": {
+      "width": 0.025,
+      "endFade": 0.15
+     }
+    },
+    {
+     "id": "charge-tethers-glow",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Charge tethers: glow",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-glow",
+     "params": {
+      "size": 0.5
+     }
+    },
+    {
+     "id": "charge-tethers-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "charge-tethers-out-go-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: go-start",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-out-go-start",
+     "params": {
+      "portId": "go-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "charge-tethers-e-a-motes",
+     "source": {
+      "nodeId": "charge-tethers-a",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-tethers-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-go-motes",
+     "source": {
+      "nodeId": "charge-tethers-go",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "charge-tethers-motes",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-motes-ip",
+     "source": {
+      "nodeId": "charge-tethers-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-tethers-ip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-ip-pull",
+     "source": {
+      "nodeId": "charge-tethers-ip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-tethers-pull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-a-pull",
+     "source": {
+      "nodeId": "charge-tethers-a",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-tethers-pull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-pull-bb",
+     "source": {
+      "nodeId": "charge-tethers-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-tethers-bb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-motemat-bb",
+     "source": {
+      "nodeId": "charge-tethers-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "charge-tethers-bb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-pull-tethers",
+     "source": {
+      "nodeId": "charge-tethers-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-tethers-tethers",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-a-tethers",
+     "source": {
+      "nodeId": "charge-tethers-a",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-tethers-tethers",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-tethers-jag",
+     "source": {
+      "nodeId": "charge-tethers-tethers",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "charge-tethers-jag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-jag-rib",
+     "source": {
+      "nodeId": "charge-tethers-jag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "charge-tethers-rib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-arcmat-rib",
+     "source": {
+      "nodeId": "charge-tethers-arcmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "charge-tethers-rib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-go-rib",
+     "source": {
+      "nodeId": "charge-tethers-go",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "charge-tethers-rib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-a-glow",
+     "source": {
+      "nodeId": "charge-tethers-a",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-tethers-glow",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-motemat-glow",
+     "source": {
+      "nodeId": "charge-tethers-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "charge-tethers-glow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-go-glow",
+     "source": {
+      "nodeId": "charge-tethers-go",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "charge-tethers-glow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-bb-out-visual",
+     "source": {
+      "nodeId": "charge-tethers-bb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-tethers-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-glow-out-visual",
+     "source": {
+      "nodeId": "charge-tethers-glow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-tethers-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "charge-tethers-e-rib-out-visual",
+     "source": {
+      "nodeId": "charge-tethers-rib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-tethers-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "charge-tethers-e-go-out-go-start",
+     "source": {
+      "nodeId": "charge-tethers-go",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "charge-tethers-out-go-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-energy-needle",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    },
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "charge-start",
+     "label": "Charge-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "flight-start",
+     "label": "Flight-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "ringwin-start",
+     "label": "Ringwin-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "energy-needle-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "energy-needle-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "energy-needle-charge",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: charge",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-charge",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 30,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "energy-needle-gather",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: gather",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-gather",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.2,
+      "burst": 24,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0.1,
+      "lifetimeMin": 0.5,
+      "lifetimeMax": 0.5
+     }
+    },
+    {
+     "id": "energy-needle-gatherip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: gatherip",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-gatherip",
+     "params": {
+      "sizeMin": 0.03,
+      "sizeMax": 0.06
+     }
+    },
+    {
+     "id": "energy-needle-gatherpull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: gatherpull",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-gatherpull",
+     "params": {
+      "acceleration": 12,
+      "softRadius": 0.12,
+      "killRadius": 0.05
+     }
+    },
+    {
+     "id": "energy-needle-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-motemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#F2F0F6",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-gatherbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: gatherbb",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-gatherbb",
+     "params": {}
+    },
+    {
+     "id": "energy-needle-coremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: coremat",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-coremat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFFFFF",
+       "alpha": 1
+      },
+      "emission": 1.4,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-halomat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: halomat",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-halomat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "opacity": 0.35,
+      "emission": 0.4,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-chargecore",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: chargecore",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-chargecore",
+     "params": {
+      "size": 0.3,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.27
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.3
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "energy-needle-chargehalo",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: chargehalo",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-chargehalo",
+     "params": {
+      "size": 0.9,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 1,
+         "y": 0.8
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "energy-needle-arc",
+     "type": "BezierPath",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: arc",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-arc",
+     "params": {
+      "startHandle": [
+       2.6,
+       0.13333333333333333,
+       0
+      ],
+      "endHandle": [
+       -2.6,
+       0.13333333333333333,
+       0
+      ],
+      "samples": 64,
+      "turnWithTarget": true
+     }
+    },
+    {
+     "id": "energy-needle-flight",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: flight",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-flight",
+     "params": {
+      "startTicks": 30,
+      "durationTicks": 150,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "energy-needle-ball",
+     "type": "PathFollower",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ball",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ball",
+     "params": {
+      "durationTicks": 20,
+      "easing": "linear",
+      "speed": 0
+     }
+    },
+    {
+     "id": "energy-needle-corewin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: corewin",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-corewin",
+     "params": {
+      "startTicks": 30,
+      "durationTicks": 22,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "energy-needle-core",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: core",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-core",
+     "params": {
+      "size": 0.12
+     }
+    },
+    {
+     "id": "energy-needle-halo",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: halo",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-halo",
+     "params": {
+      "size": 0.35,
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 0.8
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "energy-needle-balllight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: balllight",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-balllight",
+     "params": {
+      "color": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "intensity": 18,
+      "range": 4,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-trailmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: trailmat",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-trailmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#F0EEF4",
+       "alpha": 1
+      },
+      "emission": 0.5,
+      "opacity": 0.55,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-trail",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: trail",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-trail",
+     "params": {
+      "history": 0.45,
+      "maxPoints": 64,
+      "width": 0.035,
+      "endFade": 0.5
+     }
+    },
+    {
+     "id": "energy-needle-sheathmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sheathmat",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sheathmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "emission": 0.4,
+      "opacity": 0.45,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-sheath",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sheath",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sheath",
+     "params": {
+      "history": 0.36,
+      "maxPoints": 64,
+      "width": 0.091,
+      "endFade": 0.5
+     }
+    },
+    {
+     "id": "energy-needle-accents",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: accents",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-accents",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.144,
+      "rate": 40,
+      "burst": 0,
+      "speedMin": 0.1,
+      "speedMax": 0.4,
+      "lifetimeMin": 0.08,
+      "lifetimeMax": 0.2
+     }
+    },
+    {
+     "id": "energy-needle-accentip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: accentip",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-accentip",
+     "params": {
+      "sizeMin": 0.025,
+      "sizeMax": 0.05
+     }
+    },
+    {
+     "id": "energy-needle-accentbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: accentbb",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-accentbb",
+     "params": {
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "energy-needle-shed",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: shed",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-shed",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.05,
+      "rate": 40,
+      "burst": 0,
+      "speedMin": 0.2,
+      "speedMax": 0.8,
+      "lifetimeMin": 0.3,
+      "lifetimeMax": 0.7
+     }
+    },
+    {
+     "id": "energy-needle-shedip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: shedip",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-shedip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.035
+     }
+    },
+    {
+     "id": "energy-needle-shednoise",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: shednoise",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-shednoise",
+     "params": {
+      "mode": "curl",
+      "amplitude": 0.8,
+      "frequency": 1.2,
+      "evolution": 1
+     }
+    },
+    {
+     "id": "energy-needle-sheddrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: sheddrag",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-sheddrag",
+     "params": {
+      "coefficient": 1
+     }
+    },
+    {
+     "id": "energy-needle-shedmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: shedmat",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-shedmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-shedtrail",
+     "type": "ParticleTrail",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: shedtrail",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-shedtrail",
+     "params": {
+      "history": 0.15,
+      "maxPoints": 10,
+      "width": 0.015,
+      "endFade": 0.5
+     }
+    },
+    {
+     "id": "energy-needle-flashwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: flashwin",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-flashwin",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 18,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "energy-needle-ringwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ringwin",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ringwin",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 36,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "energy-needle-lightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: lightwin",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-lightwin",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 30,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "energy-needle-flash",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: flash",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-flash",
+     "params": {
+      "size": 1,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.4
+        },
+        {
+         "x": 0.15,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1.2
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.3,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverWindow": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#8C8C8C",
+          "alpha": 1
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "energy-needle-flashglow",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: flashglow",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-flashglow",
+     "params": {
+      "size": 1.8,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.5
+        },
+        {
+         "x": 0.2,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1.3
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "energy-needle-impactlight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: impactlight",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-impactlight",
+     "params": {
+      "color": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "intensity": 50,
+      "range": 6,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-ringclock",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ringclock",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ringclock",
+     "params": {}
+    },
+    {
+     "id": "energy-needle-ringsize",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ringsize",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ringsize",
+     "params": {
+      "operation": "max",
+      "b": 0.125,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "energy-needle-ringdim",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ringdim",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ringdim",
+     "params": {
+      "operation": "multiply",
+      "b": -0.8,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "energy-needle-ringfade",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ringfade",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ringfade",
+     "params": {
+      "operation": "add",
+      "b": 0.8,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "energy-needle-ring",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ring",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ring",
+     "params": {
+      "radius": 1.6,
+      "samples": 96
+     }
+    },
+    {
+     "id": "energy-needle-ringmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ringmat",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ringmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "emission": 0.5,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-ringrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: ringrib",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-ringrib",
+     "params": {
+      "width": 0.03,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "energy-needle-burst",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: burst",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-burst",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.08,
+      "burst": 50,
+      "rate": 0,
+      "speedMin": 2,
+      "speedMax": 6,
+      "lifetimeMin": 0.3,
+      "lifetimeMax": 0.8
+     }
+    },
+    {
+     "id": "energy-needle-burstip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: burstip",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-burstip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.04
+     }
+    },
+    {
+     "id": "energy-needle-burstdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: burstdrag",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-burstdrag",
+     "params": {
+      "coefficient": 2
+     }
+    },
+    {
+     "id": "energy-needle-burstg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: burstg",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-burstg",
+     "params": {
+      "acceleration": [
+       0,
+       -3,
+       0
+      ]
+     }
+    },
+    {
+     "id": "energy-needle-burstmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: burstmat",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-burstmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "spark-streak",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9B6BFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "energy-needle-burstbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Energy: fast needle: burstbb",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-burstbb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 4,
+      "pivot": 0.8,
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.4,
+         "color": {
+          "srgb": "#D0D0D0",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#707070",
+          "alpha": 0
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "energy-needle-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "energy-needle-out-charge-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: charge-start",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-out-charge-start",
+     "params": {
+      "portId": "charge-start"
+     }
+    },
+    {
+     "id": "energy-needle-out-flight-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: flight-start",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-out-flight-start",
+     "params": {
+      "portId": "flight-start"
+     }
+    },
+    {
+     "id": "energy-needle-out-ringwin-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: ringwin-start",
+     "enabled": true,
+     "randomStreamId": "rs-energy-needle-out-ringwin-start",
+     "params": {
+      "portId": "ringwin-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "energy-needle-e-node-source-gather",
+     "source": {
+      "nodeId": "energy-needle-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-gather",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-charge-gather",
+     "source": {
+      "nodeId": "energy-needle-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "energy-needle-gather",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-gather-gatherip",
+     "source": {
+      "nodeId": "energy-needle-gather",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-gatherip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-gatherip-gatherpull",
+     "source": {
+      "nodeId": "energy-needle-gatherip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-gatherpull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-node-source-gatherpull",
+     "source": {
+      "nodeId": "energy-needle-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-gatherpull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-gatherpull-gatherbb",
+     "source": {
+      "nodeId": "energy-needle-gatherpull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-gatherbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-motemat-gatherbb",
+     "source": {
+      "nodeId": "energy-needle-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-gatherbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-gatherbb-out-visual",
+     "source": {
+      "nodeId": "energy-needle-gatherbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-node-source-chargecore",
+     "source": {
+      "nodeId": "energy-needle-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-chargecore",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-coremat-chargecore",
+     "source": {
+      "nodeId": "energy-needle-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-chargecore",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-charge-chargecore",
+     "source": {
+      "nodeId": "energy-needle-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-chargecore",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-chargecore-out-visual",
+     "source": {
+      "nodeId": "energy-needle-chargecore",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "energy-needle-e-node-source-chargehalo",
+     "source": {
+      "nodeId": "energy-needle-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-chargehalo",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-halomat-chargehalo",
+     "source": {
+      "nodeId": "energy-needle-halomat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-chargehalo",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-charge-chargehalo",
+     "source": {
+      "nodeId": "energy-needle-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-chargehalo",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-chargehalo-out-visual",
+     "source": {
+      "nodeId": "energy-needle-chargehalo",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "energy-needle-e-node-source-arc",
+     "source": {
+      "nodeId": "energy-needle-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-arc",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-node-target-arc",
+     "source": {
+      "nodeId": "energy-needle-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-arc",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-arc-ball",
+     "source": {
+      "nodeId": "energy-needle-arc",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "energy-needle-ball",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-flight-ball",
+     "source": {
+      "nodeId": "energy-needle-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-ball",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ball-core",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "energy-needle-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-coremat-core",
+     "source": {
+      "nodeId": "energy-needle-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-corewin-core",
+     "source": {
+      "nodeId": "energy-needle-corewin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-core-out-visual",
+     "source": {
+      "nodeId": "energy-needle-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "energy-needle-e-ball-halo",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "energy-needle-halo",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-halomat-halo",
+     "source": {
+      "nodeId": "energy-needle-halomat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-halo",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-corewin-halo",
+     "source": {
+      "nodeId": "energy-needle-corewin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-halo",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-halo-out-visual",
+     "source": {
+      "nodeId": "energy-needle-halo",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "energy-needle-e-ball-balllight",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "energy-needle-balllight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-corewin-balllight",
+     "source": {
+      "nodeId": "energy-needle-corewin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-balllight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-balllight-out-visual",
+     "source": {
+      "nodeId": "energy-needle-balllight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "energy-needle-e-ball-trail",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "energy-needle-trail",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-trailmat-trail",
+     "source": {
+      "nodeId": "energy-needle-trailmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-trail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-flight-trail",
+     "source": {
+      "nodeId": "energy-needle-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-trail",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-trail-out-visual",
+     "source": {
+      "nodeId": "energy-needle-trail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "energy-needle-e-ball-sheath",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "energy-needle-sheath",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-sheathmat-sheath",
+     "source": {
+      "nodeId": "energy-needle-sheathmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-sheath",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-flight-sheath",
+     "source": {
+      "nodeId": "energy-needle-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-sheath",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-sheath-out-visual",
+     "source": {
+      "nodeId": "energy-needle-sheath",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "energy-needle-e-ball-accents",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "energy-needle-accents",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-corewin-accents",
+     "source": {
+      "nodeId": "energy-needle-corewin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-accents",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-accents-accentip",
+     "source": {
+      "nodeId": "energy-needle-accents",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-accentip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-accentip-accentbb",
+     "source": {
+      "nodeId": "energy-needle-accentip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-accentbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-motemat-accentbb",
+     "source": {
+      "nodeId": "energy-needle-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-accentbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-accentbb-out-visual",
+     "source": {
+      "nodeId": "energy-needle-accentbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 8
+    },
+    {
+     "id": "energy-needle-e-ball-shed",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "energy-needle-shed",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-corewin-shed",
+     "source": {
+      "nodeId": "energy-needle-corewin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-shed",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-shed-shedip",
+     "source": {
+      "nodeId": "energy-needle-shed",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-shedip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-shedip-shednoise",
+     "source": {
+      "nodeId": "energy-needle-shedip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-shednoise",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-shednoise-sheddrag",
+     "source": {
+      "nodeId": "energy-needle-shednoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-sheddrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-sheddrag-shedtrail",
+     "source": {
+      "nodeId": "energy-needle-sheddrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-shedtrail",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-shedmat-shedtrail",
+     "source": {
+      "nodeId": "energy-needle-shedmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-shedtrail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-shedtrail-out-visual",
+     "source": {
+      "nodeId": "energy-needle-shedtrail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 9
+    },
+    {
+     "id": "energy-needle-e-ball-flashwin",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "arrival"
+     },
+     "target": {
+      "nodeId": "energy-needle-flashwin",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ball-ringwin",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "arrival"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringwin",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ball-lightwin",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "arrival"
+     },
+     "target": {
+      "nodeId": "energy-needle-lightwin",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-node-target-flash",
+     "source": {
+      "nodeId": "energy-needle-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-flash",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-coremat-flash",
+     "source": {
+      "nodeId": "energy-needle-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-flash",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-flashwin-flash",
+     "source": {
+      "nodeId": "energy-needle-flashwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-flash",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-flash-out-visual",
+     "source": {
+      "nodeId": "energy-needle-flash",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 10
+    },
+    {
+     "id": "energy-needle-e-node-target-flashglow",
+     "source": {
+      "nodeId": "energy-needle-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-flashglow",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-halomat-flashglow",
+     "source": {
+      "nodeId": "energy-needle-halomat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-flashglow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-flashwin-flashglow",
+     "source": {
+      "nodeId": "energy-needle-flashwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-flashglow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-flashglow-out-visual",
+     "source": {
+      "nodeId": "energy-needle-flashglow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 11
+    },
+    {
+     "id": "energy-needle-e-node-target-impactlight",
+     "source": {
+      "nodeId": "energy-needle-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-impactlight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-lightwin-impactlight",
+     "source": {
+      "nodeId": "energy-needle-lightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-impactlight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-impactlight-out-visual",
+     "source": {
+      "nodeId": "energy-needle-impactlight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 12
+    },
+    {
+     "id": "energy-needle-e-ringwin-ringclock",
+     "source": {
+      "nodeId": "energy-needle-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringclock",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringclock-ringsize",
+     "source": {
+      "nodeId": "energy-needle-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringsize",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringclock-ringdim",
+     "source": {
+      "nodeId": "energy-needle-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringdim",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringdim-ringfade",
+     "source": {
+      "nodeId": "energy-needle-ringdim",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringfade",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-node-target-ring",
+     "source": {
+      "nodeId": "energy-needle-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-ring",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringsize-ring",
+     "source": {
+      "nodeId": "energy-needle-ringsize",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "energy-needle-ring",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringfade-ringmat",
+     "source": {
+      "nodeId": "energy-needle-ringfade",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ring-ringrib",
+     "source": {
+      "nodeId": "energy-needle-ring",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringmat-ringrib",
+     "source": {
+      "nodeId": "energy-needle-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringwin-ringrib",
+     "source": {
+      "nodeId": "energy-needle-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "energy-needle-ringrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringrib-out-visual",
+     "source": {
+      "nodeId": "energy-needle-ringrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 13
+    },
+    {
+     "id": "energy-needle-e-node-target-burst",
+     "source": {
+      "nodeId": "energy-needle-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "energy-needle-burst",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ball-burst",
+     "source": {
+      "nodeId": "energy-needle-ball",
+      "port": "arrival"
+     },
+     "target": {
+      "nodeId": "energy-needle-burst",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-burst-burstip",
+     "source": {
+      "nodeId": "energy-needle-burst",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-burstip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-burstip-burstdrag",
+     "source": {
+      "nodeId": "energy-needle-burstip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-burstdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-burstdrag-burstg",
+     "source": {
+      "nodeId": "energy-needle-burstdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-burstg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-burstg-burstbb",
+     "source": {
+      "nodeId": "energy-needle-burstg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "energy-needle-burstbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-burstmat-burstbb",
+     "source": {
+      "nodeId": "energy-needle-burstmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "energy-needle-burstbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-burstbb-out-visual",
+     "source": {
+      "nodeId": "energy-needle-burstbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-visual",
+      "port": "in"
+     },
+     "order": 14
+    },
+    {
+     "id": "energy-needle-e-charge-out-charge-start",
+     "source": {
+      "nodeId": "energy-needle-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-charge-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-flight-out-flight-start",
+     "source": {
+      "nodeId": "energy-needle-flight",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-flight-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "energy-needle-e-ringwin-out-ringwin-start",
+     "source": {
+      "nodeId": "energy-needle-ringwin",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "energy-needle-out-ringwin-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-charge-tethers-start-at",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "section": "Charge tethers",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-go",
+     "parameter": "startTicks"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-colour-shift",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Charge tethers",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "charge-tethers-arcmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#9FD8FF"
+  },
+  {
+   "id": "ctl-charge-tethers-colour-main",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Bolt colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#CFEBFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#CFEBFF",
+    "alpha": 1
+   },
+   "section": "Charge tethers",
+   "description": "Colour of just the bolt: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-arcmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-colour-sparks",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9FD8FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9FD8FF",
+    "alpha": 1
+   },
+   "section": "Charge tethers",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-motemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-motes",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Mote count",
+   "type": "integer",
+   "unit": "none",
+   "value": 34,
+   "default": 27,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Charge tethers",
+   "description": "Charge tethers: motes.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-motes",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-radius",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Gather radius",
+   "type": "number",
+   "unit": "meter",
+   "value": 2,
+   "default": 1.2,
+   "min": 0,
+   "max": 20,
+   "section": "Charge tethers",
+   "description": "Charge tethers: motes.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-motes",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-pull",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Pull strength",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 1.2,
+   "default": 1.2,
+   "min": 0,
+   "max": 100,
+   "section": "Charge tethers",
+   "description": "Charge tethers: pull.acceleration",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-pull",
+     "parameter": "acceleration"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-tethers",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Tethers",
+   "type": "integer",
+   "unit": "none",
+   "value": 4,
+   "default": 4,
+   "min": 1,
+   "max": 128,
+   "step": 1,
+   "section": "Charge tethers",
+   "description": "Charge tethers: tethers.maxCount",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-tethers",
+     "parameter": "maxCount"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-jagged",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Jaggedness",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.08,
+   "default": 0.08,
+   "min": 0,
+   "max": 10,
+   "section": "Charge tethers",
+   "description": "Charge tethers: jag.amplitude",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-jag",
+     "parameter": "amplitude"
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-start-at",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 570,
+   "step": 1,
+   "section": "Energy: fast needle",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-charge",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "energy-needle-flight",
+     "parameter": "startTicks",
+     "offset": 30
+    },
+    {
+     "nodeId": "energy-needle-corewin",
+     "parameter": "startTicks",
+     "offset": 30
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-colour-shift",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Energy: fast needle",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-coremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-halomat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-balllight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-trailmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-sheathmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-shedmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-impactlight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-ringmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "energy-needle-burstmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#9B6BFF"
+  },
+  {
+   "id": "ctl-energy-needle-colour-main",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Energy colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "section": "Energy: fast needle",
+   "description": "Colour of just the energy: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-coremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "energy-needle-halomat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "energy-needle-trailmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "energy-needle-sheathmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-colour-sparks",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "section": "Energy: fast needle",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-motemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "energy-needle-shedmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "energy-needle-burstmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-colour-flash",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "section": "Energy: fast needle",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-ringmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-colour-light",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "section": "Energy: fast needle",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-balllight",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "energy-needle-impactlight",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-travel",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Travel ticks",
+   "type": "integer",
+   "unit": "tick",
+   "value": 24,
+   "default": 20,
+   "min": 1,
+   "max": 598,
+   "step": 1,
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: ball.durationTicks, corewin.durationTicks",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-ball",
+     "parameter": "durationTicks"
+    },
+    {
+     "nodeId": "energy-needle-corewin",
+     "parameter": "durationTicks",
+     "offset": 2
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-core",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Core size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.12,
+   "default": 0.12,
+   "min": 0.001,
+   "max": 6.857064490691535,
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: core.size, halo.size ×2.9167",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-core",
+     "parameter": "size"
+    },
+    {
+     "nodeId": "energy-needle-halo",
+     "parameter": "size",
+     "scale": 2.9167
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-trail",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Trail length",
+   "type": "number",
+   "unit": "second",
+   "value": 0.45,
+   "default": 0.45,
+   "min": 0.020833333333333332,
+   "max": 2,
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: trail.history, sheath.history ×0.8",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-trail",
+     "parameter": "history"
+    },
+    {
+     "nodeId": "energy-needle-sheath",
+     "parameter": "history",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-width",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Trail width",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.035,
+   "default": 0.035,
+   "min": 0.001,
+   "max": 1.923076923076923,
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: trail.width, sheath.width ×2.6",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-trail",
+     "parameter": "width"
+    },
+    {
+     "nodeId": "energy-needle-sheath",
+     "parameter": "width",
+     "scale": 2.6
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-impact",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Impact amount",
+   "type": "integer",
+   "unit": "none",
+   "value": 110,
+   "default": 50,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: burst.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-burst",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-ring",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Ring size",
+   "type": "number",
+   "unit": "meter",
+   "value": 4,
+   "default": 1.6,
+   "min": 0.001,
+   "max": 50,
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: ring.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-ring",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-bend",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Arc bend",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.1,
+   "default": 0.1,
+   "min": 0,
+   "max": 2,
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: arc.startHandle[y] ×1.3333333333333333, arc.endHandle[y] ×1.3333333333333333",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-arc",
+     "parameter": "startHandle",
+     "scale": 1.3333333333333333,
+     "axis": 1
+    },
+    {
+     "nodeId": "energy-needle-arc",
+     "parameter": "endHandle",
+     "scale": 1.3333333333333333,
+     "axis": 1
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-speed",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Speed (0 = use Travel ticks)",
+   "type": "number",
+   "unit": "metersPerSecond",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 60,
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: ball.speed",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-ball",
+     "parameter": "speed"
+    }
+   ]
+  },
+  {
+   "id": "ctl-energy-needle-accent",
+   "scopeGraphId": "graph-energy-needle",
+   "label": "Accent colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9B6BFF",
+    "alpha": 1
+   },
+   "section": "Energy: fast needle",
+   "description": "Energy: fast needle: halomat.tint, sheathmat.tint, shedmat.tint, ringmat.tint, burstmat.tint, balllight.color, impactlight.color",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "energy-needle-halomat",
+     "parameter": "tint"
+    },
+    {
+     "nodeId": "energy-needle-sheathmat",
+     "parameter": "tint"
+    },
+    {
+     "nodeId": "energy-needle-shedmat",
+     "parameter": "tint"
+    },
+    {
+     "nodeId": "energy-needle-ringmat",
+     "parameter": "tint"
+    },
+    {
+     "nodeId": "energy-needle-burstmat",
+     "parameter": "tint"
+    },
+    {
+     "nodeId": "energy-needle-balllight",
+     "parameter": "color"
+    },
+    {
+     "nodeId": "energy-needle-impactlight",
+     "parameter": "color"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "charge-tethers-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "charge-tethers-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "charge-tethers-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "charge-tethers-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "charge-tethers-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "charge-tethers-sfx-2-fade": {
+      "x": 1300,
+      "y": 380
+     },
+     "charge-tethers": {
+      "x": -300,
+      "y": 540
+     },
+     "energy-needle-sfx-1": {
+      "x": 0,
+      "y": 760
+     },
+     "energy-needle-sfx-1-fade": {
+      "x": 260,
+      "y": 760
+     },
+     "energy-needle-sfx-2": {
+      "x": 520,
+      "y": 760
+     },
+     "energy-needle-sfx-2-fade": {
+      "x": 780,
+      "y": 760
+     },
+     "energy-needle-sfx-3": {
+      "x": 1040,
+      "y": 760
+     },
+     "energy-needle-sfx-4": {
+      "x": 1300,
+      "y": 760
+     },
+     "energy-needle": {
+      "x": -300,
+      "y": 920
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-charge-tethers": {
+    "nodes": {
+     "charge-tethers-a": {
+      "x": 0,
+      "y": 0
+     },
+     "charge-tethers-go": {
+      "x": 260,
+      "y": 0
+     },
+     "charge-tethers-motes": {
+      "x": 520,
+      "y": 0
+     },
+     "charge-tethers-ip": {
+      "x": 780,
+      "y": 0
+     },
+     "charge-tethers-pull": {
+      "x": 1040,
+      "y": 0
+     },
+     "charge-tethers-motemat": {
+      "x": 1300,
+      "y": 0
+     },
+     "charge-tethers-bb": {
+      "x": 0,
+      "y": 170
+     },
+     "charge-tethers-tethers": {
+      "x": 260,
+      "y": 170
+     },
+     "charge-tethers-jag": {
+      "x": 520,
+      "y": 170
+     },
+     "charge-tethers-arcmat": {
+      "x": 780,
+      "y": 170
+     },
+     "charge-tethers-rib": {
+      "x": 1040,
+      "y": 170
+     },
+     "charge-tethers-glow": {
+      "x": 1300,
+      "y": 170
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-energy-needle": {
+    "nodes": {
+     "energy-needle-charge": {
+      "x": 0,
+      "y": 0
+     },
+     "energy-needle-gather": {
+      "x": 260,
+      "y": 0
+     },
+     "energy-needle-gatherip": {
+      "x": 520,
+      "y": 0
+     },
+     "energy-needle-gatherpull": {
+      "x": 780,
+      "y": 0
+     },
+     "energy-needle-motemat": {
+      "x": 1040,
+      "y": 0
+     },
+     "energy-needle-gatherbb": {
+      "x": 1300,
+      "y": 0
+     },
+     "energy-needle-coremat": {
+      "x": 0,
+      "y": 170
+     },
+     "energy-needle-halomat": {
+      "x": 260,
+      "y": 170
+     },
+     "energy-needle-chargecore": {
+      "x": 520,
+      "y": 170
+     },
+     "energy-needle-chargehalo": {
+      "x": 780,
+      "y": 170
+     },
+     "energy-needle-arc": {
+      "x": 1040,
+      "y": 170
+     },
+     "energy-needle-flight": {
+      "x": 1300,
+      "y": 170
+     },
+     "energy-needle-ball": {
+      "x": 0,
+      "y": 340
+     },
+     "energy-needle-corewin": {
+      "x": 260,
+      "y": 340
+     },
+     "energy-needle-core": {
+      "x": 520,
+      "y": 340
+     },
+     "energy-needle-halo": {
+      "x": 780,
+      "y": 340
+     },
+     "energy-needle-balllight": {
+      "x": 1040,
+      "y": 340
+     },
+     "energy-needle-trailmat": {
+      "x": 1300,
+      "y": 340
+     },
+     "energy-needle-trail": {
+      "x": 0,
+      "y": 510
+     },
+     "energy-needle-sheathmat": {
+      "x": 260,
+      "y": 510
+     },
+     "energy-needle-sheath": {
+      "x": 520,
+      "y": 510
+     },
+     "energy-needle-accents": {
+      "x": 780,
+      "y": 510
+     },
+     "energy-needle-accentip": {
+      "x": 1040,
+      "y": 510
+     },
+     "energy-needle-accentbb": {
+      "x": 1300,
+      "y": 510
+     },
+     "energy-needle-shed": {
+      "x": 0,
+      "y": 680
+     },
+     "energy-needle-shedip": {
+      "x": 260,
+      "y": 680
+     },
+     "energy-needle-shednoise": {
+      "x": 520,
+      "y": 680
+     },
+     "energy-needle-sheddrag": {
+      "x": 780,
+      "y": 680
+     },
+     "energy-needle-shedmat": {
+      "x": 1040,
+      "y": 680
+     },
+     "energy-needle-shedtrail": {
+      "x": 1300,
+      "y": 680
+     },
+     "energy-needle-flashwin": {
+      "x": 0,
+      "y": 850
+     },
+     "energy-needle-ringwin": {
+      "x": 260,
+      "y": 850
+     },
+     "energy-needle-lightwin": {
+      "x": 520,
+      "y": 850
+     },
+     "energy-needle-flash": {
+      "x": 780,
+      "y": 850
+     },
+     "energy-needle-flashglow": {
+      "x": 1040,
+      "y": 850
+     },
+     "energy-needle-impactlight": {
+      "x": 1300,
+      "y": 850
+     },
+     "energy-needle-ringclock": {
+      "x": 0,
+      "y": 1020
+     },
+     "energy-needle-ringsize": {
+      "x": 260,
+      "y": 1020
+     },
+     "energy-needle-ringdim": {
+      "x": 520,
+      "y": 1020
+     },
+     "energy-needle-ringfade": {
+      "x": 780,
+      "y": 1020
+     },
+     "energy-needle-ring": {
+      "x": 1040,
+      "y": 1020
+     },
+     "energy-needle-ringmat": {
+      "x": 1300,
+      "y": 1020
+     },
+     "energy-needle-ringrib": {
+      "x": 0,
+      "y": 1190
+     },
+     "energy-needle-burst": {
+      "x": 260,
+      "y": 1190
+     },
+     "energy-needle-burstip": {
+      "x": 520,
+      "y": 1190
+     },
+     "energy-needle-burstdrag": {
+      "x": 780,
+      "y": 1190
+     },
+     "energy-needle-burstg": {
+      "x": 1040,
+      "y": 1190
+     },
+     "energy-needle-burstmat": {
+      "x": 1300,
+      "y": 1190
+     },
+     "energy-needle-burstbb": {
+      "x": 0,
+      "y": 1360
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

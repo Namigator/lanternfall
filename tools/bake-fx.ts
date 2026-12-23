@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FX } from '../fx/spec.mjs';
 import { createBlankDocument } from '../../../src/graph/fixtures.ts';
-import { insertComponent } from '../../../src/graph/components.ts';
+import { COMPONENT_TEMPLATES, insertComponent } from '../../../src/graph/components.ts';
 import { compileParticlePreview } from '../../../src/graph/toParticles.ts';
 import { compilePathPreview } from '../../../src/graph/toPaths.ts';
 import { choosePreviewMode } from '../../../src/render/previewMode.ts';
@@ -31,9 +31,16 @@ for (const [id, spec] of Object.entries(FX) as [string, any][]) {
   const t0 = performance.now();
   let { doc } = insertComponent({ ...createBlankDocument(`lanternfall-${id}`, `Lanternfall: ${id}`) }, spec.component, undefined, { group: true });
   doc.anchors = doc.anchors.map((a: any) => a.id === 'source' ? { ...a, position: spec.from } : a.id === 'target' ? { ...a, position: spec.to } : a);
-  for (const [knob, value] of Object.entries(spec.knobs)) {
-    const c: any = doc.controls.find((x: any) => x.id === `ctl-${spec.component}-${knob}`);
-    if (!c) throw new Error(`${id}: no knob "${knob}". Has: ${doc.controls.map((x: any) => x.id.replace(`ctl-${spec.component}-`, '')).join(', ')}`);
+  const settings = Object.entries(spec.knobs).map(([k, v]) => [spec.component, k, v] as [string, string, any]);
+  const late: [string, number][] = [];
+  for (const more of spec.with ?? []) {
+    const r = insertComponent(doc, more.component, undefined, { group: true }); doc = r.doc; settings.push(...Object.entries(more.knobs ?? {}).map(([k, v]) => [r.prefix, k, v] as [string, string, any]));
+    if (more.delay) late.push([`${r.prefix}-`, more.delay]);
+    doc.durationTicks = Math.max(doc.durationTicks, (COMPONENT_TEMPLATES.find(c => c.id === more.component)?.durationTicks ?? 0) + (more.delay ?? 0));
+  }
+  for (const [owner, knob, value] of settings) {
+    const c: any = doc.controls.find((x: any) => x.id === `ctl-${owner}-${knob}`);
+    if (!c) throw new Error(`${id}: no knob "${knob}". Has: ${doc.controls.map((x: any) => x.id).join(', ')}`);
     const before = structuredClone(doc);
     c.value = typeof value === 'string' ? (c.swatch ? hueShiftToward({ srgb: c.swatch, alpha: 1 }, { srgb: value, alpha: 1 }) : { srgb: value, alpha: 1 }) : value;
     const grow = grownDuration(before, doc);
@@ -48,6 +55,8 @@ for (const [id, spec] of Object.entries(FX) as [string, any][]) {
     const r = compileParticlePreview(doc, { audioHandled: true, ribbonsHandled: true });
     if (!r.ok) throw new Error(`${id}: ${r.errors.map(e => e.message).join(' | ')}`);
     plan = { ...r.value, followers: undefined };
+    // `delay`: an added layer starts later. Its bursts are absolute ticks once compiled, whatever scheduled them.
+    for (const [prefix, wait] of late) plan.systems = plan.systems.map((s: any) => s.id.startsWith(prefix) ? { ...s, descriptor: { ...s.descriptor, bursts: s.descriptor.bursts.map((b: any) => ({ ...b, tick: b.tick + wait })) } } : s);
     for (const k of ['layers', 'trails', 'meshes', 'lights']) plan[k] = (plan[k] ?? []).filter(keep);
   }
   const ticks = Math.min(spec.cut ?? Infinity, doc.durationTicks);

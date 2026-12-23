@@ -1,0 +1,1281 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-hitTide",
+ "name": "Lanternfall: hitTide",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    -1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 120,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "impact-flash-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Impact flash: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "impact-flash-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Impact flash: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "impact-flash-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Impact flash: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "boom-4",
+      "offsetTicks": 0,
+      "durationTicks": 50,
+      "gain": 0.9,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "impact-flash-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Impact flash: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "magic-impact-1",
+      "offsetTicks": 0,
+      "durationTicks": 150,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "impact-flash-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Impact flash: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 2.2199999999999998,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "impact-flash-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Impact flash: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "hit-1",
+      "offsetTicks": 0,
+      "durationTicks": 20,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "impact-flash",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Impact flash",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash",
+     "params": {
+      "graphId": "graph-impact-flash"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "impact-flash-e-sfx-1-sfx-mix",
+     "source": {
+      "nodeId": "impact-flash-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "impact-flash-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "impact-flash-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "impact-flash-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "impact-flash-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "impact-flash-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "impact-flash-e-sfx-3-sfx-mix",
+     "source": {
+      "nodeId": "impact-flash-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "impact-flash-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "impact-flash-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "impact-flash-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "impact-flash-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "impact-flash-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-group-visual",
+     "source": {
+      "nodeId": "impact-flash",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-group-presentation",
+     "source": {
+      "nodeId": "impact-flash",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "presentation"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-group-hit-start",
+     "source": {
+      "nodeId": "impact-flash",
+      "port": "hit-start"
+     },
+     "target": {
+      "nodeId": "impact-flash-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-group-hit-start-2",
+     "source": {
+      "nodeId": "impact-flash",
+      "port": "hit-start"
+     },
+     "target": {
+      "nodeId": "impact-flash-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-group-hit-start-3",
+     "source": {
+      "nodeId": "impact-flash",
+      "port": "hit-start"
+     },
+     "target": {
+      "nodeId": "impact-flash-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "impact-flash",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-impact-flash",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "presentation",
+     "label": "Presentation",
+     "type": "presentation",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "hit-start",
+     "label": "Hit-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "impact-flash-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "impact-flash-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "impact-flash-hit",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Impact flash: hit",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-hit",
+     "params": {
+      "startTicks": 10,
+      "durationTicks": 30,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "impact-flash-glowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Impact flash: glowmat",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-glowmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "emission": 1,
+      "variant": 1,
+      "recolorFrom": {
+       "srgb": "#FF3010",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF3010",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "impact-flash-flash",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Impact flash: flash",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-flash",
+     "params": {
+      "size": 2.2,
+      "spin": 1.5,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 0.15,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1.4
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "colorOverWindow": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.4,
+         "color": {
+          "srgb": "#FFB060",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#FF3010",
+          "alpha": 1
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "impact-flash-sparks",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Impact flash: sparks",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-sparks",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.05,
+      "burst": 80,
+      "rate": 0,
+      "speedMin": 2,
+      "speedMax": 6,
+      "lifetimeMin": 0.4,
+      "lifetimeMax": 0.9
+     }
+    },
+    {
+     "id": "impact-flash-ip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Impact flash: ip",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-ip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.04,
+      "rotationMin": 0,
+      "rotationMax": 0,
+      "angularVelocityMin": 0,
+      "angularVelocityMax": 0
+     }
+    },
+    {
+     "id": "impact-flash-grav",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Impact flash: grav",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-grav",
+     "params": {}
+    },
+    {
+     "id": "impact-flash-sparkmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Impact flash: sparkmat",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-sparkmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "spark-streak",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFD080",
+       "alpha": 1
+      },
+      "recolorFrom": {
+       "srgb": "#FFD080",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD080",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "impact-flash-bb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Impact flash: bb",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-bb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 5,
+      "pivot": 0.8
+     }
+    },
+    {
+     "id": "impact-flash-ground",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Impact flash: ground",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-ground",
+     "params": {
+      "offset": [
+       0,
+       0.02,
+       0
+      ],
+      "dropToGround": true
+     }
+    },
+    {
+     "id": "impact-flash-ringmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Impact flash: ringmat",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-ringmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "ripple-ring",
+      "variant": 0,
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFB060",
+       "alpha": 1
+      },
+      "emission": 0.5,
+      "recolorFrom": {
+       "srgb": "#FFB060",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFB060",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "impact-flash-shockwave",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Impact flash: shockwave",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-shockwave",
+     "params": {
+      "size": 1,
+      "alignment": "worldAxis",
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 1,
+         "y": 5
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "impact-flash-screenflash",
+     "type": "ScreenFlash",
+     "definitionVersion": 1,
+     "label": "Impact flash: screenflash",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-screenflash",
+     "params": {
+      "color": {
+       "srgb": "#FFE2B0",
+       "alpha": 1
+      },
+      "alpha": 0.15,
+      "durationTicks": 4
+     }
+    },
+    {
+     "id": "impact-flash-shake",
+     "type": "CameraImpulse",
+     "definitionVersion": 1,
+     "label": "Impact flash: shake",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-shake",
+     "params": {
+      "durationTicks": 8
+     }
+    },
+    {
+     "id": "impact-flash-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "impact-flash-out-presentation",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: presentation",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-out-presentation",
+     "params": {
+      "portId": "presentation"
+     }
+    },
+    {
+     "id": "impact-flash-out-hit-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: hit-start",
+     "enabled": true,
+     "randomStreamId": "rs-impact-flash-out-hit-start",
+     "params": {
+      "portId": "hit-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "impact-flash-e-node-target-flash",
+     "source": {
+      "nodeId": "impact-flash-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "impact-flash-flash",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-glowmat-flash",
+     "source": {
+      "nodeId": "impact-flash-glowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "impact-flash-flash",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-hit-flash",
+     "source": {
+      "nodeId": "impact-flash-hit",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "impact-flash-flash",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-node-target-sparks",
+     "source": {
+      "nodeId": "impact-flash-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "impact-flash-sparks",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-hit-sparks",
+     "source": {
+      "nodeId": "impact-flash-hit",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "impact-flash-sparks",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-sparks-ip",
+     "source": {
+      "nodeId": "impact-flash-sparks",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "impact-flash-ip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-ip-grav",
+     "source": {
+      "nodeId": "impact-flash-ip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "impact-flash-grav",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-grav-bb",
+     "source": {
+      "nodeId": "impact-flash-grav",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "impact-flash-bb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-sparkmat-bb",
+     "source": {
+      "nodeId": "impact-flash-sparkmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "impact-flash-bb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-flash-out-visual",
+     "source": {
+      "nodeId": "impact-flash-flash",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "impact-flash-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-bb-out-visual",
+     "source": {
+      "nodeId": "impact-flash-bb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "impact-flash-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "impact-flash-e-node-target-ground",
+     "source": {
+      "nodeId": "impact-flash-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "impact-flash-ground",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-ground-shockwave",
+     "source": {
+      "nodeId": "impact-flash-ground",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "impact-flash-shockwave",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-ringmat-shockwave",
+     "source": {
+      "nodeId": "impact-flash-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "impact-flash-shockwave",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-hit-shockwave",
+     "source": {
+      "nodeId": "impact-flash-hit",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "impact-flash-shockwave",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-shockwave-out-visual",
+     "source": {
+      "nodeId": "impact-flash-shockwave",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "impact-flash-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "impact-flash-e-hit-screenflash",
+     "source": {
+      "nodeId": "impact-flash-hit",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "impact-flash-screenflash",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-hit-shake",
+     "source": {
+      "nodeId": "impact-flash-hit",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "impact-flash-shake",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-screenflash-out-presentation",
+     "source": {
+      "nodeId": "impact-flash-screenflash",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "impact-flash-out-presentation",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "impact-flash-e-shake-out-presentation",
+     "source": {
+      "nodeId": "impact-flash-shake",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "impact-flash-out-presentation",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "impact-flash-e-hit-out-hit-start",
+     "source": {
+      "nodeId": "impact-flash-hit",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "impact-flash-out-hit-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-impact-flash-start-at",
+   "scopeGraphId": "graph-impact-flash",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 590,
+   "step": 1,
+   "section": "Impact flash",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "impact-flash-hit",
+     "parameter": "startTicks",
+     "offset": 10
+    }
+   ]
+  },
+  {
+   "id": "ctl-impact-flash-colour-shift",
+   "scopeGraphId": "graph-impact-flash",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Impact flash",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "impact-flash-glowmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "impact-flash-sparkmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "impact-flash-ringmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FF3010"
+  },
+  {
+   "id": "ctl-impact-flash-colour-main",
+   "scopeGraphId": "graph-impact-flash",
+   "label": "Main colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#129CE0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF3010",
+    "alpha": 1
+   },
+   "section": "Impact flash",
+   "description": "Colour of just the main: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "impact-flash-glowmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-impact-flash-colour-sparks",
+   "scopeGraphId": "graph-impact-flash",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#D4F2FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFD080",
+    "alpha": 1
+   },
+   "section": "Impact flash",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "impact-flash-sparkmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-impact-flash-colour-flash",
+   "scopeGraphId": "graph-impact-flash",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#6CD0F8",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFB060",
+    "alpha": 1
+   },
+   "section": "Impact flash",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "impact-flash-ringmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-impact-flash-flash",
+   "scopeGraphId": "graph-impact-flash",
+   "label": "Flash size",
+   "type": "number",
+   "unit": "meter",
+   "value": 2.2,
+   "default": 2.2,
+   "min": 0.001,
+   "max": 20,
+   "section": "Impact flash",
+   "description": "Impact flash: flash.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "impact-flash-flash",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-impact-flash-sparks",
+   "scopeGraphId": "graph-impact-flash",
+   "label": "Sparks",
+   "type": "integer",
+   "unit": "none",
+   "value": 80,
+   "default": 80,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Impact flash",
+   "description": "Impact flash: sparks.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "impact-flash-sparks",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-impact-flash-speed",
+   "scopeGraphId": "graph-impact-flash",
+   "label": "Spark speed",
+   "type": "number",
+   "unit": "metersPerSecond",
+   "value": 6,
+   "default": 6,
+   "min": 0,
+   "max": 100,
+   "section": "Impact flash",
+   "description": "Impact flash: sparks.speedMax, sparks.speedMin ×0.33",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "impact-flash-sparks",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "impact-flash-sparks",
+     "parameter": "speedMin",
+     "scale": 0.33
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "impact-flash-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "impact-flash-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "impact-flash-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "impact-flash-sfx-2": {
+      "x": 780,
+      "y": 380
+     },
+     "impact-flash-sfx-2-fade": {
+      "x": 1040,
+      "y": 380
+     },
+     "impact-flash-sfx-3": {
+      "x": 1300,
+      "y": 380
+     },
+     "impact-flash": {
+      "x": -300,
+      "y": 540
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-impact-flash": {
+    "nodes": {
+     "impact-flash-hit": {
+      "x": 0,
+      "y": 0
+     },
+     "impact-flash-glowmat": {
+      "x": 260,
+      "y": 0
+     },
+     "impact-flash-flash": {
+      "x": 520,
+      "y": 0
+     },
+     "impact-flash-sparks": {
+      "x": 780,
+      "y": 0
+     },
+     "impact-flash-ip": {
+      "x": 1040,
+      "y": 0
+     },
+     "impact-flash-grav": {
+      "x": 1300,
+      "y": 0
+     },
+     "impact-flash-sparkmat": {
+      "x": 0,
+      "y": 170
+     },
+     "impact-flash-bb": {
+      "x": 260,
+      "y": 170
+     },
+     "impact-flash-ground": {
+      "x": 520,
+      "y": 170
+     },
+     "impact-flash-ringmat": {
+      "x": 780,
+      "y": 170
+     },
+     "impact-flash-shockwave": {
+      "x": 1040,
+      "y": 170
+     },
+     "impact-flash-screenflash": {
+      "x": 1300,
+      "y": 170
+     },
+     "impact-flash-shake": {
+      "x": 0,
+      "y": 340
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

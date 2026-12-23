@@ -1,0 +1,66 @@
+// Animation of the ten later fighters, in the pose format of poses.js. Each weapon style names its key poses once; a move says which
+// pose it winds up in and which it strikes with, and the ticks come from the move's own numbers, so retuning a move retimes its animation.
+import { FIGHTERS } from '../data/fighters.js';
+
+const DOWN = [0, -1, 0], Z = [0, 0, 1], X = [1, 0, 0];
+const legs = (rz, lz, w = 0.14) => ({ a: [-w, 0.07, rz], b: [w, 0.07, lz] });
+const LUNGE = legs(0.36, -0.24), BACK = legs(-0.26, 0.18), WIDE = legs(-0.1, 0.1, 0.24);
+
+/** wind and strike poses; `turns` is a list of strikes for moves that land many times. */
+function clip(m, S, wind, strike, turns) {
+  const beats = [...new Set(m.events.filter(e => ['hit', 'shoot', 'zone', 'shield', 'buff', 'blink', 'swap'].includes(e.do)).map(e => e.at))].sort((a, b) => a - b), first = beats[0] ?? 8, last = beats.at(-1) ?? 8, keys = [[Math.max(2, Math.round(first * 0.6)), wind]];
+  if (turns) beats.forEach((t, i) => keys.push([t, i === beats.length - 1 ? strike : turns[i % turns.length]])); else keys.push([first, strike]);
+  keys.push([Math.min(last + 8, m.total - 6), strike], [m.total, S]);
+  return keys.filter(([t], i) => !i || t > keys[i - 1][0]);
+}
+function build(id, S, guard, win, plan, extra = {}) { const o = { stance: S, guard, win, ...extra }; for (const [k, p] of Object.entries(plan)) o[k] = clip(FIGHTERS[id].moves[k], S, ...p); return o; }
+
+// ---- Two hands on a long weapon
+const POLE = (() => {
+  const back = { s: [0, -0.85, 0], hr: [0, -0.45, 0], R: [-0.44, 1.2, -0.06, -0.85, 0.22, 0.35, ...DOWN], ...BACK }, across = { h: [0, -0.1, 0.1], s: [0.12, 0.6, 0], hr: [0, 0.25, 0], R: [0.0, 1.12, 0.34, 0.6, 0, 0.75, ...DOWN], ...LUNGE };
+  const left = { s: [0, 0.95, 0], R: [0.06, 1.2, 0.26, 0.9, 0.2, 0.2, ...DOWN] }, right = { h: [0, -0.1, 0.1], s: [0.12, -0.55, 0], R: [-0.34, 1.12, 0.22, -0.6, 0, 0.75, ...DOWN], ...LUNGE };
+  const high = { h: [0, 0.03, -0.05], s: [-0.25, -0.3, 0], R: [-0.16, 1.68, 0, -0.1, 0.72, -0.62, 0, 0.6, 0.8] }, slam = { h: [0, -0.2, 0.18], hr: [0.1, 0, 0], s: [0.55, 0.1, 0], R: [-0.12, 0.92, 0.42, 0.02, -0.3, 0.95, ...DOWN], ...legs(0.46, -0.28) };
+  const cock = { h: [0, -0.06, -0.08], hr: [0, -0.4, 0], s: [0, -0.5, 0], R: [-0.34, 1.16, -0.16, 0.05, 0.05, 1, ...DOWN], ...BACK }, thrust = { h: [0, -0.14, 0.2], hr: [0, 0.2, 0], s: [0.24, 0.3, 0], R: [-0.08, 1.2, 0.56, 0, 0, 1, ...DOWN], ...legs(0.5, -0.32) };
+  const raise = { h: [0, 0.05, 0], s: [-0.24, 0, 0], n: [-0.24, 0, 0], R: [-0.14, 1.7, 0.16, 0.05, 1, 0.08, ...Z], ...legs(-0.1, 0.12, 0.2) }, plant = { h: [0, -0.22, 0], s: [0.32, 0, 0], R: [-0.12, 0.88, 0.36, 0, 1, 0.12, ...Z], ...legs(-0.2, 0.24, 0.24) }, point = { h: [0, -0.1, 0.1], s: [0.2, 0.3, 0], R: [-0.1, 1.3, 0.42, 0.06, 0.25, 1, ...DOWN], ...LUNGE };
+  return { S: { h: [0, -0.05, 0], hr: [0, -0.35, 0], s: [0.06, -0.2, 0], n: [0, 0, 0], R: [-0.24, 1.0, 0.1, 0.24, 0.5, 0.8, ...DOWN], ...legs(-0.17, 0.2) }, guard: { h: [0, -0.12, -0.02], s: [0.05, -0.25, 0], R: [-0.3, 1.0, 0.3, 0.72, 0.66, 0.1, ...Z], ...legs(-0.26, 0.2, 0.18) }, win: { h: [0, 0, 0], s: [-0.1, 0, 0], R: [-0.34, 1.05, 0.12, 0.05, 1, 0.05, ...Z], ...legs(0, 0, 0.13) }, back, across, left, right, high, slam, cock, thrust, raise, plant, point };
+})();
+// ---- Something in each hand, or nothing
+const PAIR = (() => {
+  const S = { h: [0, -0.1, 0], hr: [0, -0.3, 0], s: [0.12, 0.05, 0], n: [0, 0, 0], R: [-0.2, 1.22, 0.3, 0.1, 0.5, 0.85, 0, 1, 0], L: [0.2, 1.28, 0.42, -0.1, 0.5, 0.85, 0, 1, 0], ...legs(-0.24, 0.24, 0.16) };
+  const L1 = [0.24, 1.18, 0.14, -0.15, 0.5, 0.8, 0, 1, 0], R1 = [-0.24, 1.18, 0.14, 0.15, 0.5, 0.8, 0, 1, 0];
+  const cockR = { h: [0, -0.1, -0.04], hr: [0, -0.4, 0], s: [0, -0.6, 0], R: [-0.32, 1.2, -0.14, 0.1, 0.1, 1, 0, 1, 0], L: [0.12, 1.28, 0.46, -0.1, 0.4, 0.9, 0, 1, 0], ...BACK }, hitR = { h: [0, -0.14, 0.16], hr: [0, 0.35, 0], s: [0.18, 0.55, 0], R: [0.0, 1.3, 0.66, 0.05, 0, 1, 0, 1, 0], L: L1, ...legs(0.4, -0.28) };
+  const cockL = { h: [0, -0.1, 0], hr: [0, 0.4, 0], s: [0, 0.6, 0], L: [0.32, 1.2, -0.14, -0.1, 0.1, 1, 0, 1, 0], R: [-0.12, 1.28, 0.46, 0.1, 0.4, 0.9, 0, 1, 0], ...legs(0.18, -0.24) }, hitL = { h: [0, -0.14, 0.16], hr: [0, -0.35, 0], s: [0.18, -0.55, 0], L: [0.0, 1.3, 0.66, -0.05, 0, 1, 0, 1, 0], R: R1, ...legs(-0.28, 0.4) };
+  const gather = { h: [0, -0.2, -0.08], s: [0.1, 0, 0], R: [-0.16, 1.05, 0.02, 0, 0.2, 1, 0, 1, 0], L: [0.16, 1.05, 0.02, 0, 0.2, 1, 0, 1, 0], ...BACK }, both = { h: [0, -0.18, 0.2], s: [0.26, 0, 0], R: [-0.08, 1.24, 0.62, 0, 1, 0.35, 0, 0, -1], L: [0.08, 1.24, 0.62, 0, 1, 0.35, 0, 0, -1], ...legs(0.46, -0.32) }, open = { h: [0, -0.06, 0], s: [-0.16, 0, 0], R: [-0.52, 1.34, 0.12, -0.7, 0.7, 0.1, 0, 0, 1], L: [0.52, 1.34, 0.12, 0.7, 0.7, 0.1, 0, 0, 1], ...WIDE }, up = { h: [0, 0.02, 0.1], s: [-0.22, 0.3, 0], R: [-0.04, 1.72, 0.32, 0, 1, 0.1, 0, 0, 1], L: L1, ...legs(0.3, -0.2) };
+  const cutR = { h: [0, -0.16, 0.12], hr: [0, 0.35, 0], s: [0.2, 0.7, 0], R: [0.2, 1.08, 0.42, 0.85, -0.1, 0.5, -1, 0, 0], L: [0.34, 1.1, -0.1, 0.4, 0.3, -0.7, 0, 1, 0], ...LUNGE }, cutL = { h: [0, -0.16, 0.12], hr: [0, -0.35, 0], s: [0.2, -0.7, 0], L: [-0.2, 1.08, 0.42, -0.85, -0.1, 0.5, 1, 0, 0], R: [-0.34, 1.1, -0.1, -0.4, 0.3, -0.7, 0, 1, 0], ...LUNGE }, crouch = { h: [0, -0.34, 0.05], s: [0.55, 0, 0], R: [-0.34, 0.95, 0.1, 0.1, 0.1, -1, 0, 1, 0], L: [0.2, 0.9, 0.35, 0.6, 0.2, 0.5, 0, 1, 0], ...legs(-0.36, 0.3, 0.16) };
+  return { S, guard: { h: [0, -0.14, -0.04], s: [0.12, 0, 0], R: [-0.1, 1.32, 0.34, 0.25, 1, 0, 0, 0, -1], L: [0.1, 1.36, 0.3, -0.25, 1, 0, 0, 0, -1], ...legs(-0.24, 0.2, 0.18) }, cockR, hitR, cockL, hitL, gather, both, open, up, cutR, cutL, crouch };
+})();
+// ---- One-handed weapon on the right, shield or book on the left
+const oneHand = L => {
+  const S = { h: [0, -0.07, 0], hr: [0, 0.2, 0], s: [0.06, 0.1, 0], n: [0, 0, 0], R: [-0.3, 1.0, 0.16, 0, 0.75, 0.6, 0, -0.6, 0.75], L, ...legs(-0.2, 0.2, 0.15) };
+  return { S, back: { hr: [0, -0.3, 0], s: [0, -0.7, 0], R: [-0.46, 1.36, -0.1, -0.5, 0.75, -0.3, 0, 0, 1], ...BACK }, across: { h: [0, -0.12, 0.12], hr: [0, 0.3, 0], s: [0.18, 0.55, 0], R: [0.02, 1.05, 0.5, 0.55, -0.1, 0.8, ...DOWN], ...LUNGE }, left: { hr: [0, 0.3, 0], s: [0, 0.75, 0], R: [0.12, 1.3, 0.22, 0.75, 0.6, -0.1, 0, 0, 1] }, right: { h: [0, -0.12, 0.12], s: [0.14, -0.4, 0], R: [-0.42, 1.08, 0.36, -0.6, -0.05, 0.75, ...DOWN], ...LUNGE }, high: { h: [0, 0.03, -0.02], s: [-0.25, -0.2, 0], R: [-0.24, 1.72, 0.0, 0, 0.75, -0.6, 0, 0.6, 0.75] }, slam: { h: [0, -0.2, 0.18], s: [0.5, 0.2, 0], R: [-0.14, 0.95, 0.52, 0.02, -0.25, 1, ...DOWN], ...legs(0.46, -0.3) }, point: { h: [0, -0.08, 0.1], hr: [0, 0.3, 0], s: [0.12, 0.45, 0], R: [-0.08, 1.38, 0.62, 0, 0.1, 1, ...DOWN], ...LUNGE }, raise: { h: [0, 0.04, 0], s: [-0.2, 0, 0], n: [-0.2, 0, 0], R: [-0.3, 1.74, 0.16, 0, 1, 0.1, ...Z], ...WIDE } };
+};
+
+const plumb = build('plumb', POLE.S, POLE.guard, POLE.win, { l1: [POLE.back, POLE.across], l2: [POLE.left, POLE.right], l3: [POLE.high, POLE.slam], q: [POLE.back, POLE.point], e: [POLE.raise, POLE.plant], r: [POLE.plant, POLE.raise], f: [POLE.raise, POLE.raise] });
+const rimeS = { ...POLE.S, R: [-0.26, 1.02, 0.14, 0.05, 0.95, 0.3, ...Z] };
+const rime = build('rime', rimeS, POLE.guard, POLE.win, { l1: [POLE.left, POLE.right], l2: [POLE.back, POLE.across], l3: [POLE.high, POLE.slam], q: [POLE.back, POLE.across], e: [POLE.raise, POLE.plant], r: [{ h: [0, -0.24, 0], s: [0.5, 0, 0], n: [0.3, 0, 0], R: [-0.1, 1.0, 0.24, 0.1, 1, 0, ...Z], ...legs(-0.06, 0.06, 0.1) }, POLE.raise], f: [POLE.raise, POLE.plant, [POLE.raise, POLE.plant]] });
+const tideS = { ...POLE.S, R: [-0.26, 0.98, 0.04, 0.12, 0.3, 0.95, ...DOWN] };
+const tide = build('tide', tideS, POLE.guard, POLE.win, { l1: [POLE.cock, POLE.thrust], l2: [{ ...POLE.cock, s: [0, -0.3, 0] }, { ...POLE.thrust, R: [0.0, 1.05, 0.56, 0.05, 0.12, 1, ...DOWN] }], l3: [POLE.back, POLE.across], q: [POLE.left, POLE.right], e: [POLE.plant, POLE.raise], r: [POLE.cock, POLE.thrust], f: [POLE.raise, POLE.slam, [POLE.across, POLE.right]] });
+const HEAVY = { S: { h: [0, -0.08, 0], hr: [0, -0.4, 0], s: [0.1, -0.35, 0], n: [0, 0, 0], R: [-0.3, 0.94, 0.02, -0.2, 0.1, -0.95, ...DOWN], ...legs(-0.22, 0.24, 0.18) }, thru: { h: [0, -0.15, 0.14], hr: [0, 0.35, 0], s: [0.15, 0.85, 0], R: [0.06, 1.05, 0.34, 0.9, 0.05, 0.35, ...DOWN], ...legs(0.36, -0.3, 0.18) } };
+const debt = build('debt', HEAVY.S, POLE.guard, { h: [0, 0, 0], s: [-0.06, 0, 0], R: [-0.3, 1.12, 0.26, 0, -1, 0.05, ...Z], ...legs(0, 0, 0.16) }, { l1: [POLE.back, HEAVY.thru], l2: [POLE.left, POLE.right], l3: [POLE.high, POLE.slam], q: [POLE.left, POLE.right], e: [{ h: [0, -0.2, 0], s: [0.4, 0, 0], n: [0.2, 0, 0], R: [-0.1, 0.95, 0.32, 0, 1, 0.1, ...Z], ...WIDE }, POLE.raise], r: [POLE.back, HEAVY.thru], f: [POLE.back, POLE.slam, [HEAVY.thru, POLE.right]] });
+const tinS = { ...POLE.S, R: [-0.28, 1.04, 0.1, -0.15, 0.85, -0.45, ...Z] };
+const tin = build('tin', tinS, POLE.guard, { h: [0, 0, 0], s: [-0.08, 0, 0], R: [-0.3, 1.66, 0.1, -0.1, 1, 0, ...Z], ...legs(0, 0.03, 0.12) }, { l1: [POLE.back, POLE.across], l2: [POLE.left, POLE.right], l3: [POLE.high, POLE.slam], q: [POLE.high, POLE.plant], e: [POLE.back, POLE.point], r: [{ h: [0, -0.32, 0], s: [0.4, 0, 0], ...legs(-0.1, 0.1, 0.16) }, { h: [0, 0.1, 0], s: [0.3, 0, 0], a: [-0.12, 0.25, -0.3], b: [0.12, 0.16, -0.1] }], f: [POLE.raise, POLE.raise] });
+const ward = build('ward', PAIR.S, PAIR.guard, { h: [0, 0, 0], s: [0.1, 0, 0], R: [-0.03, 1.22, 0.3, 0.3, 1, 0, 0, 0, 1], L: [0.03, 1.2, 0.3, -0.3, 1, 0, 0, 0, 1], ...legs(0, 0, 0.08) }, { l1: [PAIR.cockR, PAIR.hitR], l2: [PAIR.cockL, PAIR.hitL], l3: [PAIR.gather, PAIR.both], q: [PAIR.gather, PAIR.both], e: [PAIR.gather, PAIR.open], r: [PAIR.cockR, PAIR.up], f: [PAIR.gather, PAIR.both, [PAIR.hitR, PAIR.hitL]] });
+const shadeS = { ...PAIR.S, h: [0, -0.16, 0], s: [0.24, 0, 0], R: [-0.32, 1.0, 0.16, 0.2, 0.1, 0.95, 0, 1, 0], L: [0.26, 1.16, 0.34, -0.5, 0.35, 0.75, 0, 1, 0] };
+const shade = build('shade', shadeS, PAIR.guard, { h: [0, 0, 0], hr: [0, 0.5, 0], s: [0, 0.2, 0], R: [-0.26, 0.86, 0.02, 0, -1, 0.1, 0, 0, 1], L: [0.14, 1.36, 0.28, -0.7, 0.7, 0.1, 0, 0, 1], ...legs(0, 0.02, 0.08) }, { l1: [PAIR.cockR, PAIR.cutR], l2: [PAIR.cockL, PAIR.cutL], l3: [PAIR.open, PAIR.both], q: [PAIR.cockR, PAIR.hitR], e: [PAIR.crouch, PAIR.crouch], r: [PAIR.crouch, PAIR.open], f: [PAIR.crouch, PAIR.both, [PAIR.cutR, PAIR.cutL]] });
+const BOOK = oneHand([0.26, 1.12, 0.32, 0, 1, 0.2, 0, -0.2, 1]), SHIELD = oneHand([0.2, 1.12, 0.3, 0.1, 0.95, 0, 0.25, 0, 1]);
+const mage = build('mage', BOOK.S, { h: [0, -0.08, -0.06], s: [-0.05, 0.2, 0], R: [-0.12, 1.3, 0.42, 0.5, 0.85, 0.1, ...Z], L: [0.24, 1.3, 0.36, 0, 1, 0.1, 0, 0, 1], ...legs(-0.24, 0.18) }, { ...BOOK.raise, L: [0.34, 1.0, 0.2, 0, 1, 0, 0, 0, 1] }, { l1: [BOOK.back, BOOK.point], l2: [BOOK.left, BOOK.point], l3: [BOOK.high, BOOK.point], q: [BOOK.raise, BOOK.point], e: [BOOK.left, BOOK.raise], r: [BOOK.high, BOOK.slam], f: [BOOK.raise, BOOK.raise, [BOOK.point, BOOK.raise]] });
+const bash = { h: [0, -0.18, 0.2], hr: [0, -0.3, 0], s: [0.24, -0.4, 0], L: [0.06, 1.2, 0.52, 0.05, 1, 0, 0, 0, 1], R: [-0.4, 1.0, -0.1, -0.2, 0.7, -0.6, ...Z], ...legs(-0.34, 0.44) };
+const dawn = build('dawn', SHIELD.S, { h: [0, -0.14, 0], hr: [0, -0.3, 0], s: [0.12, -0.2, 0], L: [0.04, 1.2, 0.42, 0.05, 1, 0, 0, 0, 1], R: [-0.4, 1.05, 0.0, -0.1, 0.8, -0.3, ...Z], ...legs(-0.26, 0.24, 0.18) }, { ...SHIELD.raise, s: [-0.1, 0, 0] }, { l1: [SHIELD.back, SHIELD.across], l2: [SHIELD.left, SHIELD.right], l3: [SHIELD.high, SHIELD.slam], q: [SHIELD.back, SHIELD.point], e: [SHIELD.raise, SHIELD.slam], r: [bash, bash], f: [SHIELD.raise, SHIELD.raise] });
+const bow = (() => {
+  const L = (x, y, z) => [x, y, z, 0.12, 1, 0.06, 0.1, 0, 1], S = { h: [0, -0.05, 0], hr: [0, -0.6, 0], s: [0.04, -0.2, 0], n: [0, 0, 0], L: [0.2, 1.12, 0.42, 0.45, 0.88, 0.1, 0.1, 0, 1], R: [-0.16, 1.04, 0.16, 0.25, -0.1, 0.95, 0, 1, 0], ...legs(-0.22, 0.2, 0.13) };
+  const nock = { hr: [0, -0.85, 0], s: [0, -0.4, 0], L: L(0.06, 1.36, 0.56), R: [0.02, 1.38, 0.36, 0.04, 0, 1, 0, 1, 0], ...legs(-0.26, 0.26) }, draw = { hr: [0, -0.95, 0], s: [-0.04, -0.5, 0], L: L(0.04, 1.4, 0.62), R: [-0.14, 1.42, -0.02, 0.14, 0, 1, 0, 1, 0], ...legs(-0.28, 0.28) }, loose = { ...draw, R: [-0.4, 1.42, -0.2, -0.3, 0.2, 1, 0, 1, 0], s: [-0.06, -0.65, 0] };
+  const upDraw = { ...draw, s: [-0.4, -0.3, 0], n: [-0.3, 0, 0], L: [0.1, 1.78, 0.36, 0.1, 0.5, -0.85, 0, 0.85, 0.5], R: [-0.1, 1.34, 0.02, 0.1, 0.8, 0.6, 0, 1, 0] };
+  const o = build('bow', S, { h: [0, -0.12, -0.06], s: [0.05, -0.2, 0], L: [0.08, 1.2, 0.42, 0.5, 0.85, 0, 0, 0, 1], R: [-0.2, 1.1, 0.24, 0.3, 0.9, 0.2, 0, 0, 1], ...legs(-0.26, 0.2, 0.16) }, { h: [0, 0, 0], s: [-0.08, 0, 0], L: [0.32, 1.7, 0.1, 0.1, 1, 0, 0, 0, 1], R: [-0.24, 0.98, 0.05, 0, -1, 0.1, 0, 0, 1], ...legs(0, 0.02, 0.1) }, { l1: [draw, loose], l2: [draw, loose], l3: [draw, loose], q: [nock, loose], e: [draw, loose], r: [{ h: [0, -0.3, 0], s: [0.4, 0, 0] }, { h: [0, 0.04, -0.1], s: [0.2, 0, 0], a: [-0.12, 0.2, 0.2], b: [0.14, 0.12, 0.36] }], f: [upDraw, { ...upDraw, R: [-0.34, 1.2, -0.16, -0.1, 0.6, 0.7, 0, 1, 0] }] });
+  o.q = [[8, nock], [22, draw], [29, draw], [31, loose], [44, loose], [56, S]]; return o;
+})();
+export const MORE_CLIPS = { plumb, ward, rime, bow, mage, tide, debt, tin, shade, dawn };

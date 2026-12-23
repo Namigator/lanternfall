@@ -18,7 +18,7 @@ export class Hud {
 
   begin(s, side) {
     this.memo.clear(); this.$('.calls').innerHTML = ''; this.$('.banner').className = 'banner'; this.$('.ultcard').className = 'ultcard';
-    [s.f[side], s.f[1 - side]].forEach((f, i) => { const d = FIGHTERS[f.id], u = this.sides[i]; u.r.style.setProperty('--c', d.color); u.r.querySelector('b').textContent = d.name; u.r.querySelector('.who span').textContent = i ? 'Opponent' : 'You'; u.shown = 1; u.stacks.innerHTML = d.stack ? `<em>${d.stack.name}</em>${'<i></i>'.repeat(RULES.stackMax)}` : ''; });
+    [s.f[side], s.f[1 - side]].forEach((f, i) => { const d = FIGHTERS[f.id], u = this.sides[i]; u.r.style.setProperty('--c', d.color); u.r.querySelector('b').textContent = d.name; u.r.querySelector('.who span').textContent = i ? 'Opponent' : 'You'; u.shown = 1; u.stacks.innerHTML = d.stack ? `<em>${d.stack.name}</em>${'<i></i>'.repeat(d.stack.max ?? RULES.stackMax)}` : ''; });
     const me = FIGHTERS[s.f[side].id]; this.$('.keys').style.setProperty('--c', me.color);
     this.$('.keys').innerHTML = KEYS.map(([k, key, tap]) => `<div class="key tb b-${k} ${k === 'f' ? 'big' : ''}" data-key="${k}" role="button" aria-label="${me.moves[k].name}"><div class="face"><b>${duo(key, tap)}</b><i></i><s></s></div><span>${me.moves[k].name}</span></div>`).join('');
     this.keyEls = [...this.root.querySelectorAll('.key')].map(k => ({ k, cd: k.querySelector('i'), num: k.querySelector('s') }));

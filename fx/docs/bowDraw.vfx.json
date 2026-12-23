@@ -1,0 +1,1174 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-bowDraw",
+ "name": "Lanternfall: bowDraw",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1.3,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    2,
+    1.3,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 166,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "charge-up-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Charge-up: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "charge-up-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Charge-up: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "charge-up-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Charge-up: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-1",
+      "offsetTicks": 0,
+      "durationTicks": 80,
+      "gain": 0.9,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "charge-up-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Charge-up: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.0533333333333332,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "charge-up-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Charge-up: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-2",
+      "offsetTicks": 0,
+      "durationTicks": 75,
+      "gain": 0.35,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "charge-up-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Charge-up: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.97,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "charge-up",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Charge-up",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up",
+     "params": {
+      "graphId": "graph-charge-up"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "charge-up-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "charge-up-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-up-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "charge-up-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-up-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "charge-up-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-up-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "charge-up-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-up-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "charge-up-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "charge-up-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-up-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "charge-up-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-group-visual",
+     "source": {
+      "nodeId": "charge-up",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-group-gather-start",
+     "source": {
+      "nodeId": "charge-up",
+      "port": "gather-start"
+     },
+     "target": {
+      "nodeId": "charge-up-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-group-gather-start-2",
+     "source": {
+      "nodeId": "charge-up",
+      "port": "gather-start"
+     },
+     "target": {
+      "nodeId": "charge-up-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-up",
+      "port": "source"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-charge-up",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "gather-start",
+     "label": "Gather-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "charge-up-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "charge-up-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "target",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "charge-up-gather",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Charge-up: gather",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-gather",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 70,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "charge-up-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Charge-up: motes",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.8,
+      "rate": 260,
+      "burst": 0,
+      "speedMin": 0,
+      "speedMax": 0.4,
+      "lifetimeMin": 1.2,
+      "lifetimeMax": 1.6
+     }
+    },
+    {
+     "id": "charge-up-moteip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Charge-up: moteip",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-moteip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.035,
+      "rotationMin": 0,
+      "rotationMax": 0,
+      "angularVelocityMin": 0,
+      "angularVelocityMax": 0
+     }
+    },
+    {
+     "id": "charge-up-pull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Charge-up: pull",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-pull",
+     "params": {
+      "acceleration": 14,
+      "softRadius": 0.15,
+      "killRadius": 0.12
+     }
+    },
+    {
+     "id": "charge-up-swirl",
+     "type": "Vortex",
+     "definitionVersion": 1,
+     "label": "Charge-up: swirl",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-swirl",
+     "params": {
+      "tangential": 4,
+      "inward": 0,
+      "falloff": 2
+     }
+    },
+    {
+     "id": "charge-up-drag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Charge-up: drag",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-drag",
+     "params": {
+      "coefficient": 1.2
+     }
+    },
+    {
+     "id": "charge-up-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Charge-up: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-motemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "spark-streak",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      },
+      "emission": 1,
+      "recolorFrom": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "charge-up-motebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Charge-up: motebb",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-motebb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 6,
+      "pivot": 0.85,
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.2,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "charge-up-coremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Charge-up: coremat",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-coremat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "variant": 0,
+      "blend": "additive",
+      "tint": {
+       "srgb": "#B8E4FF",
+       "alpha": 1
+      },
+      "emission": 2,
+      "recolorFrom": {
+       "srgb": "#B8E4FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#B8E4FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "charge-up-core",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Charge-up: core",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-core",
+     "params": {
+      "size": 1.2,
+      "spin": 3,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "charge-up-light",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Charge-up: light",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-light",
+     "params": {
+      "color": {
+       "srgb": "#7FC4FF",
+       "alpha": 1
+      },
+      "intensity": 40,
+      "range": 6,
+      "flicker": 0.25,
+      "flickerRate": 20,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#7FC4FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7FC4FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "charge-up-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "charge-up-out-gather-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: gather-start",
+     "enabled": true,
+     "randomStreamId": "rs-charge-up-out-gather-start",
+     "params": {
+      "portId": "gather-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "charge-up-e-node-source-motes",
+     "source": {
+      "nodeId": "charge-up-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-up-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-gather-motes",
+     "source": {
+      "nodeId": "charge-up-gather",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "charge-up-motes",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-motes-moteip",
+     "source": {
+      "nodeId": "charge-up-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-up-moteip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-moteip-pull",
+     "source": {
+      "nodeId": "charge-up-moteip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-up-pull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-node-source-pull",
+     "source": {
+      "nodeId": "charge-up-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-up-pull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-pull-swirl",
+     "source": {
+      "nodeId": "charge-up-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-up-swirl",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-node-source-swirl",
+     "source": {
+      "nodeId": "charge-up-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-up-swirl",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-swirl-drag",
+     "source": {
+      "nodeId": "charge-up-swirl",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-up-drag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-drag-motebb",
+     "source": {
+      "nodeId": "charge-up-drag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-up-motebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-motemat-motebb",
+     "source": {
+      "nodeId": "charge-up-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "charge-up-motebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-node-source-core",
+     "source": {
+      "nodeId": "charge-up-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-up-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-coremat-core",
+     "source": {
+      "nodeId": "charge-up-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "charge-up-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-gather-core",
+     "source": {
+      "nodeId": "charge-up-gather",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "charge-up-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-node-source-light",
+     "source": {
+      "nodeId": "charge-up-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-up-light",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-gather-light",
+     "source": {
+      "nodeId": "charge-up-gather",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "charge-up-light",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-motebb-out-visual",
+     "source": {
+      "nodeId": "charge-up-motebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-up-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-up-e-core-out-visual",
+     "source": {
+      "nodeId": "charge-up-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-up-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "charge-up-e-light-out-visual",
+     "source": {
+      "nodeId": "charge-up-light",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-up-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "charge-up-e-gather-out-gather-start",
+     "source": {
+      "nodeId": "charge-up-gather",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "charge-up-out-gather-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-charge-up-start-at",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "section": "Charge-up",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-up-gather",
+     "parameter": "startTicks"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-up-colour-shift",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Charge-up",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-up-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "charge-up-coremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "charge-up-light",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#7FC4FF"
+  },
+  {
+   "id": "ctl-charge-up-colour-main",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Energy colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#B8E4FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#B8E4FF",
+    "alpha": 1
+   },
+   "section": "Charge-up",
+   "description": "Colour of just the energy: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-up-coremat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-up-colour-sparks",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9FD8FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9FD8FF",
+    "alpha": 1
+   },
+   "section": "Charge-up",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-up-motemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-up-colour-light",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#7FC4FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#7FC4FF",
+    "alpha": 1
+   },
+   "section": "Charge-up",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-up-light",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-up-motes",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Mote rate",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 60,
+   "default": 260,
+   "min": 0,
+   "max": 4096,
+   "section": "Charge-up",
+   "description": "Charge-up: motes.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-up-motes",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-up-radius",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Gather radius",
+   "type": "number",
+   "unit": "meter",
+   "value": 1.2,
+   "default": 1.8,
+   "min": 0,
+   "max": 20,
+   "section": "Charge-up",
+   "description": "Charge-up: motes.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-up-motes",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-up-pull",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Pull strength",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 14,
+   "default": 14,
+   "min": 0,
+   "max": 100,
+   "section": "Charge-up",
+   "description": "Charge-up: pull.acceleration",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-up-pull",
+     "parameter": "acceleration"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-up-swirl",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Swirl",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 4,
+   "default": 4,
+   "min": -100,
+   "max": 100,
+   "section": "Charge-up",
+   "description": "Charge-up: swirl.tangential",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-up-swirl",
+     "parameter": "tangential"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-up-core",
+   "scopeGraphId": "graph-charge-up",
+   "label": "Orb size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.5,
+   "default": 1.2,
+   "min": 0.001,
+   "max": 20,
+   "section": "Charge-up",
+   "description": "Charge-up: core.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-up-core",
+     "parameter": "size"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "charge-up-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "charge-up-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "charge-up-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "charge-up-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "charge-up-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "charge-up-sfx-2-fade": {
+      "x": 1300,
+      "y": 380
+     },
+     "charge-up": {
+      "x": -300,
+      "y": 540
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-charge-up": {
+    "nodes": {
+     "charge-up-gather": {
+      "x": 0,
+      "y": 0
+     },
+     "charge-up-motes": {
+      "x": 260,
+      "y": 0
+     },
+     "charge-up-moteip": {
+      "x": 520,
+      "y": 0
+     },
+     "charge-up-pull": {
+      "x": 780,
+      "y": 0
+     },
+     "charge-up-swirl": {
+      "x": 1040,
+      "y": 0
+     },
+     "charge-up-drag": {
+      "x": 1300,
+      "y": 0
+     },
+     "charge-up-motemat": {
+      "x": 0,
+      "y": 170
+     },
+     "charge-up-motebb": {
+      "x": 260,
+      "y": 170
+     },
+     "charge-up-coremat": {
+      "x": 520,
+      "y": 170
+     },
+     "charge-up-core": {
+      "x": 780,
+      "y": 170
+     },
+     "charge-up-light": {
+      "x": 1040,
+      "y": 170
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

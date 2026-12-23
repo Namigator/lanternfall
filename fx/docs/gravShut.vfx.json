@@ -1,0 +1,5081 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-gravShut",
+ "name": "Lanternfall: gravShut",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0.4,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 216,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "light-pulse-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "light-pulse-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "light-pulse-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "heal-2",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-pulse-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.72,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "light-pulse-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "bell-5",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-pulse-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "magic-1",
+      "offsetTicks": 0,
+      "durationTicks": 70,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-pulse-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-sfx-3-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.8866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "light-pulse",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse",
+     "params": {
+      "graphId": "graph-light-pulse"
+     }
+    },
+    {
+     "id": "earth-gravel-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "rock-fall-5",
+      "offsetTicks": 0,
+      "durationTicks": 15,
+      "gain": 0.4,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-gravel-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "boom-8",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-gravel-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "thunder-5",
+      "offsetTicks": 0,
+      "durationTicks": 160,
+      "gain": 0.4,
+      "pitchRatio": 0.65,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-gravel-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-sfx-3-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 2.3866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "earth-gravel-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "rock-break-3",
+      "offsetTicks": 0,
+      "durationTicks": 30,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-gravel-sfx-5",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: sfx-5",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-sfx-5",
+     "params": {
+      "source": "sample",
+      "sound": "rock-fall-6",
+      "offsetTicks": 20,
+      "durationTicks": 20,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "earth-gravel",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel",
+     "params": {
+      "graphId": "graph-earth-gravel"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "light-pulse-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "light-pulse-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "light-pulse-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-sfx-2-sfx-mix",
+     "source": {
+      "nodeId": "light-pulse-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "light-pulse-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "light-pulse-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "light-pulse-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "light-pulse-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "light-pulse-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-group-visual",
+     "source": {
+      "nodeId": "light-pulse",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-group-charge-start",
+     "source": {
+      "nodeId": "light-pulse",
+      "port": "charge-start"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-group-pulse-start",
+     "source": {
+      "nodeId": "light-pulse",
+      "port": "pulse-start"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-group-pulse-start-2",
+     "source": {
+      "nodeId": "light-pulse",
+      "port": "pulse-start"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse",
+      "port": "target"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-sfx-1-sfx-mix",
+     "source": {
+      "nodeId": "earth-gravel-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "earth-gravel-e-sfx-2-sfx-mix",
+     "source": {
+      "nodeId": "earth-gravel-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 4
+    },
+    {
+     "id": "earth-gravel-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "earth-gravel-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "earth-gravel-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "earth-gravel-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 5
+    },
+    {
+     "id": "earth-gravel-e-sfx-4-sfx-mix",
+     "source": {
+      "nodeId": "earth-gravel-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 6
+    },
+    {
+     "id": "earth-gravel-e-sfx-5-sfx-mix",
+     "source": {
+      "nodeId": "earth-gravel-sfx-5",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-pulse-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 7
+    },
+    {
+     "id": "earth-gravel-e-group-visual",
+     "source": {
+      "nodeId": "earth-gravel",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 1
+    },
+    {
+     "id": "earth-gravel-e-group-pulsewin-start",
+     "source": {
+      "nodeId": "earth-gravel",
+      "port": "pulsewin-start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-group-erupt-start",
+     "source": {
+      "nodeId": "earth-gravel",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-group-erupt-start-2",
+     "source": {
+      "nodeId": "earth-gravel",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-group-erupt-start-3",
+     "source": {
+      "nodeId": "earth-gravel",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-group-erupt-start-4",
+     "source": {
+      "nodeId": "earth-gravel",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-sfx-5",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-light-pulse",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "charge-start",
+     "label": "Charge-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "pulse-start",
+     "label": "Pulse-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "light-pulse-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "light-pulse-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "light-pulse-charge",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: charge",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-charge",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 36,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-pulse-pulse",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: pulse",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-pulse",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 54,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-pulse-gather",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: gather",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-gather",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.6,
+      "burst": 24,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0.1,
+      "lifetimeMin": 0.6,
+      "lifetimeMax": 0.6
+     }
+    },
+    {
+     "id": "light-pulse-gatherip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: gatherip",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-gatherip",
+     "params": {
+      "sizeMin": 0.04,
+      "sizeMax": 0.07
+     }
+    },
+    {
+     "id": "light-pulse-gatherpull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: gatherpull",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-gatherpull",
+     "params": {
+      "acceleration": 9,
+      "softRadius": 0.15,
+      "killRadius": 0.06
+     }
+    },
+    {
+     "id": "light-pulse-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-motemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-pulse-gatherbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: gatherbb",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-gatherbb",
+     "params": {}
+    },
+    {
+     "id": "light-pulse-chargemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: chargemat",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-chargemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF4DC",
+       "alpha": 1
+      },
+      "emission": 1,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-pulse-chargecore",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: chargecore",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-chargecore",
+     "params": {
+      "size": 0.3,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 1,
+         "y": 0.9
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-pulse-coremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: coremat",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-coremat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFFFFF",
+       "alpha": 1
+      },
+      "emission": 1.5,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-pulse-core",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: core",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-core",
+     "params": {
+      "size": 0.4,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.06,
+         "y": 0.8
+        },
+        {
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0.3
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.06,
+         "y": 0.9
+        },
+        {
+         "x": 0.5,
+         "y": 0.4
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-pulse-halomat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: halomat",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-halomat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "opacity": 0.35,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-pulse-halo",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: halo",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-halo",
+     "params": {
+      "size": 2,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.4
+        },
+        {
+         "x": 0.06,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1.2
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.9
+        },
+        {
+         "x": 0.2,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-pulse-rays",
+     "type": "RadialPath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: rays",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-rays",
+     "params": {
+      "mode": "sphere",
+      "count": 32,
+      "lengthMin": 0.6,
+      "lengthMax": 2.4,
+      "coneAngle": 0.52
+     }
+    },
+    {
+     "id": "light-pulse-raywin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: raywin",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-raywin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 32,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-pulse-rayclock",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: rayclock",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-rayclock",
+     "params": {}
+    },
+    {
+     "id": "light-pulse-rayshoot",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: rayshoot",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-rayshoot",
+     "params": {
+      "operation": "multiply",
+      "b": 8,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-pulse-rayreveal",
+     "type": "RevealPath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: rayreveal",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-rayreveal",
+     "params": {}
+    },
+    {
+     "id": "light-pulse-raydim",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: raydim",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-raydim",
+     "params": {
+      "operation": "multiply",
+      "b": -0.9,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-pulse-rayfade",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: rayfade",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-rayfade",
+     "params": {
+      "operation": "add",
+      "b": 0.9,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-pulse-raymat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: raymat",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-raymat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF0CC",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-pulse-raysrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: raysrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-raysrib",
+     "params": {
+      "width": 0.03,
+      "endFade": 0.25,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.25
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-pulse-ringwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: ringwin",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-ringwin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 26,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-pulse-ringclock",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: ringclock",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-ringclock",
+     "params": {}
+    },
+    {
+     "id": "light-pulse-ringsize",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: ringsize",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-ringsize",
+     "params": {
+      "operation": "max",
+      "b": 0.1,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-pulse-ringdim",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: ringdim",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-ringdim",
+     "params": {
+      "operation": "multiply",
+      "b": -0.6,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-pulse-ringfade",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: ringfade",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-ringfade",
+     "params": {
+      "operation": "add",
+      "b": 0.6,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-pulse-ringmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: ringmat",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-ringmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      },
+      "emission": 0.2,
+      "recolorFrom": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-pulse-floor",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: floor",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-floor",
+     "params": {
+      "offset": [
+       0,
+       -0.97,
+       0
+      ]
+     }
+    },
+    {
+     "id": "light-pulse-haloring",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: haloring",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-haloring",
+     "params": {
+      "radius": 2,
+      "samples": 96,
+      "orientation": [
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "id": "light-pulse-haloringrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: haloringrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-haloringrib",
+     "params": {
+      "width": 0.02,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "light-pulse-groundring",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: groundring",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-groundring",
+     "params": {
+      "radius": 2,
+      "samples": 96,
+      "orientation": [
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "id": "light-pulse-groundringrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: groundringrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-groundringrib",
+     "params": {
+      "width": 0.02,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "light-pulse-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: motes",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.2,
+      "burst": 48,
+      "rate": 0,
+      "speedMin": 0.3,
+      "speedMax": 1,
+      "lifetimeMin": 0.6,
+      "lifetimeMax": 1.5
+     }
+    },
+    {
+     "id": "light-pulse-moteip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: moteip",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-moteip",
+     "params": {
+      "sizeMin": 0.03,
+      "sizeMax": 0.06
+     }
+    },
+    {
+     "id": "light-pulse-motedrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: motedrag",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-motedrag",
+     "params": {
+      "coefficient": 0.5
+     }
+    },
+    {
+     "id": "light-pulse-motebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: motebb",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-motebb",
+     "params": {
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.7,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-pulse-lightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: lightwin",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-lightwin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 40,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-pulse-lamp",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Light: radiant pulse: lamp",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-lamp",
+     "params": {
+      "color": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      },
+      "intensity": 30,
+      "range": 6,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.15,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-pulse-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "light-pulse-out-charge-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: charge-start",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-out-charge-start",
+     "params": {
+      "portId": "charge-start"
+     }
+    },
+    {
+     "id": "light-pulse-out-pulse-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: pulse-start",
+     "enabled": true,
+     "randomStreamId": "rs-light-pulse-out-pulse-start",
+     "params": {
+      "portId": "pulse-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "light-pulse-e-node-target-gather",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-gather",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-charge-gather",
+     "source": {
+      "nodeId": "light-pulse-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-pulse-gather",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-gather-gatherip",
+     "source": {
+      "nodeId": "light-pulse-gather",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-pulse-gatherip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-gatherip-gatherpull",
+     "source": {
+      "nodeId": "light-pulse-gatherip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-pulse-gatherpull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-node-target-gatherpull",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-gatherpull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-gatherpull-gatherbb",
+     "source": {
+      "nodeId": "light-pulse-gatherpull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-pulse-gatherbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-motemat-gatherbb",
+     "source": {
+      "nodeId": "light-pulse-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-pulse-gatherbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-gatherbb-out-visual",
+     "source": {
+      "nodeId": "light-pulse-gatherbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-node-target-chargecore",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-chargecore",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-chargemat-chargecore",
+     "source": {
+      "nodeId": "light-pulse-chargemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-pulse-chargecore",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-charge-chargecore",
+     "source": {
+      "nodeId": "light-pulse-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-chargecore",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-chargecore-out-visual",
+     "source": {
+      "nodeId": "light-pulse-chargecore",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "light-pulse-e-node-target-core",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-coremat-core",
+     "source": {
+      "nodeId": "light-pulse-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-pulse-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-pulse-core",
+     "source": {
+      "nodeId": "light-pulse-pulse",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-core-out-visual",
+     "source": {
+      "nodeId": "light-pulse-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "light-pulse-e-node-target-halo",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-halo",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-halomat-halo",
+     "source": {
+      "nodeId": "light-pulse-halomat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-pulse-halo",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-pulse-halo",
+     "source": {
+      "nodeId": "light-pulse-pulse",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-halo",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-halo-out-visual",
+     "source": {
+      "nodeId": "light-pulse-halo",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "light-pulse-e-raywin-rayclock",
+     "source": {
+      "nodeId": "light-pulse-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-rayclock",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-node-target-rays",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-rays",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-rayclock-rayshoot",
+     "source": {
+      "nodeId": "light-pulse-rayclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-pulse-rayshoot",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-rays-rayreveal",
+     "source": {
+      "nodeId": "light-pulse-rays",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-pulse-rayreveal",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-rayshoot-rayreveal",
+     "source": {
+      "nodeId": "light-pulse-rayshoot",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-pulse-rayreveal",
+      "port": "fraction"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-rayclock-raydim",
+     "source": {
+      "nodeId": "light-pulse-rayclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-pulse-raydim",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-raydim-rayfade",
+     "source": {
+      "nodeId": "light-pulse-raydim",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-pulse-rayfade",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-rayfade-raymat",
+     "source": {
+      "nodeId": "light-pulse-rayfade",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-pulse-raymat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-rayreveal-raysrib",
+     "source": {
+      "nodeId": "light-pulse-rayreveal",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-pulse-raysrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-raymat-raysrib",
+     "source": {
+      "nodeId": "light-pulse-raymat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-pulse-raysrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-raywin-raysrib",
+     "source": {
+      "nodeId": "light-pulse-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-raysrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-raysrib-out-visual",
+     "source": {
+      "nodeId": "light-pulse-raysrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "light-pulse-e-ringwin-ringclock",
+     "source": {
+      "nodeId": "light-pulse-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-ringclock",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringclock-ringsize",
+     "source": {
+      "nodeId": "light-pulse-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-pulse-ringsize",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringclock-ringdim",
+     "source": {
+      "nodeId": "light-pulse-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-pulse-ringdim",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringdim-ringfade",
+     "source": {
+      "nodeId": "light-pulse-ringdim",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-pulse-ringfade",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringfade-ringmat",
+     "source": {
+      "nodeId": "light-pulse-ringfade",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-pulse-ringmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-node-target-floor",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-floor",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-node-target-haloring",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-haloring",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringsize-haloring",
+     "source": {
+      "nodeId": "light-pulse-ringsize",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-pulse-haloring",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-haloring-haloringrib",
+     "source": {
+      "nodeId": "light-pulse-haloring",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-pulse-haloringrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringmat-haloringrib",
+     "source": {
+      "nodeId": "light-pulse-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-pulse-haloringrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringwin-haloringrib",
+     "source": {
+      "nodeId": "light-pulse-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-haloringrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-haloringrib-out-visual",
+     "source": {
+      "nodeId": "light-pulse-haloringrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "light-pulse-e-floor-groundring",
+     "source": {
+      "nodeId": "light-pulse-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-groundring",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringsize-groundring",
+     "source": {
+      "nodeId": "light-pulse-ringsize",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-pulse-groundring",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-groundring-groundringrib",
+     "source": {
+      "nodeId": "light-pulse-groundring",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-pulse-groundringrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringmat-groundringrib",
+     "source": {
+      "nodeId": "light-pulse-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-pulse-groundringrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-ringwin-groundringrib",
+     "source": {
+      "nodeId": "light-pulse-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-groundringrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-groundringrib-out-visual",
+     "source": {
+      "nodeId": "light-pulse-groundringrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "light-pulse-e-node-target-motes",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-pulse-motes",
+     "source": {
+      "nodeId": "light-pulse-pulse",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-pulse-motes",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-motes-moteip",
+     "source": {
+      "nodeId": "light-pulse-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-pulse-moteip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-moteip-motedrag",
+     "source": {
+      "nodeId": "light-pulse-moteip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-pulse-motedrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-motedrag-motebb",
+     "source": {
+      "nodeId": "light-pulse-motedrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-pulse-motebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-motemat-motebb",
+     "source": {
+      "nodeId": "light-pulse-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-pulse-motebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-motebb-out-visual",
+     "source": {
+      "nodeId": "light-pulse-motebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "light-pulse-e-node-target-lamp",
+     "source": {
+      "nodeId": "light-pulse-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-pulse-lamp",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-lightwin-lamp",
+     "source": {
+      "nodeId": "light-pulse-lightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-pulse-lamp",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-lamp-out-visual",
+     "source": {
+      "nodeId": "light-pulse-lamp",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-visual",
+      "port": "in"
+     },
+     "order": 8
+    },
+    {
+     "id": "light-pulse-e-charge-out-charge-start",
+     "source": {
+      "nodeId": "light-pulse-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-charge-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-pulse-e-pulse-out-pulse-start",
+     "source": {
+      "nodeId": "light-pulse-pulse",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-pulse-out-pulse-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-earth-gravel",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "pulsewin-start",
+     "label": "Pulsewin-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "erupt-start",
+     "label": "Erupt-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "earth-gravel-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "earth-gravel-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "earth-gravel-erupt",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: erupt",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-erupt",
+     "params": {
+      "startTicks": 30,
+      "durationTicks": 30,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "earth-gravel-floor",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: floor",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-floor",
+     "params": {
+      "offset": [
+       0,
+       0.02,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-gravel-pulsewin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: pulsewin",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-pulsewin",
+     "params": {
+      "startTicks": 12,
+      "durationTicks": 18,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "earth-gravel-pulsemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: pulsemat",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-pulsemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "ripple-ring",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#7A6A58",
+       "alpha": 1
+      },
+      "opacity": 0.7,
+      "recolorFrom": {
+       "srgb": "#7A6A58",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A6A58",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-pulse",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: pulse",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-pulse",
+     "params": {
+      "size": 2.8,
+      "alignment": "worldAxis",
+      "worldAxis": [
+       0,
+       1,
+       0
+      ],
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.14
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.8
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-rockmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: rockmat",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-rockmat",
+     "params": {
+      "blend": "normal",
+      "tint": {
+       "srgb": "#7A6654",
+       "alpha": 1
+      },
+      "roughness": 0.85,
+      "metalness": 0,
+      "emission": 0,
+      "reflection": 0.3,
+      "surfaceDetail": 0.75,
+      "detailScale": 5,
+      "colorVariation": 0.7,
+      "recolorFrom": {
+       "srgb": "#7A6654",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#7A6654",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-lightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: lightwin",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-lightwin",
+     "params": {
+      "startTicks": 24,
+      "durationTicks": 150,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "earth-gravel-lamp",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: lamp",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-lamp",
+     "params": {
+      "offset": [
+       1.8,
+       3.5,
+       2.4
+      ]
+     }
+    },
+    {
+     "id": "earth-gravel-light",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: light",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-light",
+     "params": {
+      "color": {
+       "srgb": "#FFE6CC",
+       "alpha": 1
+      },
+      "intensity": 14,
+      "range": 10,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.05,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FFE6CC",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFE6CC",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-stonesa",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesa",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesa",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.55,
+      "radius": 1.1,
+      "burst": 2,
+      "rate": 0,
+      "speedMin": 3,
+      "speedMax": 6,
+      "lifetimeMin": 2.4,
+      "lifetimeMax": 2.9
+     }
+    },
+    {
+     "id": "earth-gravel-stonesaip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesaip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesaip",
+     "params": {
+      "sizeMin": 0.12,
+      "sizeMax": 0.25,
+      "angularVelocityMin": -5,
+      "angularVelocityMax": 5
+     }
+    },
+    {
+     "id": "earth-gravel-stonesag",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesag",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-gravel-stonesadrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesadrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesadrag",
+     "params": {
+      "coefficient": 0.15
+     }
+    },
+    {
+     "id": "earth-gravel-stonesafloorhit",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesafloorhit",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesafloorhit",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.15,
+      "friction": 0.7,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "earth-gravel-stonesamesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesamesh",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesamesh",
+     "params": {
+      "mesh": "rock-a",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.85,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-stonesb",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesb",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesb",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.55,
+      "radius": 1.1,
+      "burst": 2,
+      "rate": 0,
+      "speedMin": 3,
+      "speedMax": 6,
+      "lifetimeMin": 2.4,
+      "lifetimeMax": 2.9
+     }
+    },
+    {
+     "id": "earth-gravel-stonesbip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesbip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesbip",
+     "params": {
+      "sizeMin": 0.12,
+      "sizeMax": 0.25,
+      "angularVelocityMin": -5,
+      "angularVelocityMax": 5
+     }
+    },
+    {
+     "id": "earth-gravel-stonesbg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesbg",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesbg",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-gravel-stonesbdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesbdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesbdrag",
+     "params": {
+      "coefficient": 0.15
+     }
+    },
+    {
+     "id": "earth-gravel-stonesbfloorhit",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesbfloorhit",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesbfloorhit",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.15,
+      "friction": 0.7,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "earth-gravel-stonesbmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesbmesh",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesbmesh",
+     "params": {
+      "mesh": "rock-b",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.85,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-stonesc",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonesc",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonesc",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.55,
+      "radius": 1.1,
+      "burst": 2,
+      "rate": 0,
+      "speedMin": 3,
+      "speedMax": 6,
+      "lifetimeMin": 2.4,
+      "lifetimeMax": 2.9
+     }
+    },
+    {
+     "id": "earth-gravel-stonescip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonescip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonescip",
+     "params": {
+      "sizeMin": 0.12,
+      "sizeMax": 0.25,
+      "angularVelocityMin": -5,
+      "angularVelocityMax": 5
+     }
+    },
+    {
+     "id": "earth-gravel-stonescg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonescg",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonescg",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-gravel-stonescdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonescdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonescdrag",
+     "params": {
+      "coefficient": 0.15
+     }
+    },
+    {
+     "id": "earth-gravel-stonescfloorhit",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonescfloorhit",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonescfloorhit",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.15,
+      "friction": 0.7,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "earth-gravel-stonescmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: stonescmesh",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-stonescmesh",
+     "params": {
+      "mesh": "rock-c",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.85,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-chips",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: chips",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-chips",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.8,
+      "radius": 0.8800000000000001,
+      "burst": 110,
+      "rate": 0,
+      "speedMin": 3,
+      "speedMax": 8,
+      "lifetimeMin": 0.5,
+      "lifetimeMax": 1.5
+     }
+    },
+    {
+     "id": "earth-gravel-chipip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: chipip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-chipip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.06,
+      "angularVelocityMin": -9,
+      "angularVelocityMax": 9
+     }
+    },
+    {
+     "id": "earth-gravel-chipsg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: chipsg",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-chipsg",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-gravel-chipsdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: chipsdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-chipsdrag",
+     "params": {
+      "coefficient": 0.15
+     }
+    },
+    {
+     "id": "earth-gravel-chipsfloorhit",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: chipsfloorhit",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-chipsfloorhit",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.15,
+      "friction": 0.7,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "earth-gravel-chipmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: chipmesh",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-chipmesh",
+     "params": {
+      "mesh": "rock-c",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-dust",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: dust",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-dust",
+     "params": {
+      "shape": "disc",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "radius": 1.1,
+      "burst": 14,
+      "rate": 8,
+      "speedMin": 0.3,
+      "speedMax": 1.2,
+      "lifetimeMin": 1,
+      "lifetimeMax": 2.5
+     }
+    },
+    {
+     "id": "earth-gravel-dustip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: dustip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-dustip",
+     "params": {
+      "sizeMin": 0.3,
+      "sizeMax": 0.5,
+      "randomFrameStart": true,
+      "rotationMin": 0,
+      "rotationMax": 6.283,
+      "angularVelocityMin": -0.3,
+      "angularVelocityMax": 0.3
+     }
+    },
+    {
+     "id": "earth-gravel-dustdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: dustdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-dustdrag",
+     "params": {
+      "coefficient": 1.4
+     }
+    },
+    {
+     "id": "earth-gravel-dustlift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: dustlift",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-dustlift",
+     "params": {
+      "acceleration": [
+       0,
+       0.35,
+       0
+      ]
+     }
+    },
+    {
+     "id": "earth-gravel-dustnoise",
+     "type": "NoiseForce",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: dustnoise",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-dustnoise",
+     "params": {
+      "mode": "curl",
+      "amplitude": 0.6,
+      "frequency": 0.6,
+      "evolution": 0.4
+     }
+    },
+    {
+     "id": "earth-gravel-dustmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: dustmat",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-dustmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#A89A86",
+       "alpha": 1
+      },
+      "opacity": 1,
+      "groundFade": 0.25,
+      "recolorFrom": {
+       "srgb": "#A89A86",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#A89A86",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-dustbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: dustbb",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-dustbb",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 2.6
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.12,
+         "y": 0.55
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-puffs",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: puffs",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-puffs",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.05,
+      "burst": 2,
+      "rate": 0,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "lifetimeMin": 0.6,
+      "lifetimeMax": 1.1,
+      "useEventPosition": true
+     }
+    },
+    {
+     "id": "earth-gravel-puffip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: puffip",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-puffip",
+     "params": {
+      "sizeMin": 0.2,
+      "sizeMax": 0.35,
+      "randomFrameStart": true
+     }
+    },
+    {
+     "id": "earth-gravel-puffdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: puffdrag",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-puffdrag",
+     "params": {
+      "coefficient": 1.6
+     }
+    },
+    {
+     "id": "earth-gravel-puffbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Earth: gravel burst: puffbb",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-puffbb",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 1.8
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "earth-gravel-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "earth-gravel-out-pulsewin-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: pulsewin-start",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-out-pulsewin-start",
+     "params": {
+      "portId": "pulsewin-start"
+     }
+    },
+    {
+     "id": "earth-gravel-out-erupt-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: erupt-start",
+     "enabled": true,
+     "randomStreamId": "rs-earth-gravel-out-erupt-start",
+     "params": {
+      "portId": "erupt-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "earth-gravel-e-node-target-floor",
+     "source": {
+      "nodeId": "earth-gravel-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-floor",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-floor-pulse",
+     "source": {
+      "nodeId": "earth-gravel-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-pulse",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-pulsemat-pulse",
+     "source": {
+      "nodeId": "earth-gravel-pulsemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-gravel-pulse",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-pulsewin-pulse",
+     "source": {
+      "nodeId": "earth-gravel-pulsewin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "earth-gravel-pulse",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-pulse-out-visual",
+     "source": {
+      "nodeId": "earth-gravel-pulse",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-node-target-lamp",
+     "source": {
+      "nodeId": "earth-gravel-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-lamp",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-lamp-light",
+     "source": {
+      "nodeId": "earth-gravel-lamp",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-light",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-lightwin-light",
+     "source": {
+      "nodeId": "earth-gravel-lightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "earth-gravel-light",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-light-out-visual",
+     "source": {
+      "nodeId": "earth-gravel-light",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "earth-gravel-e-node-target-stonesa",
+     "source": {
+      "nodeId": "earth-gravel-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesa",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-erupt-stonesa",
+     "source": {
+      "nodeId": "earth-gravel-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesa",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesa-stonesaip",
+     "source": {
+      "nodeId": "earth-gravel-stonesa",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesaip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesaip-stonesag",
+     "source": {
+      "nodeId": "earth-gravel-stonesaip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesag-stonesadrag",
+     "source": {
+      "nodeId": "earth-gravel-stonesag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesadrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesadrag-stonesafloorhit",
+     "source": {
+      "nodeId": "earth-gravel-stonesadrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesafloorhit",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesafloorhit-stonesamesh",
+     "source": {
+      "nodeId": "earth-gravel-stonesafloorhit",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesamesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-rockmat-stonesamesh",
+     "source": {
+      "nodeId": "earth-gravel-rockmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesamesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesamesh-out-visual",
+     "source": {
+      "nodeId": "earth-gravel-stonesamesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "earth-gravel-e-node-target-stonesb",
+     "source": {
+      "nodeId": "earth-gravel-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesb",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-erupt-stonesb",
+     "source": {
+      "nodeId": "earth-gravel-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesb",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesb-stonesbip",
+     "source": {
+      "nodeId": "earth-gravel-stonesb",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesbip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesbip-stonesbg",
+     "source": {
+      "nodeId": "earth-gravel-stonesbip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesbg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesbg-stonesbdrag",
+     "source": {
+      "nodeId": "earth-gravel-stonesbg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesbdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesbdrag-stonesbfloorhit",
+     "source": {
+      "nodeId": "earth-gravel-stonesbdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesbfloorhit",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesbfloorhit-stonesbmesh",
+     "source": {
+      "nodeId": "earth-gravel-stonesbfloorhit",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesbmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-rockmat-stonesbmesh",
+     "source": {
+      "nodeId": "earth-gravel-rockmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesbmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesbmesh-out-visual",
+     "source": {
+      "nodeId": "earth-gravel-stonesbmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "earth-gravel-e-node-target-stonesc",
+     "source": {
+      "nodeId": "earth-gravel-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesc",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-erupt-stonesc",
+     "source": {
+      "nodeId": "earth-gravel-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonesc",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesc-stonescip",
+     "source": {
+      "nodeId": "earth-gravel-stonesc",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonescip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonescip-stonescg",
+     "source": {
+      "nodeId": "earth-gravel-stonescip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonescg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonescg-stonescdrag",
+     "source": {
+      "nodeId": "earth-gravel-stonescg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonescdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonescdrag-stonescfloorhit",
+     "source": {
+      "nodeId": "earth-gravel-stonescdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonescfloorhit",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonescfloorhit-stonescmesh",
+     "source": {
+      "nodeId": "earth-gravel-stonescfloorhit",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonescmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-rockmat-stonescmesh",
+     "source": {
+      "nodeId": "earth-gravel-rockmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-gravel-stonescmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonescmesh-out-visual",
+     "source": {
+      "nodeId": "earth-gravel-stonescmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "earth-gravel-e-node-target-chips",
+     "source": {
+      "nodeId": "earth-gravel-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-chips",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-erupt-chips",
+     "source": {
+      "nodeId": "earth-gravel-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-chips",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-chips-chipip",
+     "source": {
+      "nodeId": "earth-gravel-chips",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-chipip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-chipip-chipsg",
+     "source": {
+      "nodeId": "earth-gravel-chipip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-chipsg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-chipsg-chipsdrag",
+     "source": {
+      "nodeId": "earth-gravel-chipsg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-chipsdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-chipsdrag-chipsfloorhit",
+     "source": {
+      "nodeId": "earth-gravel-chipsdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-chipsfloorhit",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-chipsfloorhit-chipmesh",
+     "source": {
+      "nodeId": "earth-gravel-chipsfloorhit",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-chipmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-rockmat-chipmesh",
+     "source": {
+      "nodeId": "earth-gravel-rockmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-gravel-chipmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-chipmesh-out-visual",
+     "source": {
+      "nodeId": "earth-gravel-chipmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "earth-gravel-e-floor-dust",
+     "source": {
+      "nodeId": "earth-gravel-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dust",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-erupt-dust",
+     "source": {
+      "nodeId": "earth-gravel-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dust",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-erupt-dust-2",
+     "source": {
+      "nodeId": "earth-gravel-erupt",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dust",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-dust-dustip",
+     "source": {
+      "nodeId": "earth-gravel-dust",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dustip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-dustip-dustdrag",
+     "source": {
+      "nodeId": "earth-gravel-dustip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dustdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-dustdrag-dustlift",
+     "source": {
+      "nodeId": "earth-gravel-dustdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dustlift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-dustlift-dustnoise",
+     "source": {
+      "nodeId": "earth-gravel-dustlift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dustnoise",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-dustnoise-dustbb",
+     "source": {
+      "nodeId": "earth-gravel-dustnoise",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dustbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-dustmat-dustbb",
+     "source": {
+      "nodeId": "earth-gravel-dustmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-gravel-dustbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-dustbb-out-visual",
+     "source": {
+      "nodeId": "earth-gravel-dustbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "earth-gravel-e-stonesafloorhit-puffs",
+     "source": {
+      "nodeId": "earth-gravel-stonesafloorhit",
+      "port": "collision"
+     },
+     "target": {
+      "nodeId": "earth-gravel-puffs",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-stonesbfloorhit-puffs",
+     "source": {
+      "nodeId": "earth-gravel-stonesbfloorhit",
+      "port": "collision"
+     },
+     "target": {
+      "nodeId": "earth-gravel-puffs",
+      "port": "trigger"
+     },
+     "order": 1
+    },
+    {
+     "id": "earth-gravel-e-stonescfloorhit-puffs",
+     "source": {
+      "nodeId": "earth-gravel-stonescfloorhit",
+      "port": "collision"
+     },
+     "target": {
+      "nodeId": "earth-gravel-puffs",
+      "port": "trigger"
+     },
+     "order": 2
+    },
+    {
+     "id": "earth-gravel-e-puffs-puffip",
+     "source": {
+      "nodeId": "earth-gravel-puffs",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-puffip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-puffip-puffdrag",
+     "source": {
+      "nodeId": "earth-gravel-puffip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-puffdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-puffdrag-puffbb",
+     "source": {
+      "nodeId": "earth-gravel-puffdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "earth-gravel-puffbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-dustmat-puffbb",
+     "source": {
+      "nodeId": "earth-gravel-dustmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "earth-gravel-puffbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-puffbb-out-visual",
+     "source": {
+      "nodeId": "earth-gravel-puffbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "earth-gravel-e-pulsewin-out-pulsewin-start",
+     "source": {
+      "nodeId": "earth-gravel-pulsewin",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-pulsewin-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "earth-gravel-e-erupt-out-erupt-start",
+     "source": {
+      "nodeId": "earth-gravel-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "earth-gravel-out-erupt-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-light-pulse-start-at",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 564,
+   "step": 1,
+   "section": "Light: radiant pulse",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-charge",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "light-pulse-pulse",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-pulse-raywin",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-pulse-ringwin",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-pulse-lightwin",
+     "parameter": "startTicks",
+     "offset": 36
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-colour-shift",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Light: radiant pulse",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-pulse-chargemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-pulse-coremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-pulse-halomat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-pulse-raymat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-pulse-ringmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-pulse-lamp",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FFD890"
+  },
+  {
+   "id": "ctl-light-pulse-colour-main",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Rays colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFD890",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFD890",
+    "alpha": 1
+   },
+   "section": "Light: radiant pulse",
+   "description": "Colour of just the rays: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-chargemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-pulse-coremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-pulse-halomat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-pulse-raymat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-colour-sparks",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFF1D0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFF1D0",
+    "alpha": 1
+   },
+   "section": "Light: radiant pulse",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-motemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-colour-flash",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFE2A8",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFE2A8",
+    "alpha": 1
+   },
+   "section": "Light: radiant pulse",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-ringmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-colour-light",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFD9A0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFD9A0",
+    "alpha": 1
+   },
+   "section": "Light: radiant pulse",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-lamp",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-rays",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Ray count",
+   "type": "integer",
+   "unit": "none",
+   "value": 18,
+   "default": 32,
+   "min": 1,
+   "max": 128,
+   "step": 1,
+   "section": "Light: radiant pulse",
+   "description": "Light: radiant pulse: rays.count",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-rays",
+     "parameter": "count"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-length",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Ray length",
+   "type": "number",
+   "unit": "meter",
+   "value": 1.8,
+   "default": 2.4,
+   "min": 0.004,
+   "max": 50,
+   "section": "Light: radiant pulse",
+   "description": "Light: radiant pulse: rays.lengthMax, rays.lengthMin ×0.25",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-rays",
+     "parameter": "lengthMax"
+    },
+    {
+     "nodeId": "light-pulse-rays",
+     "parameter": "lengthMin",
+     "scale": 0.25
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-pulse",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Pulse size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.4,
+   "default": 0.4,
+   "min": 0.001,
+   "max": 20,
+   "section": "Light: radiant pulse",
+   "description": "Light: radiant pulse: core.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-core",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-halo",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Halo softness",
+   "type": "number",
+   "unit": "meter",
+   "value": 2.6,
+   "default": 2,
+   "min": 0.001,
+   "max": 20,
+   "section": "Light: radiant pulse",
+   "description": "Light: radiant pulse: halo.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-halo",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-motes",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Mote amount",
+   "type": "integer",
+   "unit": "none",
+   "value": 48,
+   "default": 48,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Light: radiant pulse",
+   "description": "Light: radiant pulse: motes.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-motes",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-pulse-light",
+   "scopeGraphId": "graph-light-pulse",
+   "label": "Brightness",
+   "type": "number",
+   "unit": "linearGain",
+   "value": 30,
+   "default": 30,
+   "min": 0,
+   "max": 100,
+   "section": "Light: radiant pulse",
+   "description": "Light: radiant pulse: lamp.intensity",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-pulse-lamp",
+     "parameter": "intensity"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-start-at",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 570,
+   "step": 1,
+   "section": "Earth: gravel burst",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-erupt",
+     "parameter": "startTicks",
+     "offset": 30
+    },
+    {
+     "nodeId": "earth-gravel-pulsewin",
+     "parameter": "startTicks",
+     "offset": 12
+    },
+    {
+     "nodeId": "earth-gravel-lightwin",
+     "parameter": "startTicks",
+     "offset": 24
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-colour-shift",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Earth: gravel burst",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-pulsemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "earth-gravel-rockmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "earth-gravel-light",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "earth-gravel-dustmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FFE6CC"
+  },
+  {
+   "id": "ctl-earth-gravel-colour-main",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Rock colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#7A6654",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#7A6654",
+    "alpha": 1
+   },
+   "section": "Earth: gravel burst",
+   "description": "Colour of just the rock: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-rockmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-colour-smoke",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Smoke & dust colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#A89A86",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#A89A86",
+    "alpha": 1
+   },
+   "section": "Earth: gravel burst",
+   "description": "Colour of just the smoke & dust: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-dustmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-colour-flash",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#7A6A58",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#7A6A58",
+    "alpha": 1
+   },
+   "section": "Earth: gravel burst",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-pulsemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-colour-light",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFE6CC",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFE6CC",
+    "alpha": 1
+   },
+   "section": "Earth: gravel burst",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-light",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-stones",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Stones per shape",
+   "type": "integer",
+   "unit": "none",
+   "value": 8,
+   "default": 2,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Earth: gravel burst",
+   "description": "Earth: gravel burst: stonesa.burst, stonesb.burst, stonesc.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-stonesa",
+     "parameter": "burst"
+    },
+    {
+     "nodeId": "earth-gravel-stonesb",
+     "parameter": "burst"
+    },
+    {
+     "nodeId": "earth-gravel-stonesc",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-size",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Stone size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.2,
+   "default": 0.25,
+   "min": 0.0020833333333333333,
+   "max": 20,
+   "section": "Earth: gravel burst",
+   "description": "Earth: gravel burst: stonesaip.sizeMax, stonesbip.sizeMax, stonescip.sizeMax, stonesaip.sizeMin ×0.48, stonesbip.sizeMin ×0.48, stonescip.sizeMin ×0.48",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-stonesaip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "earth-gravel-stonesbip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "earth-gravel-stonescip",
+     "parameter": "sizeMax"
+    },
+    {
+     "nodeId": "earth-gravel-stonesaip",
+     "parameter": "sizeMin",
+     "scale": 0.48
+    },
+    {
+     "nodeId": "earth-gravel-stonesbip",
+     "parameter": "sizeMin",
+     "scale": 0.48
+    },
+    {
+     "nodeId": "earth-gravel-stonescip",
+     "parameter": "sizeMin",
+     "scale": 0.48
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-force",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Eruption force",
+   "type": "number",
+   "unit": "metersPerSecond",
+   "value": 4,
+   "default": 6,
+   "min": 0,
+   "max": 83.33333333333334,
+   "section": "Earth: gravel burst",
+   "description": "Earth: gravel burst: stonesa.speedMax, stonesb.speedMax, stonesc.speedMax, chips.speedMax ×1.2, stonesa.speedMin ×0.5, stonesb.speedMin ×0.5, stonesc.speedMin ×0.5, chips.speedMin ×0.5",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-stonesa",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "earth-gravel-stonesb",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "earth-gravel-stonesc",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "earth-gravel-chips",
+     "parameter": "speedMax",
+     "scale": 1.2
+    },
+    {
+     "nodeId": "earth-gravel-stonesa",
+     "parameter": "speedMin",
+     "scale": 0.5
+    },
+    {
+     "nodeId": "earth-gravel-stonesb",
+     "parameter": "speedMin",
+     "scale": 0.5
+    },
+    {
+     "nodeId": "earth-gravel-stonesc",
+     "parameter": "speedMin",
+     "scale": 0.5
+    },
+    {
+     "nodeId": "earth-gravel-chips",
+     "parameter": "speedMin",
+     "scale": 0.5
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-spread",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Spread",
+   "type": "number",
+   "unit": "meter",
+   "value": 1.1,
+   "default": 1.1,
+   "min": 0,
+   "max": 20,
+   "section": "Earth: gravel burst",
+   "description": "Earth: gravel burst: stonesa.radius, stonesb.radius, stonesc.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-stonesa",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "earth-gravel-stonesb",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "earth-gravel-stonesc",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-bounce",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Bounce",
+   "type": "number",
+   "unit": "normalized",
+   "value": 0.15,
+   "default": 0.15,
+   "min": 0,
+   "max": 1,
+   "section": "Earth: gravel burst",
+   "description": "Earth: gravel burst: stonesafloorhit.restitution, stonesbfloorhit.restitution, stonescfloorhit.restitution",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-stonesafloorhit",
+     "parameter": "restitution"
+    },
+    {
+     "nodeId": "earth-gravel-stonesbfloorhit",
+     "parameter": "restitution"
+    },
+    {
+     "nodeId": "earth-gravel-stonescfloorhit",
+     "parameter": "restitution"
+    }
+   ]
+  },
+  {
+   "id": "ctl-earth-gravel-dust",
+   "scopeGraphId": "graph-earth-gravel",
+   "label": "Dust density",
+   "type": "integer",
+   "unit": "none",
+   "value": 14,
+   "default": 14,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Earth: gravel burst",
+   "description": "Earth: gravel burst: dust.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "earth-gravel-dust",
+     "parameter": "burst"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "light-pulse-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "light-pulse-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "light-pulse-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "light-pulse-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "light-pulse-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "light-pulse-sfx-3": {
+      "x": 1300,
+      "y": 380
+     },
+     "light-pulse-sfx-3-fade": {
+      "x": 0,
+      "y": 550
+     },
+     "light-pulse": {
+      "x": -300,
+      "y": 710
+     },
+     "earth-gravel-sfx-1": {
+      "x": 0,
+      "y": 930
+     },
+     "earth-gravel-sfx-2": {
+      "x": 260,
+      "y": 930
+     },
+     "earth-gravel-sfx-3": {
+      "x": 520,
+      "y": 930
+     },
+     "earth-gravel-sfx-3-fade": {
+      "x": 780,
+      "y": 930
+     },
+     "earth-gravel-sfx-4": {
+      "x": 1040,
+      "y": 930
+     },
+     "earth-gravel-sfx-5": {
+      "x": 1300,
+      "y": 930
+     },
+     "earth-gravel": {
+      "x": -300,
+      "y": 1090
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-light-pulse": {
+    "nodes": {
+     "light-pulse-charge": {
+      "x": 0,
+      "y": 0
+     },
+     "light-pulse-pulse": {
+      "x": 260,
+      "y": 0
+     },
+     "light-pulse-gather": {
+      "x": 520,
+      "y": 0
+     },
+     "light-pulse-gatherip": {
+      "x": 780,
+      "y": 0
+     },
+     "light-pulse-gatherpull": {
+      "x": 1040,
+      "y": 0
+     },
+     "light-pulse-motemat": {
+      "x": 1300,
+      "y": 0
+     },
+     "light-pulse-gatherbb": {
+      "x": 0,
+      "y": 170
+     },
+     "light-pulse-chargemat": {
+      "x": 260,
+      "y": 170
+     },
+     "light-pulse-chargecore": {
+      "x": 520,
+      "y": 170
+     },
+     "light-pulse-coremat": {
+      "x": 780,
+      "y": 170
+     },
+     "light-pulse-core": {
+      "x": 1040,
+      "y": 170
+     },
+     "light-pulse-halomat": {
+      "x": 1300,
+      "y": 170
+     },
+     "light-pulse-halo": {
+      "x": 0,
+      "y": 340
+     },
+     "light-pulse-rays": {
+      "x": 260,
+      "y": 340
+     },
+     "light-pulse-raywin": {
+      "x": 520,
+      "y": 340
+     },
+     "light-pulse-rayclock": {
+      "x": 780,
+      "y": 340
+     },
+     "light-pulse-rayshoot": {
+      "x": 1040,
+      "y": 340
+     },
+     "light-pulse-rayreveal": {
+      "x": 1300,
+      "y": 340
+     },
+     "light-pulse-raydim": {
+      "x": 0,
+      "y": 510
+     },
+     "light-pulse-rayfade": {
+      "x": 260,
+      "y": 510
+     },
+     "light-pulse-raymat": {
+      "x": 520,
+      "y": 510
+     },
+     "light-pulse-raysrib": {
+      "x": 780,
+      "y": 510
+     },
+     "light-pulse-ringwin": {
+      "x": 1040,
+      "y": 510
+     },
+     "light-pulse-ringclock": {
+      "x": 1300,
+      "y": 510
+     },
+     "light-pulse-ringsize": {
+      "x": 0,
+      "y": 680
+     },
+     "light-pulse-ringdim": {
+      "x": 260,
+      "y": 680
+     },
+     "light-pulse-ringfade": {
+      "x": 520,
+      "y": 680
+     },
+     "light-pulse-ringmat": {
+      "x": 780,
+      "y": 680
+     },
+     "light-pulse-floor": {
+      "x": 1040,
+      "y": 680
+     },
+     "light-pulse-haloring": {
+      "x": 1300,
+      "y": 680
+     },
+     "light-pulse-haloringrib": {
+      "x": 0,
+      "y": 850
+     },
+     "light-pulse-groundring": {
+      "x": 260,
+      "y": 850
+     },
+     "light-pulse-groundringrib": {
+      "x": 520,
+      "y": 850
+     },
+     "light-pulse-motes": {
+      "x": 780,
+      "y": 850
+     },
+     "light-pulse-moteip": {
+      "x": 1040,
+      "y": 850
+     },
+     "light-pulse-motedrag": {
+      "x": 1300,
+      "y": 850
+     },
+     "light-pulse-motebb": {
+      "x": 0,
+      "y": 1020
+     },
+     "light-pulse-lightwin": {
+      "x": 260,
+      "y": 1020
+     },
+     "light-pulse-lamp": {
+      "x": 520,
+      "y": 1020
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-earth-gravel": {
+    "nodes": {
+     "earth-gravel-erupt": {
+      "x": 0,
+      "y": 0
+     },
+     "earth-gravel-floor": {
+      "x": 260,
+      "y": 0
+     },
+     "earth-gravel-pulsewin": {
+      "x": 520,
+      "y": 0
+     },
+     "earth-gravel-pulsemat": {
+      "x": 780,
+      "y": 0
+     },
+     "earth-gravel-pulse": {
+      "x": 1040,
+      "y": 0
+     },
+     "earth-gravel-rockmat": {
+      "x": 1300,
+      "y": 0
+     },
+     "earth-gravel-lightwin": {
+      "x": 0,
+      "y": 170
+     },
+     "earth-gravel-lamp": {
+      "x": 260,
+      "y": 170
+     },
+     "earth-gravel-light": {
+      "x": 520,
+      "y": 170
+     },
+     "earth-gravel-stonesa": {
+      "x": 780,
+      "y": 170
+     },
+     "earth-gravel-stonesaip": {
+      "x": 1040,
+      "y": 170
+     },
+     "earth-gravel-stonesag": {
+      "x": 1300,
+      "y": 170
+     },
+     "earth-gravel-stonesadrag": {
+      "x": 0,
+      "y": 340
+     },
+     "earth-gravel-stonesafloorhit": {
+      "x": 260,
+      "y": 340
+     },
+     "earth-gravel-stonesamesh": {
+      "x": 520,
+      "y": 340
+     },
+     "earth-gravel-stonesb": {
+      "x": 780,
+      "y": 340
+     },
+     "earth-gravel-stonesbip": {
+      "x": 1040,
+      "y": 340
+     },
+     "earth-gravel-stonesbg": {
+      "x": 1300,
+      "y": 340
+     },
+     "earth-gravel-stonesbdrag": {
+      "x": 0,
+      "y": 510
+     },
+     "earth-gravel-stonesbfloorhit": {
+      "x": 260,
+      "y": 510
+     },
+     "earth-gravel-stonesbmesh": {
+      "x": 520,
+      "y": 510
+     },
+     "earth-gravel-stonesc": {
+      "x": 780,
+      "y": 510
+     },
+     "earth-gravel-stonescip": {
+      "x": 1040,
+      "y": 510
+     },
+     "earth-gravel-stonescg": {
+      "x": 1300,
+      "y": 510
+     },
+     "earth-gravel-stonescdrag": {
+      "x": 0,
+      "y": 680
+     },
+     "earth-gravel-stonescfloorhit": {
+      "x": 260,
+      "y": 680
+     },
+     "earth-gravel-stonescmesh": {
+      "x": 520,
+      "y": 680
+     },
+     "earth-gravel-chips": {
+      "x": 780,
+      "y": 680
+     },
+     "earth-gravel-chipip": {
+      "x": 1040,
+      "y": 680
+     },
+     "earth-gravel-chipsg": {
+      "x": 1300,
+      "y": 680
+     },
+     "earth-gravel-chipsdrag": {
+      "x": 0,
+      "y": 850
+     },
+     "earth-gravel-chipsfloorhit": {
+      "x": 260,
+      "y": 850
+     },
+     "earth-gravel-chipmesh": {
+      "x": 520,
+      "y": 850
+     },
+     "earth-gravel-dust": {
+      "x": 780,
+      "y": 850
+     },
+     "earth-gravel-dustip": {
+      "x": 1040,
+      "y": 850
+     },
+     "earth-gravel-dustdrag": {
+      "x": 1300,
+      "y": 850
+     },
+     "earth-gravel-dustlift": {
+      "x": 0,
+      "y": 1020
+     },
+     "earth-gravel-dustnoise": {
+      "x": 260,
+      "y": 1020
+     },
+     "earth-gravel-dustmat": {
+      "x": 520,
+      "y": 1020
+     },
+     "earth-gravel-dustbb": {
+      "x": 780,
+      "y": 1020
+     },
+     "earth-gravel-puffs": {
+      "x": 1040,
+      "y": 1020
+     },
+     "earth-gravel-puffip": {
+      "x": 1300,
+      "y": 1020
+     },
+     "earth-gravel-puffdrag": {
+      "x": 0,
+      "y": 1190
+     },
+     "earth-gravel-puffbb": {
+      "x": 260,
+      "y": 1190
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

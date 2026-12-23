@@ -24,13 +24,13 @@ test('every pairing finishes, values stay finite and inside the ring', () => {
 
 test('bots use every ability of every fighter and each one can hurt', () => {
   const used = {}, hurt = {};
-  for (const a of ORDER) for (let k = 0; k < 4; k++) play(a, ORDER[(ORDER.indexOf(a) + k + 1) % 5], 3 + k, 2, s => { for (const e of s.events) { if (e.k === 'start' && e.who === 0) used[`${a}.${e.act}`] = 1; if (e.k === 'ult' && e.who === 0) used[`${a}.f`] = 1; if (e.k === 'hit' && e.by === 0) hurt[`${a}.${s.f[0].act}`] = 1; } });
+  for (const a of ORDER) for (let k = 0; k < 4; k++) play(a, ORDER[(ORDER.indexOf(a) + k + 1) % ORDER.length], 3 + k, 2, s => { for (const e of s.events) { if (e.k === 'start' && e.who === 0) used[`${a}.${e.act}`] = 1; if (e.k === 'ult' && e.who === 0) used[`${a}.f`] = 1; if (e.k === 'hit' && e.by === 0) hurt[`${a}.${s.f[0].act}`] = 1; } });
   for (const a of ORDER) for (const m of ['l1', 'l2', 'l3', 'q', 'e', 'r', 'f']) assert.ok(used[`${a}.${m}`], `${a}.${m} never used`);
 });
 
 test('a still dummy takes damage from every damaging move', () => {
   for (const id of ORDER) for (const [key, bit] of [['q', BTN.Q], ['e', BTN.E], ['r', BTN.R], ['f', BTN.ULT], ['l1', BTN.LIGHT]]) {
-    if (!FIGHTERS[id].moves[key].events.some(e => e.dmg && e.do !== 'counter')) continue;
+    if (!FIGHTERS[id].moves[key].events.some(e => e.dmg && e.do !== 'counter' && !e.trap)) continue;
     const s = createMatch(id, 'bell'); while (s.phase !== 'fight') step(s, 0, 0);
     s.f[0].z = -1.1; s.f[1].z = 1.1; s.f[0].meter = 100;
     step(s, bit, 0); let dealt = 0; for (let t = 0; t < 420; t++) { step(s, 0, 0); for (const e of s.events) if (e.k === 'hit' && e.by === 0) dealt += e.dmg; }

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { buildFighter } from './characters.js';
 import { CLIPS, SHARED } from './poses.js';
+import { MORE_CLIPS } from './poses-more.js';
 import { FIGHTERS } from '../data/fighters.js';
 
 const V = THREE.Vector3, Q = THREE.Quaternion, DOWN = new V(0, -1, 0);
@@ -48,10 +49,10 @@ class BladeTrail {
 
 export class FighterView {
   constructor(id, scene, { trails = true } = {}) {
-    this.id = id; this.scene = scene; this.model = buildFighter(id); this.clips = CLIPS[id]; this.def = FIGHTERS[id]; this.root = this.model.root; scene.add(this.root);
+    this.id = id; this.scene = scene; this.model = buildFighter(id); this.clips = CLIPS[id] ?? MORE_CLIPS[id]; this.def = FIGHTERS[id]; this.root = this.model.root; scene.add(this.root);
     for (const c of this.model.cloths) scene.add(c.mesh);
     this.stance = copy(this.clips.stance); this.pose = copy(this.stance); this.yaw = 0; this.walk = 0; this.flash = 0; this.fade = 1; this.time = Math.random() * 9; this.spin = 0; this.pos = new V(); this.fresh = true;
-    this.trails = trails ? [new BladeTrail(scene, this.def.color), ...(this.model.weaponL ? [new BladeTrail(scene, this.def.color)] : [])] : [];
+    this.trails = trails ? Array.from({ length: Math.min(this.model.trails, this.model.weaponL ? 2 : 1) }, () => new BladeTrail(scene, this.def.color)) : [];
     if (this.model.light) { const [c, p] = this.model.light; this.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: c, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.5 })); this.glow.position.set(...p); this.glow.scale.setScalar(0.8); this.model.weapon.add(this.glow); }
   }
   #sample(clip, t, stance) {
@@ -70,7 +71,7 @@ export class FighterView {
     if (winner && act === 'idle') goal = fill(this.clips.win, S), rate = 0.1;
     else if (Array.isArray(clip)) {
       goal = this.#sample(clip, f.t + alpha, S); rate = 0.62;
-      const m = this.def.moves[act], hits = m.events.filter(e => e.do === 'hit' || e.do === 'shoot').map(e => e.at); if (hits.length && act !== 'e' || act === 'e' && this.id === 'kite') trail = f.t > Math.min(...hits) - 6 && f.t < Math.max(...hits) + 7;
+      const m = this.def.moves[act], hits = m.events.filter(e => e.do === 'hit' || e.do === 'shoot').map(e => e.at); if (hits.length && (act !== 'e' || m.drift)) trail = f.t > Math.min(...hits) - 6 && f.t < Math.max(...hits) + 7;
       const sp = this.clips.spin?.[act]; if (sp) { const u = Math.min(1, Math.max(0, (f.t + alpha - sp[0]) / (sp[1] - sp[0]))); spin = u * sp[2] * Math.PI * 2; }
     } else if (act === 'guard') goal = fill(this.clips.guard, S), rate = 0.45;
     else if (act === 'hurt' || act === 'dodge' || act === 'down' || act === 'ko') {
@@ -81,7 +82,7 @@ export class FighterView {
     goal = copy(goal);
 
     const local = v1.set(f.mx * f.fz - f.mz * f.fx, 0, f.mx * f.fx + f.mz * f.fz); // walk velocity seen from the fighter: x = own left, z = forward
-    if (act === 'run' || act === 'guard' && move > 0.05 || act === 'e' && this.id === 'kite') {
+    if (act === 'run' || act === 'guard' && move > 0.05 || this.def.moves[act]?.drift) {
       this.walk += dt * (6.2 + 34 * speed); const n = Math.max(speed, 1e-4), dx = local.x / n, dz = local.z / n, st = 0.36 * move;
       for (const [k, ph, s] of [['a', 0, -1], ['b', Math.PI, 1]]) { const c = Math.sin(this.walk * 1.35 + ph), lift = Math.max(0, Math.cos(this.walk * 1.35 + ph)); goal[k] = [s * 0.1 + dx * c * st, 0.07 + lift * 0.2 * move, dz * c * st + 0.02]; }
       goal.h[1] += -0.05 + Math.abs(Math.cos(this.walk * 1.35)) * 0.05; goal.s[0] += dz * 0.22 * move; goal.s[2] -= dx * 0.12 * move; goal.s[1] += Math.sin(this.walk * 1.35) * 0.12 * move; rate = 0.4;
@@ -93,14 +94,14 @@ export class FighterView {
     const tx = f.x + (still ? 0 : f.vx * alpha), tz = f.z + (still ? 0 : f.vz * alpha), far = Math.hypot(tx - this.pos.x, tz - this.pos.z) > 2.2 || this.fresh, k = far ? 1 : 1 - Math.pow(0.35, ticks);
     this.pos.set(this.pos.x + (tx - this.pos.x) * k, f.y, this.pos.z + (tz - this.pos.z) * k);
     const want = Math.atan2(f.fx, f.fz); let dy = want - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); this.yaw += dy * (far ? 1 : 1 - Math.pow(0.6, ticks));
-    if (far) for (const c of this.model.cloths) c.reset();
+    if (far) { for (const c of this.model.cloths) c.reset(); for (const t of this.trails) t.rows.length = 0; } // A teleport must not draw a blade trail across the ring.
     this.spin = spin; this.root.position.copy(this.pos); this.root.rotation.set(0, this.yaw + spin, 0); this.fresh = false;
     this.#apply(this.pose);
 
     const hide = this.def.moves[act]?.hide, hidden = hide && f.t >= hide[0] && f.t < hide[1]; this.fade += ((hidden ? 0 : 1) - this.fade) * (1 - Math.pow(0.72, ticks)); this.flash = Math.max(0, this.flash - dt * 5.5);
-    const charge = f.ward > 0 || f.edge > 0 || f.skin > 0;
-    for (const m of this.model.materials) { const u = m.userData.u; if (!u) continue; if (u.uFade) u.uFade.value = this.fade; if (u.uFlash) u.uFlash.value = Math.max(this.flash, charge ? 0.1 + 0.07 * Math.sin(this.time * 14) : 0); }
-    if (charge && this.flash < 0.2) for (const m of this.model.materials) m.userData.u?.uFlashC?.value.set(this.def.color);
+    const cold = f.frozen > 0 ? 0.5 : (f.chill ?? 0) * 0.07, charge = f.ward > 0 || f.edge > 0 || f.skin > 0 || f.vamp > 0;
+    for (const m of this.model.materials) { const u = m.userData.u; if (!u) continue; if (u.uFade) u.uFade.value = this.fade; if (u.uFlash) u.uFlash.value = Math.max(this.flash, cold, charge ? 0.1 + 0.07 * Math.sin(this.time * 14) : 0); }
+    if ((charge || cold) && this.flash < 0.2) for (const m of this.model.materials) m.userData.u?.uFlashC?.value.set(cold ? '#9fe6ff' : this.def.color);
     this.root.visible = this.fade > 0.03; for (const c of this.model.cloths) c.mesh.visible = this.root.visible; if (this.glow) this.glow.material.opacity = (0.42 + 0.08 * Math.sin(this.time * 9)) * this.fade;
 
     this.root.updateMatrixWorld(true);

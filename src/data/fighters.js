@@ -4,15 +4,17 @@
 //   shoot {speed, radius, life, dmg, stun, push, burn, fx}      zone {at: foe|self|ahead, dist, radius, delay, every, count, dmg, ...}
 //   counter {ticks, dmg, stun}: a hit taken in this window is refused and answered
 //   move  {speed, ticks, dir: face|input, stop}                 leap {ticks, max}     buff {kind, ticks}     heal {hp}
+import { MORE } from './fighters-more.js';
+
 export const RULES = {
-  arena: 12.5, bodyRadius: 0.42, roundsToWin: 1, version: 3, /* raise when rules, numbers or inputs change: only equal versions can play together */ roundTicks: 90 * 60, introTicks: 130, koTicks: 190,
+  arena: 12.5, bodyRadius: 0.42, roundsToWin: 1, version: 4, /* raise when rules, numbers or inputs change: only equal versions can play together */ roundTicks: 90 * 60, introTicks: 130, koTicks: 190,
   stamina: 100, staminaRegen: 0.55, dodgeCost: 26, dodgeTicks: 24, dodgeSpeed: 0.2, dodgeSafe: [2, 15],
   guardFront: 0.1, guardChip: 0.18, guardCost: 0.42, guardBreakStun: 62, parryTicks: 10, parryStun: 75, parryStunFar: 45, parryGap: 18,
   // Stun shrinks with every hit of a combo, and a dodge breaks out of it (not out of a parry, counter or guard-break stun).
   stunScale: 0.85, stunDrop: 0.15, stunFloor: 0.4, escapeAfter: 6, escapeCost: 40, escapeSafe: 18,
   // Attacks go where the player looks; a foe this close to that line (cosine) is aimed at exactly.
   assistLight: 0.5, assistRange: 4.5, assistCast: 0.9, turnRate: 0.28,
-  meterDeal: 0.1, meterTake: 0.06, comboDrop: 0.08, comboFloor: 0.5, comboDown: 7, stackMax: 5, downTicks: 38, riseSafe: 32, bufferTicks: 12,
+  meterDeal: 0.1, meterTake: 0.06, comboDrop: 0.08, comboFloor: 0.5, comboDown: 7, chillFull: 4, chillTicks: 240, freezeTicks: 62, soakDamage: 1.12, soakPush: 1.5, echoShare: 0.5, vampShare: 0.3, stackMax: 5, downTicks: 38, riseSafe: 32, bufferTicks: 12,
 };
 const arc = (range, cos, dmg, stun, push, more) => ({ do: 'hit', shape: 'arc', range, cos, dmg, stun, push, ...more });
 
@@ -47,7 +49,7 @@ export const FIGHTERS = {
   },
   kite: {
     name: 'Isolde Fenn', title: 'The Kitemaker', element: 'wind', color: '#3fe0b4',
-    trait: 'Light Frame: the quickest feet in the ring, and the shortest wait between throws.', hp: 930, speed: 0.104,
+    trait: 'Light Frame: the quickest feet in the ring, and the shortest wait between throws.', hp: 980, speed: 0.104,
     blurb: 'Two sail-knives and a gale. Never stands where you last saw her.',
     moves: {
       l1: { total: 23, chain: 12, events: [{ at: 0, do: 'move', speed: 0.08, ticks: 7, stop: 1.4 }, { at: 7, ...arc(2.5, 0.25, 33, 19, 0.05) }] },
@@ -88,11 +90,12 @@ export const FIGHTERS = {
     },
   },
 };
-export const ORDER = ['wick', 'hour', 'kite', 'bell', 'moth'];
+Object.assign(FIGHTERS, MORE);
+export const ORDER = Object.keys(FIGHTERS);
 
 /** Damage of a move if everything lands, for the character cards. */
 export function moveDamage(m) {
   let d = 0;
-  for (const e of m.events) if (e.dmg) d += e.dmg * (e.count ?? 1) + (e.burn ? e.burn * 16 : 0);
+  for (const e of m.events) if (e.fire) d += e.fire.dmg * e.count; else if (e.dmg) d += e.dmg * (e.count ?? 1) + (e.burn ? e.burn * 16 : 0);
   return d;
 }

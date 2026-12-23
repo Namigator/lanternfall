@@ -1,0 +1,3390 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-arcaneCage",
+ "name": "Lanternfall: arcaneCage",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0.1,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 168,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "light-cone-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "light-cone-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "light-cone-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "heal-2",
+      "offsetTicks": 0,
+      "durationTicks": 60,
+      "gain": 0.6,
+      "pitchRatio": 1.1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-cone-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.72,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "light-cone-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "bell-4",
+      "offsetTicks": 0,
+      "durationTicks": 80,
+      "gain": 0.7,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-cone-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "magic-3",
+      "offsetTicks": 0,
+      "durationTicks": 70,
+      "gain": 0.45,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "light-cone-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-sfx-3-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.8866666666666667,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "light-cone",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Light: focused cone",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone",
+     "params": {
+      "graphId": "graph-light-cone"
+     }
+    },
+    {
+     "id": "charge-tethers-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-1",
+      "offsetTicks": 0,
+      "durationTicks": 90,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "charge-tethers-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.22,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "charge-tethers-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-3",
+      "offsetTicks": 10,
+      "durationTicks": 80,
+      "gain": 0.3,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "charge-tethers-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Charge tethers: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.0533333333333332,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "charge-tethers",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Charge tethers",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers",
+     "params": {
+      "graphId": "graph-charge-tethers"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "light-cone-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "light-cone-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "light-cone-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-sfx-2-sfx-mix",
+     "source": {
+      "nodeId": "light-cone-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "light-cone-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "light-cone-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "light-cone-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "light-cone-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "light-cone-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "light-cone-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-group-visual",
+     "source": {
+      "nodeId": "light-cone",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-group-charge-start",
+     "source": {
+      "nodeId": "light-cone",
+      "port": "charge-start"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-group-pulse-start",
+     "source": {
+      "nodeId": "light-cone",
+      "port": "pulse-start"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-group-pulse-start-2",
+     "source": {
+      "nodeId": "light-cone",
+      "port": "pulse-start"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone",
+      "port": "target"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "charge-tethers-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "charge-tethers-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "charge-tethers-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "charge-tethers-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "charge-tethers-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "light-cone-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 4
+    },
+    {
+     "id": "charge-tethers-e-group-visual",
+     "source": {
+      "nodeId": "charge-tethers",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 1
+    },
+    {
+     "id": "charge-tethers-e-group-go-start",
+     "source": {
+      "nodeId": "charge-tethers",
+      "port": "go-start"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-group-go-start-2",
+     "source": {
+      "nodeId": "charge-tethers",
+      "port": "go-start"
+     },
+     "target": {
+      "nodeId": "charge-tethers-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-light-cone",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "charge-start",
+     "label": "Charge-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "pulse-start",
+     "label": "Pulse-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "light-cone-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "light-cone-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "light-cone-charge",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: charge",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-charge",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 36,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-cone-pulse",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: pulse",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-pulse",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 54,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-cone-gather",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: gather",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-gather",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.6,
+      "burst": 24,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0.1,
+      "lifetimeMin": 0.6,
+      "lifetimeMax": 0.6
+     }
+    },
+    {
+     "id": "light-cone-gatherip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: gatherip",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-gatherip",
+     "params": {
+      "sizeMin": 0.04,
+      "sizeMax": 0.07
+     }
+    },
+    {
+     "id": "light-cone-gatherpull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: gatherpull",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-gatherpull",
+     "params": {
+      "acceleration": 9,
+      "softRadius": 0.15,
+      "killRadius": 0.06
+     }
+    },
+    {
+     "id": "light-cone-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-motemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFF1D0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-cone-gatherbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: gatherbb",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-gatherbb",
+     "params": {}
+    },
+    {
+     "id": "light-cone-chargemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: chargemat",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-chargemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF4DC",
+       "alpha": 1
+      },
+      "emission": 1,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-cone-chargecore",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: chargecore",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-chargecore",
+     "params": {
+      "size": 0.3,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.2
+        },
+        {
+         "x": 1,
+         "y": 0.9
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-cone-coremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: coremat",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-coremat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFFFFF",
+       "alpha": 1
+      },
+      "emission": 1.5,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-cone-core",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: core",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-core",
+     "params": {
+      "size": 0.4,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.06,
+         "y": 0.8
+        },
+        {
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0.3
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.06,
+         "y": 0.9
+        },
+        {
+         "x": 0.5,
+         "y": 0.4
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-cone-halomat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: halomat",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-halomat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "opacity": 0.35,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-cone-halo",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: halo",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-halo",
+     "params": {
+      "size": 1.2,
+      "sizeOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.4
+        },
+        {
+         "x": 0.06,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1.2
+        }
+       ]
+      },
+      "opacityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.9
+        },
+        {
+         "x": 0.2,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-cone-rays",
+     "type": "RadialPath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: rays",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-rays",
+     "params": {
+      "mode": "cone",
+      "count": 24,
+      "lengthMin": 1.2,
+      "lengthMax": 3.2,
+      "coneAngle": 0.3
+     }
+    },
+    {
+     "id": "light-cone-raywin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: raywin",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-raywin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 32,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-cone-rayclock",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: rayclock",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-rayclock",
+     "params": {}
+    },
+    {
+     "id": "light-cone-rayshoot",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: rayshoot",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-rayshoot",
+     "params": {
+      "operation": "multiply",
+      "b": 8,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-cone-rayreveal",
+     "type": "RevealPath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: rayreveal",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-rayreveal",
+     "params": {}
+    },
+    {
+     "id": "light-cone-raydim",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: raydim",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-raydim",
+     "params": {
+      "operation": "multiply",
+      "b": -0.9,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-cone-rayfade",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: rayfade",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-rayfade",
+     "params": {
+      "operation": "add",
+      "b": 0.9,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-cone-raymat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: raymat",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-raymat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF0CC",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "recolorFrom": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD890",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-cone-raysrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: raysrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-raysrib",
+     "params": {
+      "width": 0.025,
+      "endFade": 0.25,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.25
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-cone-ringwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: ringwin",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-ringwin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 26,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-cone-ringclock",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: ringclock",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-ringclock",
+     "params": {}
+    },
+    {
+     "id": "light-cone-ringsize",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: ringsize",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-ringsize",
+     "params": {
+      "operation": "max",
+      "b": 0.1,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-cone-ringdim",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: ringdim",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-ringdim",
+     "params": {
+      "operation": "multiply",
+      "b": -0.6,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-cone-ringfade",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: ringfade",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-ringfade",
+     "params": {
+      "operation": "add",
+      "b": 0.6,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "light-cone-ringmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: ringmat",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-ringmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      },
+      "emission": 0.2,
+      "recolorFrom": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFE2A8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-cone-floor",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: floor",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-floor",
+     "params": {
+      "offset": [
+       0,
+       -0.97,
+       0
+      ]
+     }
+    },
+    {
+     "id": "light-cone-haloring",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: haloring",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-haloring",
+     "params": {
+      "radius": 2,
+      "samples": 96,
+      "orientation": [
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "id": "light-cone-haloringrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: haloringrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-haloringrib",
+     "params": {
+      "width": 0.02,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "light-cone-groundring",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: groundring",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-groundring",
+     "params": {
+      "radius": 2,
+      "samples": 96,
+      "orientation": [
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "id": "light-cone-groundringrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: groundringrib",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-groundringrib",
+     "params": {
+      "width": 0.02,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "light-cone-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: motes",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.2,
+      "burst": 30,
+      "rate": 0,
+      "speedMin": 0.3,
+      "speedMax": 1,
+      "lifetimeMin": 0.5,
+      "lifetimeMax": 1.1
+     }
+    },
+    {
+     "id": "light-cone-moteip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: moteip",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-moteip",
+     "params": {
+      "sizeMin": 0.03,
+      "sizeMax": 0.06
+     }
+    },
+    {
+     "id": "light-cone-motedrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: motedrag",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-motedrag",
+     "params": {
+      "coefficient": 0.5
+     }
+    },
+    {
+     "id": "light-cone-motebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: motebb",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-motebb",
+     "params": {
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.7,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "light-cone-lightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: lightwin",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-lightwin",
+     "params": {
+      "startTicks": 36,
+      "durationTicks": 40,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "light-cone-lamp",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Light: focused cone: lamp",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-lamp",
+     "params": {
+      "color": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      },
+      "intensity": 30,
+      "range": 6,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.15,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FFD9A0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "light-cone-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "light-cone-out-charge-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: charge-start",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-out-charge-start",
+     "params": {
+      "portId": "charge-start"
+     }
+    },
+    {
+     "id": "light-cone-out-pulse-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: pulse-start",
+     "enabled": true,
+     "randomStreamId": "rs-light-cone-out-pulse-start",
+     "params": {
+      "portId": "pulse-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "light-cone-e-node-target-gather",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-gather",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-charge-gather",
+     "source": {
+      "nodeId": "light-cone-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-cone-gather",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-gather-gatherip",
+     "source": {
+      "nodeId": "light-cone-gather",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-cone-gatherip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-gatherip-gatherpull",
+     "source": {
+      "nodeId": "light-cone-gatherip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-cone-gatherpull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-node-target-gatherpull",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-gatherpull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-gatherpull-gatherbb",
+     "source": {
+      "nodeId": "light-cone-gatherpull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-cone-gatherbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-motemat-gatherbb",
+     "source": {
+      "nodeId": "light-cone-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-cone-gatherbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-gatherbb-out-visual",
+     "source": {
+      "nodeId": "light-cone-gatherbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-node-target-chargecore",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-chargecore",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-chargemat-chargecore",
+     "source": {
+      "nodeId": "light-cone-chargemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-cone-chargecore",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-charge-chargecore",
+     "source": {
+      "nodeId": "light-cone-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-chargecore",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-chargecore-out-visual",
+     "source": {
+      "nodeId": "light-cone-chargecore",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "light-cone-e-node-target-core",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-core",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-coremat-core",
+     "source": {
+      "nodeId": "light-cone-coremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-cone-core",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-pulse-core",
+     "source": {
+      "nodeId": "light-cone-pulse",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-core",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-core-out-visual",
+     "source": {
+      "nodeId": "light-cone-core",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "light-cone-e-node-target-halo",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-halo",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-halomat-halo",
+     "source": {
+      "nodeId": "light-cone-halomat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-cone-halo",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-pulse-halo",
+     "source": {
+      "nodeId": "light-cone-pulse",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-halo",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-halo-out-visual",
+     "source": {
+      "nodeId": "light-cone-halo",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "light-cone-e-raywin-rayclock",
+     "source": {
+      "nodeId": "light-cone-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-rayclock",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-node-target-rays",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-rays",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-rayclock-rayshoot",
+     "source": {
+      "nodeId": "light-cone-rayclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-cone-rayshoot",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-rays-rayreveal",
+     "source": {
+      "nodeId": "light-cone-rays",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-cone-rayreveal",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-rayshoot-rayreveal",
+     "source": {
+      "nodeId": "light-cone-rayshoot",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-cone-rayreveal",
+      "port": "fraction"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-rayclock-raydim",
+     "source": {
+      "nodeId": "light-cone-rayclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-cone-raydim",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-raydim-rayfade",
+     "source": {
+      "nodeId": "light-cone-raydim",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-cone-rayfade",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-rayfade-raymat",
+     "source": {
+      "nodeId": "light-cone-rayfade",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-cone-raymat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-rayreveal-raysrib",
+     "source": {
+      "nodeId": "light-cone-rayreveal",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-cone-raysrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-raymat-raysrib",
+     "source": {
+      "nodeId": "light-cone-raymat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-cone-raysrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-raywin-raysrib",
+     "source": {
+      "nodeId": "light-cone-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-raysrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-raysrib-out-visual",
+     "source": {
+      "nodeId": "light-cone-raysrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "light-cone-e-ringwin-ringclock",
+     "source": {
+      "nodeId": "light-cone-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-ringclock",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringclock-ringsize",
+     "source": {
+      "nodeId": "light-cone-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-cone-ringsize",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringclock-ringdim",
+     "source": {
+      "nodeId": "light-cone-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "light-cone-ringdim",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringdim-ringfade",
+     "source": {
+      "nodeId": "light-cone-ringdim",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-cone-ringfade",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringfade-ringmat",
+     "source": {
+      "nodeId": "light-cone-ringfade",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-cone-ringmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-node-target-floor",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-floor",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-node-target-haloring",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-haloring",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringsize-haloring",
+     "source": {
+      "nodeId": "light-cone-ringsize",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-cone-haloring",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-haloring-haloringrib",
+     "source": {
+      "nodeId": "light-cone-haloring",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-cone-haloringrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringmat-haloringrib",
+     "source": {
+      "nodeId": "light-cone-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-cone-haloringrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringwin-haloringrib",
+     "source": {
+      "nodeId": "light-cone-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-haloringrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-haloringrib-out-visual",
+     "source": {
+      "nodeId": "light-cone-haloringrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "light-cone-e-floor-groundring",
+     "source": {
+      "nodeId": "light-cone-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-groundring",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringsize-groundring",
+     "source": {
+      "nodeId": "light-cone-ringsize",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "light-cone-groundring",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-groundring-groundringrib",
+     "source": {
+      "nodeId": "light-cone-groundring",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "light-cone-groundringrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringmat-groundringrib",
+     "source": {
+      "nodeId": "light-cone-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-cone-groundringrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-ringwin-groundringrib",
+     "source": {
+      "nodeId": "light-cone-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-groundringrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-groundringrib-out-visual",
+     "source": {
+      "nodeId": "light-cone-groundringrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "light-cone-e-node-target-motes",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-pulse-motes",
+     "source": {
+      "nodeId": "light-cone-pulse",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-cone-motes",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-motes-moteip",
+     "source": {
+      "nodeId": "light-cone-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-cone-moteip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-moteip-motedrag",
+     "source": {
+      "nodeId": "light-cone-moteip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-cone-motedrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-motedrag-motebb",
+     "source": {
+      "nodeId": "light-cone-motedrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "light-cone-motebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-motemat-motebb",
+     "source": {
+      "nodeId": "light-cone-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "light-cone-motebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-motebb-out-visual",
+     "source": {
+      "nodeId": "light-cone-motebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "light-cone-e-node-target-lamp",
+     "source": {
+      "nodeId": "light-cone-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "light-cone-lamp",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-lightwin-lamp",
+     "source": {
+      "nodeId": "light-cone-lightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "light-cone-lamp",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-lamp-out-visual",
+     "source": {
+      "nodeId": "light-cone-lamp",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "light-cone-out-visual",
+      "port": "in"
+     },
+     "order": 8
+    },
+    {
+     "id": "light-cone-e-charge-out-charge-start",
+     "source": {
+      "nodeId": "light-cone-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-cone-out-charge-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "light-cone-e-pulse-out-pulse-start",
+     "source": {
+      "nodeId": "light-cone-pulse",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "light-cone-out-pulse-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-charge-tethers",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "go-start",
+     "label": "Go-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "charge-tethers-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "charge-tethers-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "target",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "charge-tethers-a",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Charge tethers: a",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-a",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "charge-tethers-go",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Charge tethers: go",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-go",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 90,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "charge-tethers-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Charge tethers: motes",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.2,
+      "burst": 27,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0.2,
+      "lifetimeMin": 1.4,
+      "lifetimeMax": 1.5
+     }
+    },
+    {
+     "id": "charge-tethers-ip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Charge tethers: ip",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-ip",
+     "params": {
+      "sizeMin": 0.05,
+      "sizeMax": 0.08
+     }
+    },
+    {
+     "id": "charge-tethers-pull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Charge tethers: pull",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-pull",
+     "params": {
+      "acceleration": 1.2,
+      "softRadius": 0.3,
+      "killRadius": 0.12
+     }
+    },
+    {
+     "id": "charge-tethers-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Charge tethers: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-motemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      },
+      "emission": 1,
+      "recolorFrom": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#9FD8FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "charge-tethers-bb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Charge tethers: bb",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-bb",
+     "params": {}
+    },
+    {
+     "id": "charge-tethers-tethers",
+     "type": "ParticlePaths",
+     "definitionVersion": 1,
+     "label": "Charge tethers: tethers",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-tethers",
+     "params": {
+      "maxCount": 4,
+      "samples": 16
+     }
+    },
+    {
+     "id": "charge-tethers-jag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Charge tethers: jag",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-jag",
+     "params": {
+      "amplitude": 0.08,
+      "regenerationHz": 24
+     }
+    },
+    {
+     "id": "charge-tethers-arcmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Charge tethers: arcmat",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-arcmat",
+     "params": {
+      "blend": "additive",
+      "tint": {
+       "srgb": "#CFEBFF",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#CFEBFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#CFEBFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "charge-tethers-rib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Charge tethers: rib",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-rib",
+     "params": {
+      "width": 0.025,
+      "endFade": 0.15
+     }
+    },
+    {
+     "id": "charge-tethers-glow",
+     "type": "SpriteRenderer",
+     "definitionVersion": 1,
+     "label": "Charge tethers: glow",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-glow",
+     "params": {
+      "size": 0.5
+     }
+    },
+    {
+     "id": "charge-tethers-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "charge-tethers-out-go-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: go-start",
+     "enabled": true,
+     "randomStreamId": "rs-charge-tethers-out-go-start",
+     "params": {
+      "portId": "go-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "charge-tethers-e-a-motes",
+     "source": {
+      "nodeId": "charge-tethers-a",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-tethers-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-go-motes",
+     "source": {
+      "nodeId": "charge-tethers-go",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "charge-tethers-motes",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-motes-ip",
+     "source": {
+      "nodeId": "charge-tethers-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-tethers-ip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-ip-pull",
+     "source": {
+      "nodeId": "charge-tethers-ip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-tethers-pull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-a-pull",
+     "source": {
+      "nodeId": "charge-tethers-a",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-tethers-pull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-pull-bb",
+     "source": {
+      "nodeId": "charge-tethers-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-tethers-bb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-motemat-bb",
+     "source": {
+      "nodeId": "charge-tethers-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "charge-tethers-bb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-pull-tethers",
+     "source": {
+      "nodeId": "charge-tethers-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "charge-tethers-tethers",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-a-tethers",
+     "source": {
+      "nodeId": "charge-tethers-a",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-tethers-tethers",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-tethers-jag",
+     "source": {
+      "nodeId": "charge-tethers-tethers",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "charge-tethers-jag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-jag-rib",
+     "source": {
+      "nodeId": "charge-tethers-jag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "charge-tethers-rib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-arcmat-rib",
+     "source": {
+      "nodeId": "charge-tethers-arcmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "charge-tethers-rib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-go-rib",
+     "source": {
+      "nodeId": "charge-tethers-go",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "charge-tethers-rib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-a-glow",
+     "source": {
+      "nodeId": "charge-tethers-a",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "charge-tethers-glow",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-motemat-glow",
+     "source": {
+      "nodeId": "charge-tethers-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "charge-tethers-glow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-go-glow",
+     "source": {
+      "nodeId": "charge-tethers-go",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "charge-tethers-glow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-bb-out-visual",
+     "source": {
+      "nodeId": "charge-tethers-bb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-tethers-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "charge-tethers-e-glow-out-visual",
+     "source": {
+      "nodeId": "charge-tethers-glow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-tethers-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "charge-tethers-e-rib-out-visual",
+     "source": {
+      "nodeId": "charge-tethers-rib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "charge-tethers-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "charge-tethers-e-go-out-go-start",
+     "source": {
+      "nodeId": "charge-tethers-go",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "charge-tethers-out-go-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-light-cone-start-at",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 564,
+   "step": 1,
+   "section": "Light: focused cone",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-cone-charge",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "light-cone-pulse",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-cone-raywin",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-cone-ringwin",
+     "parameter": "startTicks",
+     "offset": 36
+    },
+    {
+     "nodeId": "light-cone-lightwin",
+     "parameter": "startTicks",
+     "offset": 36
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-colour-shift",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Light: focused cone",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-cone-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-cone-chargemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-cone-coremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-cone-halomat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-cone-raymat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-cone-ringmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "light-cone-lamp",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#FFD890"
+  },
+  {
+   "id": "ctl-light-cone-colour-main",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Rays colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFD890",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFD890",
+    "alpha": 1
+   },
+   "section": "Light: focused cone",
+   "description": "Colour of just the rays: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-cone-chargemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-cone-coremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-cone-halomat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "light-cone-raymat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-colour-sparks",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFF1D0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFF1D0",
+    "alpha": 1
+   },
+   "section": "Light: focused cone",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-cone-motemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-colour-flash",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFE2A8",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFE2A8",
+    "alpha": 1
+   },
+   "section": "Light: focused cone",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-cone-ringmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-colour-light",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FFD9A0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FFD9A0",
+    "alpha": 1
+   },
+   "section": "Light: focused cone",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-cone-lamp",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-rays",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Ray count",
+   "type": "integer",
+   "unit": "none",
+   "value": 30,
+   "default": 24,
+   "min": 1,
+   "max": 128,
+   "step": 1,
+   "section": "Light: focused cone",
+   "description": "Light: focused cone: rays.count",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-cone-rays",
+     "parameter": "count"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-length",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Ray length",
+   "type": "number",
+   "unit": "meter",
+   "value": 2.8,
+   "default": 3.2,
+   "min": 0.0026666666666666666,
+   "max": 50,
+   "section": "Light: focused cone",
+   "description": "Light: focused cone: rays.lengthMax, rays.lengthMin ×0.375",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-cone-rays",
+     "parameter": "lengthMax"
+    },
+    {
+     "nodeId": "light-cone-rays",
+     "parameter": "lengthMin",
+     "scale": 0.375
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-pulse",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Pulse size",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.4,
+   "default": 0.4,
+   "min": 0.001,
+   "max": 20,
+   "section": "Light: focused cone",
+   "description": "Light: focused cone: core.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-cone-core",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-halo",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Halo softness",
+   "type": "number",
+   "unit": "meter",
+   "value": 2.4,
+   "default": 1.2,
+   "min": 0.001,
+   "max": 20,
+   "section": "Light: focused cone",
+   "description": "Light: focused cone: halo.size",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-cone-halo",
+     "parameter": "size"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-motes",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Mote amount",
+   "type": "integer",
+   "unit": "none",
+   "value": 30,
+   "default": 30,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Light: focused cone",
+   "description": "Light: focused cone: motes.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "light-cone-motes",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-light-cone-light",
+   "scopeGraphId": "graph-light-cone",
+   "label": "Brightness",
+   "type": "number",
+   "unit": "linearGain",
+   "value": 30,
+   "default": 30,
+   "min": 0,
+   "max": 100,
+   "section": "Light: focused cone",
+   "description": "Light: focused cone: lamp.intensity",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "light-cone-lamp",
+     "parameter": "intensity"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-start-at",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "section": "Charge tethers",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-go",
+     "parameter": "startTicks"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-colour-shift",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Charge tethers",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "charge-tethers-arcmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#9FD8FF"
+  },
+  {
+   "id": "ctl-charge-tethers-colour-main",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Bolt colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#CFEBFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#CFEBFF",
+    "alpha": 1
+   },
+   "section": "Charge tethers",
+   "description": "Colour of just the bolt: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-arcmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-colour-sparks",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#9FD8FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#9FD8FF",
+    "alpha": 1
+   },
+   "section": "Charge tethers",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-motemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-motes",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Mote count",
+   "type": "integer",
+   "unit": "none",
+   "value": 27,
+   "default": 27,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Charge tethers",
+   "description": "Charge tethers: motes.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-motes",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-radius",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Gather radius",
+   "type": "number",
+   "unit": "meter",
+   "value": 2,
+   "default": 1.2,
+   "min": 0,
+   "max": 20,
+   "section": "Charge tethers",
+   "description": "Charge tethers: motes.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-motes",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-pull",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Pull strength",
+   "type": "number",
+   "unit": "metersPerSecondSquared",
+   "value": 1.2,
+   "default": 1.2,
+   "min": 0,
+   "max": 100,
+   "section": "Charge tethers",
+   "description": "Charge tethers: pull.acceleration",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-pull",
+     "parameter": "acceleration"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-tethers",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Tethers",
+   "type": "integer",
+   "unit": "none",
+   "value": 7,
+   "default": 4,
+   "min": 1,
+   "max": 128,
+   "step": 1,
+   "section": "Charge tethers",
+   "description": "Charge tethers: tethers.maxCount",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-tethers",
+     "parameter": "maxCount"
+    }
+   ]
+  },
+  {
+   "id": "ctl-charge-tethers-jagged",
+   "scopeGraphId": "graph-charge-tethers",
+   "label": "Jaggedness",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.12,
+   "default": 0.08,
+   "min": 0,
+   "max": 10,
+   "section": "Charge tethers",
+   "description": "Charge tethers: jag.amplitude",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "charge-tethers-jag",
+     "parameter": "amplitude"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "light-cone-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "light-cone-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "light-cone-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "light-cone-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "light-cone-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "light-cone-sfx-3": {
+      "x": 1300,
+      "y": 380
+     },
+     "light-cone-sfx-3-fade": {
+      "x": 0,
+      "y": 550
+     },
+     "light-cone": {
+      "x": -300,
+      "y": 710
+     },
+     "charge-tethers-sfx-1": {
+      "x": 0,
+      "y": 930
+     },
+     "charge-tethers-sfx-1-fade": {
+      "x": 260,
+      "y": 930
+     },
+     "charge-tethers-sfx-2": {
+      "x": 520,
+      "y": 930
+     },
+     "charge-tethers-sfx-2-fade": {
+      "x": 780,
+      "y": 930
+     },
+     "charge-tethers": {
+      "x": -300,
+      "y": 1090
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-light-cone": {
+    "nodes": {
+     "light-cone-charge": {
+      "x": 0,
+      "y": 0
+     },
+     "light-cone-pulse": {
+      "x": 260,
+      "y": 0
+     },
+     "light-cone-gather": {
+      "x": 520,
+      "y": 0
+     },
+     "light-cone-gatherip": {
+      "x": 780,
+      "y": 0
+     },
+     "light-cone-gatherpull": {
+      "x": 1040,
+      "y": 0
+     },
+     "light-cone-motemat": {
+      "x": 1300,
+      "y": 0
+     },
+     "light-cone-gatherbb": {
+      "x": 0,
+      "y": 170
+     },
+     "light-cone-chargemat": {
+      "x": 260,
+      "y": 170
+     },
+     "light-cone-chargecore": {
+      "x": 520,
+      "y": 170
+     },
+     "light-cone-coremat": {
+      "x": 780,
+      "y": 170
+     },
+     "light-cone-core": {
+      "x": 1040,
+      "y": 170
+     },
+     "light-cone-halomat": {
+      "x": 1300,
+      "y": 170
+     },
+     "light-cone-halo": {
+      "x": 0,
+      "y": 340
+     },
+     "light-cone-rays": {
+      "x": 260,
+      "y": 340
+     },
+     "light-cone-raywin": {
+      "x": 520,
+      "y": 340
+     },
+     "light-cone-rayclock": {
+      "x": 780,
+      "y": 340
+     },
+     "light-cone-rayshoot": {
+      "x": 1040,
+      "y": 340
+     },
+     "light-cone-rayreveal": {
+      "x": 1300,
+      "y": 340
+     },
+     "light-cone-raydim": {
+      "x": 0,
+      "y": 510
+     },
+     "light-cone-rayfade": {
+      "x": 260,
+      "y": 510
+     },
+     "light-cone-raymat": {
+      "x": 520,
+      "y": 510
+     },
+     "light-cone-raysrib": {
+      "x": 780,
+      "y": 510
+     },
+     "light-cone-ringwin": {
+      "x": 1040,
+      "y": 510
+     },
+     "light-cone-ringclock": {
+      "x": 1300,
+      "y": 510
+     },
+     "light-cone-ringsize": {
+      "x": 0,
+      "y": 680
+     },
+     "light-cone-ringdim": {
+      "x": 260,
+      "y": 680
+     },
+     "light-cone-ringfade": {
+      "x": 520,
+      "y": 680
+     },
+     "light-cone-ringmat": {
+      "x": 780,
+      "y": 680
+     },
+     "light-cone-floor": {
+      "x": 1040,
+      "y": 680
+     },
+     "light-cone-haloring": {
+      "x": 1300,
+      "y": 680
+     },
+     "light-cone-haloringrib": {
+      "x": 0,
+      "y": 850
+     },
+     "light-cone-groundring": {
+      "x": 260,
+      "y": 850
+     },
+     "light-cone-groundringrib": {
+      "x": 520,
+      "y": 850
+     },
+     "light-cone-motes": {
+      "x": 780,
+      "y": 850
+     },
+     "light-cone-moteip": {
+      "x": 1040,
+      "y": 850
+     },
+     "light-cone-motedrag": {
+      "x": 1300,
+      "y": 850
+     },
+     "light-cone-motebb": {
+      "x": 0,
+      "y": 1020
+     },
+     "light-cone-lightwin": {
+      "x": 260,
+      "y": 1020
+     },
+     "light-cone-lamp": {
+      "x": 520,
+      "y": 1020
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-charge-tethers": {
+    "nodes": {
+     "charge-tethers-a": {
+      "x": 0,
+      "y": 0
+     },
+     "charge-tethers-go": {
+      "x": 260,
+      "y": 0
+     },
+     "charge-tethers-motes": {
+      "x": 520,
+      "y": 0
+     },
+     "charge-tethers-ip": {
+      "x": 780,
+      "y": 0
+     },
+     "charge-tethers-pull": {
+      "x": 1040,
+      "y": 0
+     },
+     "charge-tethers-motemat": {
+      "x": 1300,
+      "y": 0
+     },
+     "charge-tethers-bb": {
+      "x": 0,
+      "y": 170
+     },
+     "charge-tethers-tethers": {
+      "x": 260,
+      "y": 170
+     },
+     "charge-tethers-jag": {
+      "x": 520,
+      "y": 170
+     },
+     "charge-tethers-arcmat": {
+      "x": 780,
+      "y": 170
+     },
+     "charge-tethers-rib": {
+      "x": 1040,
+      "y": 170
+     },
+     "charge-tethers-glow": {
+      "x": 1300,
+      "y": 170
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

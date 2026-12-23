@@ -48,7 +48,7 @@ async function startMatch(make, a, b) {
   menus.hide(); hud.begin(app.match.state, app.match.side); showFight(true); hud.banner(RULES.roundsToWin < 2 ? 'Ready' : 'Round 1', `${FIGHTERS[a].name} against ${FIGHTERS[b].name}`, 1900); sound.play('gong'); input.enabled = true; input.read(); input.lookAt(toFoe(), true); input.lock(); document.activeElement?.blur();
   for (const m of early.splice(0)) app.match.receive?.(m);
 }
-function botMatch() { const b = app.foe || ORDER.filter(id => id !== app.pick)[Math.floor(Math.random() * 4)]; app.lastFoe = b; startMatch(() => new BotMatch({ a: app.pick, b, level: app.level, seed: (Math.random() * 1e6) | 0, onEvents }), app.pick, b); }
+function botMatch() { const b = app.foe || ORDER.filter(id => id !== app.pick)[Math.floor(Math.random() * (ORDER.length - 1))]; app.lastFoe = b; startMatch(() => new BotMatch({ a: app.pick, b, level: app.level, seed: (Math.random() * 1e6) | 0, onEvents }), app.pick, b); }
 
 function onEvents(events) {
   const m = app.match; if (!m) return;

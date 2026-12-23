@@ -2,7 +2,7 @@
 Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test tests/rollback.test.mjs` · dev server: `lanternfall` in `.claude/launch.json` (port 5190) · build: `pnpm run build`
 
 - [x] Rules: hits, guard, parry, dodge, combos, rounds, timer · [RAN] sim tests · 2026-12-23
-- [x] Balance: every fighter wins 39 to 56% in 240 hardest-level bot matches · [RAN] sim tests · 2026-12-23
+- [x] Balance: all 15 fighters win 41 to 62% of hardest-level bot matches (limits 25 to 75%) · [RAN] sim tests · 2026-12-23
 - [x] Tamsin's Flame and Corvin's Tick and Dead Beat · [RAN] sim tests · 2026-12-23
 - [x] All 5 fighters show on screen, every move plays with its VFX Studio effect · [SAW] move sheets · 2026-12-23
 - [x] Bot match with real key presses · [SAW] · 2026-12-23
@@ -37,4 +37,17 @@ Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test test
 - [x] Room list stays steady: a listed room showed for 24 of 24 seconds and nobody was dropped by the room server · [RAN] · 2026-12-23
 - [x] Find an opponent across two networks that can't see each other: 3 of 3, 12-14 s · [RAN] through the relay · 2026-12-23
 - [x] PC keeps the old mouse camera, also on computers with a touch screen; phone camera glides (largest step 0.2 m per frame, was 15 m) · [RAN] measured · 2026-12-23
-- [ ] Several online fights through the relay at the same time · failed once when two tests ran together · 2026-12-23
+- [x] Several online fights through the relay at the same time: two pairs at once joined 16 of 16 · [RAN] · 2026-12-23 (the earlier failure was one test joining the other's open room)
+- [x] Orla Penn (gravity): Slow Star, The Well, Weightless, Fallen Moon · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Joss Arden (force aura): Force Palm, Bulwark sends shots back, Closing Step, Unbound · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Eira Holt (ice): Icicle Fan, Black Ice, Ice Block, Long Winter; the fourth chill freezes · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Wren Talloway (archer): Skewer, Spread, Snare Step, arrow rain; arrows hit harder from afar · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Ovidia Crane (archmage): Seeker, Elsewhere, Rune Cage, Five Workings; every third ability is doubled · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Marlo Finch (water): Breaker, Geyser, Riptide, Spring Tide; soaked foes take more · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Sable Rourke (blood greatsword): pays health, hits harder when hurt, drains with Open Vein · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Lettie Marsh (tinker): sentries, spring mines, Rocket Boots, ten homing rockets · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Silas Quill (assassin): Glass Knife, Smoke Double, Trade Places, Hundred Cuts; more damage from behind · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Amiel Thorne (light): Dawn Spear, Hallowed Ground heals, Shield First, Daybreak; survives the first knockout · [SAW] every move on the real stage (`gallery.html?skills=<id>`) + [RAN] tests/mechanics.test.mjs · 2026-12-23
+- [x] Ten new fighters online: five fights between two browsers on one PC, both sides identical, plus a bad-network test per pair · [RAN] · 2026-12-23
+- [x] Select screen with 15 fighters on PC, phone upright and sideways · [SAW] · 2026-12-23
+- [ ] The ten new fighters against a real person: feel, fairness · untested

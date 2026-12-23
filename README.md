@@ -1,6 +1,6 @@
 # Lanternfall
 
-A 3D 1v1 arena duel in the browser, for PC and phones. Five fighters, a computer opponent, and online rooms joined with a five-letter code.
+A 3D 1v1 arena duel in the browser, for PC and phones. Fifteen fighters, a computer opponent, and online rooms joined with a five-letter code.
 
 ```
 pnpm install

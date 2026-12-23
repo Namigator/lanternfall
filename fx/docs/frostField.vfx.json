@@ -1,0 +1,3063 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-frostField",
+ "name": "Lanternfall: frostField",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    -1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 192,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "ice-fan-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "ice-fan-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "ice-fan-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-1",
+      "offsetTicks": 0,
+      "durationTicks": 40,
+      "gain": 0.6,
+      "pitchRatio": 1.1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "ice-fan-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.3866666666666666,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "ice-fan-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "magic-whoosh-1",
+      "offsetTicks": 0,
+      "durationTicks": 90,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "ice-fan-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.22,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "ice-fan-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "ice-2",
+      "offsetTicks": 0,
+      "durationTicks": 40,
+      "gain": 0.6,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "ice-fan-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "glass-break-2",
+      "offsetTicks": 2,
+      "durationTicks": 25,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "ice-fan-sfx-5",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: sfx-5",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-sfx-5",
+     "params": {
+      "source": "sample",
+      "sound": "glass-break-4",
+      "offsetTicks": 0,
+      "durationTicks": 40,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "ice-fan",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Ice: low fan",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan",
+     "params": {
+      "graphId": "graph-ice-fan"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "ice-fan-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "ice-fan-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "ice-fan-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "ice-fan-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "ice-fan-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "ice-fan-e-sfx-3-sfx-mix",
+     "source": {
+      "nodeId": "ice-fan-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "ice-fan-e-sfx-4-sfx-mix",
+     "source": {
+      "nodeId": "ice-fan-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "ice-fan-e-sfx-5-sfx-mix",
+     "source": {
+      "nodeId": "ice-fan-sfx-5",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 4
+    },
+    {
+     "id": "ice-fan-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "ice-fan-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "ice-fan-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-group-visual",
+     "source": {
+      "nodeId": "ice-fan",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-group-charge-start",
+     "source": {
+      "nodeId": "ice-fan",
+      "port": "charge-start"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-group-erupt-start",
+     "source": {
+      "nodeId": "ice-fan",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-group-erupt-start-2",
+     "source": {
+      "nodeId": "ice-fan",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-group-erupt-start-3",
+     "source": {
+      "nodeId": "ice-fan",
+      "port": "erupt-start"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-group-fracture-start",
+     "source": {
+      "nodeId": "ice-fan",
+      "port": "fracture-start"
+     },
+     "target": {
+      "nodeId": "ice-fan-sfx-5",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-ice-fan",
+   "inputs": [
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "charge-start",
+     "label": "Charge-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "erupt-start",
+     "label": "Erupt-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "fracture-start",
+     "label": "Fracture-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "ice-fan-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "source",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "ice-fan-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "ice-fan-charge",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: charge",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-charge",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 24,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "ice-fan-erupt",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: erupt",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-erupt",
+     "params": {
+      "startTicks": 24,
+      "durationTicks": 66,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "ice-fan-fracture",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: fracture",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-fracture",
+     "params": {
+      "startTicks": 90,
+      "durationTicks": 60,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "ice-fan-chest",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: chest",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-chest",
+     "params": {
+      "offset": [
+       0,
+       0.4,
+       0
+      ]
+     }
+    },
+    {
+     "id": "ice-fan-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: motes",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.5,
+      "burst": 20,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0.1,
+      "lifetimeMin": 0.4,
+      "lifetimeMax": 0.4
+     }
+    },
+    {
+     "id": "ice-fan-moteip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: moteip",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-moteip",
+     "params": {
+      "sizeMin": 0.04,
+      "sizeMax": 0.07
+     }
+    },
+    {
+     "id": "ice-fan-motepull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: motepull",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-motepull",
+     "params": {
+      "acceleration": 20,
+      "softRadius": 0.15,
+      "killRadius": 0.06
+     }
+    },
+    {
+     "id": "ice-fan-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-motemat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "soft-glow",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#BFEAFF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "recolorFrom": {
+       "srgb": "#BFEAFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#BFEAFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "ice-fan-motebb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: motebb",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-motebb",
+     "params": {}
+    },
+    {
+     "id": "ice-fan-icemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: icemat",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-icemat",
+     "params": {
+      "blend": "normal",
+      "tint": {
+       "srgb": "#4E94BE",
+       "alpha": 1
+      },
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "emission": 0,
+      "opacity": 0.88,
+      "reflection": 0.6,
+      "surfaceDetail": 0.3,
+      "detailScale": 3,
+      "colorVariation": 0.45,
+      "rim": 0.25,
+      "rimColor": {
+       "srgb": "#CFF4FF",
+       "alpha": 1
+      },
+      "rimPower": 3,
+      "recolorFrom": {
+       "srgb": "#4E94BE",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#4E94BE",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "ice-fan-shardsa",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardsa",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardsa",
+     "params": {
+      "shape": "disc",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "radius": 1.4,
+      "burst": 8,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "lifetimeMin": 1.1,
+      "lifetimeMax": 1.1
+     }
+    },
+    {
+     "id": "ice-fan-shardsaip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardsaip",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardsaip",
+     "params": {
+      "sizeMin": 0.2,
+      "sizeMax": 0.45
+     }
+    },
+    {
+     "id": "ice-fan-shardsamesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardsamesh",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardsamesh",
+     "params": {
+      "mesh": "crystal",
+      "orientation": "upright",
+      "pivot": "base",
+      "tilt": 0.95,
+      "scaleY": 1.8,
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.24242424242424243,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "ice-fan-shardsb",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardsb",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardsb",
+     "params": {
+      "shape": "disc",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "radius": 1.4,
+      "burst": 7,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "lifetimeMin": 1.1,
+      "lifetimeMax": 1.1
+     }
+    },
+    {
+     "id": "ice-fan-shardsbip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardsbip",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardsbip",
+     "params": {
+      "sizeMin": 0.2,
+      "sizeMax": 0.45
+     }
+    },
+    {
+     "id": "ice-fan-shardsbmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardsbmesh",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardsbmesh",
+     "params": {
+      "mesh": "crystal-b",
+      "orientation": "upright",
+      "pivot": "base",
+      "tilt": 0.95,
+      "scaleY": 1.44,
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.24242424242424243,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "ice-fan-shardsc",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardsc",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardsc",
+     "params": {
+      "shape": "disc",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "radius": 1.4,
+      "burst": 7,
+      "rate": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "lifetimeMin": 1.1,
+      "lifetimeMax": 1.1
+     }
+    },
+    {
+     "id": "ice-fan-shardscip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardscip",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardscip",
+     "params": {
+      "sizeMin": 0.2,
+      "sizeMax": 0.45
+     }
+    },
+    {
+     "id": "ice-fan-shardscmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: shardscmesh",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-shardscmesh",
+     "params": {
+      "mesh": "shard",
+      "orientation": "upright",
+      "pivot": "base",
+      "tilt": 0.95,
+      "scaleY": 1.08,
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.24242424242424243,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "ice-fan-lightwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: lightwin",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-lightwin",
+     "params": {
+      "startTicks": 24,
+      "durationTicks": 96,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "ice-fan-lamp",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: lamp",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-lamp",
+     "params": {
+      "offset": [
+       1.6,
+       3.6,
+       2.6
+      ]
+     }
+    },
+    {
+     "id": "ice-fan-light",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: light",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-light",
+     "params": {
+      "color": {
+       "srgb": "#CFEFFF",
+       "alpha": 1
+      },
+      "intensity": 16,
+      "range": 9,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.1,
+         "y": 1
+        },
+        {
+         "x": 0.7,
+         "y": 0.9
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#CFEFFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#CFEFFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "ice-fan-ringwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: ringwin",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-ringwin",
+     "params": {
+      "startTicks": 24,
+      "durationTicks": 40,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "ice-fan-ringclock",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: ringclock",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-ringclock",
+     "params": {}
+    },
+    {
+     "id": "ice-fan-ring",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: ring",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-ring",
+     "params": {
+      "radius": 1.5,
+      "samples": 96
+     }
+    },
+    {
+     "id": "ice-fan-ringsize",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: ringsize",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-ringsize",
+     "params": {
+      "operation": "max",
+      "b": 0.13,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "ice-fan-ringdim",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: ringdim",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-ringdim",
+     "params": {
+      "operation": "multiply",
+      "b": -0.5,
+      "inputUnit": "normalized",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "ice-fan-ringfade",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: ringfade",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-ringfade",
+     "params": {
+      "operation": "add",
+      "b": 0.5,
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "ice-fan-floor",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: floor",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-floor",
+     "params": {
+      "offset": [
+       0,
+       0.02,
+       0
+      ]
+     }
+    },
+    {
+     "id": "ice-fan-ringmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: ringmat",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-ringmat",
+     "params": {
+      "blend": "normal",
+      "tint": {
+       "srgb": "#DDF4FF",
+       "alpha": 1
+      },
+      "recolorFrom": {
+       "srgb": "#DDF4FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#DDF4FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "ice-fan-ringrib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: ringrib",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-ringrib",
+     "params": {
+      "width": 0.03,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "ice-fan-frags",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: frags",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-frags",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.84,
+      "burst": 30,
+      "rate": 0,
+      "speedMin": 1,
+      "speedMax": 3,
+      "lifetimeMin": 0.75,
+      "lifetimeMax": 1.2
+     }
+    },
+    {
+     "id": "ice-fan-fragip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: fragip",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-fragip",
+     "params": {
+      "sizeMin": 0.05,
+      "sizeMax": 0.12,
+      "angularVelocityMin": -6,
+      "angularVelocityMax": 6
+     }
+    },
+    {
+     "id": "ice-fan-fragg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: fragg",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-fragg",
+     "params": {
+      "acceleration": [
+       0,
+       -9.81,
+       0
+      ]
+     }
+    },
+    {
+     "id": "ice-fan-fragfloor",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: fragfloor",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-fragfloor",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.3,
+      "friction": 0.4,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "ice-fan-fragmesh",
+     "type": "MeshRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: fragmesh",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-fragmesh",
+     "params": {
+      "mesh": "shard",
+      "orientation": "tumble",
+      "lit": true,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.7,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "ice-fan-frost",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: frost",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-frost",
+     "params": {
+      "shape": "sphere",
+      "radius": 0.8,
+      "burst": 24,
+      "rate": 0,
+      "speedMin": 0.3,
+      "speedMax": 0.8,
+      "lifetimeMin": 0.8,
+      "lifetimeMax": 1.4
+     }
+    },
+    {
+     "id": "ice-fan-frostip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: frostip",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-frostip",
+     "params": {
+      "sizeMin": 0.4,
+      "sizeMax": 0.7,
+      "randomFrameStart": true,
+      "rotationMin": 0,
+      "rotationMax": 6.283
+     }
+    },
+    {
+     "id": "ice-fan-frostlift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: frostlift",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-frostlift",
+     "params": {
+      "acceleration": [
+       0,
+       0.5,
+       0
+      ]
+     }
+    },
+    {
+     "id": "ice-fan-frostdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: frostdrag",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-frostdrag",
+     "params": {
+      "coefficient": 1.2
+     }
+    },
+    {
+     "id": "ice-fan-frostmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: frostmat",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-frostmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#DDEFF8",
+       "alpha": 1
+      },
+      "opacity": 1,
+      "groundFade": 0.3,
+      "recolorFrom": {
+       "srgb": "#4E94BE",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#4E94BE",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "ice-fan-frostbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: frostbb",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-frostbb",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.7
+        },
+        {
+         "x": 1,
+         "y": 1.6
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.2,
+         "y": 0.35
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "ice-fan-vapour",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: vapour",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-vapour",
+     "params": {
+      "shape": "disc",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "radius": 1.8199999999999998,
+      "burst": 0,
+      "rate": 26,
+      "speedMin": 0.05,
+      "speedMax": 0.25,
+      "lifetimeMin": 1,
+      "lifetimeMax": 1.6
+     }
+    },
+    {
+     "id": "ice-fan-vapourip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: vapourip",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-vapourip",
+     "params": {
+      "sizeMin": 0.5,
+      "sizeMax": 0.95,
+      "randomFrameStart": true,
+      "rotationMin": 0,
+      "rotationMax": 6.283
+     }
+    },
+    {
+     "id": "ice-fan-vapourlift",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: vapourlift",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-vapourlift",
+     "params": {
+      "acceleration": [
+       0,
+       0.6,
+       0
+      ]
+     }
+    },
+    {
+     "id": "ice-fan-vapourmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: vapourmat",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-vapourmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "smoke-puff",
+      "blend": "normal",
+      "tint": {
+       "srgb": "#DDEFF8",
+       "alpha": 1
+      },
+      "opacity": 1,
+      "groundFade": 0.05,
+      "recolorFrom": {
+       "srgb": "#DDEFF8",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#DDEFF8",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "ice-fan-vapourbase",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: vapourbase",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-vapourbase",
+     "params": {
+      "offset": [
+       0,
+       0.15,
+       0
+      ]
+     }
+    },
+    {
+     "id": "ice-fan-vapourdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: vapourdrag",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-vapourdrag",
+     "params": {
+      "coefficient": 1.5
+     }
+    },
+    {
+     "id": "ice-fan-vapourbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: vapourbb",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-vapourbb",
+     "params": {
+      "flipbookMode": "overLife",
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 1.5
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.3,
+         "y": 0.38
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "ice-fan-glintmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: glintmat",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-glintmat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "spark-streak",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#E8F8FF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "recolorFrom": {
+       "srgb": "#BFEAFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#BFEAFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "ice-fan-glintbb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Ice: low fan: glintbb",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-glintbb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 2,
+      "sizeOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.5
+        },
+        {
+         "x": 1,
+         "y": 0.3
+        }
+       ]
+      },
+      "opacityOverLife": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "ice-fan-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "ice-fan-out-charge-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: charge-start",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-out-charge-start",
+     "params": {
+      "portId": "charge-start"
+     }
+    },
+    {
+     "id": "ice-fan-out-erupt-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: erupt-start",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-out-erupt-start",
+     "params": {
+      "portId": "erupt-start"
+     }
+    },
+    {
+     "id": "ice-fan-out-fracture-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: fracture-start",
+     "enabled": true,
+     "randomStreamId": "rs-ice-fan-out-fracture-start",
+     "params": {
+      "portId": "fracture-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "ice-fan-e-node-target-chest",
+     "source": {
+      "nodeId": "ice-fan-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-chest",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-chest-motes",
+     "source": {
+      "nodeId": "ice-fan-chest",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-charge-motes",
+     "source": {
+      "nodeId": "ice-fan-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-motes",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-motes-moteip",
+     "source": {
+      "nodeId": "ice-fan-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-moteip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-moteip-motepull",
+     "source": {
+      "nodeId": "ice-fan-moteip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-motepull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-chest-motepull",
+     "source": {
+      "nodeId": "ice-fan-chest",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-motepull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-motepull-motebb",
+     "source": {
+      "nodeId": "ice-fan-motepull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-motebb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-motemat-motebb",
+     "source": {
+      "nodeId": "ice-fan-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-motebb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-motebb-out-visual",
+     "source": {
+      "nodeId": "ice-fan-motebb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-node-target-shardsa",
+     "source": {
+      "nodeId": "ice-fan-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsa",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-erupt-shardsa",
+     "source": {
+      "nodeId": "ice-fan-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsa",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardsa-shardsaip",
+     "source": {
+      "nodeId": "ice-fan-shardsa",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsaip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardsaip-shardsamesh",
+     "source": {
+      "nodeId": "ice-fan-shardsaip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsamesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-icemat-shardsamesh",
+     "source": {
+      "nodeId": "ice-fan-icemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsamesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardsamesh-out-visual",
+     "source": {
+      "nodeId": "ice-fan-shardsamesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "ice-fan-e-node-target-shardsb",
+     "source": {
+      "nodeId": "ice-fan-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsb",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-erupt-shardsb",
+     "source": {
+      "nodeId": "ice-fan-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsb",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardsb-shardsbip",
+     "source": {
+      "nodeId": "ice-fan-shardsb",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsbip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardsbip-shardsbmesh",
+     "source": {
+      "nodeId": "ice-fan-shardsbip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsbmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-icemat-shardsbmesh",
+     "source": {
+      "nodeId": "ice-fan-icemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsbmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardsbmesh-out-visual",
+     "source": {
+      "nodeId": "ice-fan-shardsbmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "ice-fan-e-node-target-shardsc",
+     "source": {
+      "nodeId": "ice-fan-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsc",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-erupt-shardsc",
+     "source": {
+      "nodeId": "ice-fan-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardsc",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardsc-shardscip",
+     "source": {
+      "nodeId": "ice-fan-shardsc",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardscip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardscip-shardscmesh",
+     "source": {
+      "nodeId": "ice-fan-shardscip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardscmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-icemat-shardscmesh",
+     "source": {
+      "nodeId": "ice-fan-icemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-shardscmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-shardscmesh-out-visual",
+     "source": {
+      "nodeId": "ice-fan-shardscmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "ice-fan-e-node-target-lamp",
+     "source": {
+      "nodeId": "ice-fan-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-lamp",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-lamp-light",
+     "source": {
+      "nodeId": "ice-fan-lamp",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-light",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-lightwin-light",
+     "source": {
+      "nodeId": "ice-fan-lightwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "ice-fan-light",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-light-out-visual",
+     "source": {
+      "nodeId": "ice-fan-light",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "ice-fan-e-ringwin-ringclock",
+     "source": {
+      "nodeId": "ice-fan-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "ice-fan-ringclock",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ringclock-ringsize",
+     "source": {
+      "nodeId": "ice-fan-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "ice-fan-ringsize",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ringclock-ringdim",
+     "source": {
+      "nodeId": "ice-fan-ringclock",
+      "port": "progress"
+     },
+     "target": {
+      "nodeId": "ice-fan-ringdim",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ringdim-ringfade",
+     "source": {
+      "nodeId": "ice-fan-ringdim",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "ice-fan-ringfade",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-node-target-floor",
+     "source": {
+      "nodeId": "ice-fan-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-floor",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-floor-ring",
+     "source": {
+      "nodeId": "ice-fan-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-ring",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ringsize-ring",
+     "source": {
+      "nodeId": "ice-fan-ringsize",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "ice-fan-ring",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ringfade-ringmat",
+     "source": {
+      "nodeId": "ice-fan-ringfade",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "ice-fan-ringmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ring-ringrib",
+     "source": {
+      "nodeId": "ice-fan-ring",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "ice-fan-ringrib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ringmat-ringrib",
+     "source": {
+      "nodeId": "ice-fan-ringmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-ringrib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ringwin-ringrib",
+     "source": {
+      "nodeId": "ice-fan-ringwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "ice-fan-ringrib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-ringrib-out-visual",
+     "source": {
+      "nodeId": "ice-fan-ringrib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "ice-fan-e-chest-frags",
+     "source": {
+      "nodeId": "ice-fan-chest",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-frags",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-fracture-frags",
+     "source": {
+      "nodeId": "ice-fan-fracture",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-frags",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-frags-fragip",
+     "source": {
+      "nodeId": "ice-fan-frags",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-fragip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-fragip-fragg",
+     "source": {
+      "nodeId": "ice-fan-fragip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-fragg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-fragg-fragfloor",
+     "source": {
+      "nodeId": "ice-fan-fragg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-fragfloor",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-fragfloor-fragmesh",
+     "source": {
+      "nodeId": "ice-fan-fragfloor",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-fragmesh",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-icemat-fragmesh",
+     "source": {
+      "nodeId": "ice-fan-icemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-fragmesh",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-fragmesh-out-visual",
+     "source": {
+      "nodeId": "ice-fan-fragmesh",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "ice-fan-e-chest-frost",
+     "source": {
+      "nodeId": "ice-fan-chest",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-frost",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-fracture-frost",
+     "source": {
+      "nodeId": "ice-fan-fracture",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-frost",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-frost-frostip",
+     "source": {
+      "nodeId": "ice-fan-frost",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-frostip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-frostip-frostlift",
+     "source": {
+      "nodeId": "ice-fan-frostip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-frostlift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-frostlift-frostdrag",
+     "source": {
+      "nodeId": "ice-fan-frostlift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-frostdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-frostdrag-frostbb",
+     "source": {
+      "nodeId": "ice-fan-frostdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-frostbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-frostmat-frostbb",
+     "source": {
+      "nodeId": "ice-fan-frostmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-frostbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-frostbb-out-visual",
+     "source": {
+      "nodeId": "ice-fan-frostbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "ice-fan-e-node-target-vapourbase",
+     "source": {
+      "nodeId": "ice-fan-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-vapourbase",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-vapourbase-vapour",
+     "source": {
+      "nodeId": "ice-fan-vapourbase",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "ice-fan-vapour",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-erupt-vapour",
+     "source": {
+      "nodeId": "ice-fan-erupt",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "ice-fan-vapour",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-vapour-vapourip",
+     "source": {
+      "nodeId": "ice-fan-vapour",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-vapourip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-vapourip-vapourlift",
+     "source": {
+      "nodeId": "ice-fan-vapourip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-vapourlift",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-vapourlift-vapourdrag",
+     "source": {
+      "nodeId": "ice-fan-vapourlift",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-vapourdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-vapourdrag-vapourbb",
+     "source": {
+      "nodeId": "ice-fan-vapourdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-vapourbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-vapourmat-vapourbb",
+     "source": {
+      "nodeId": "ice-fan-vapourmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-vapourbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-vapourbb-out-visual",
+     "source": {
+      "nodeId": "ice-fan-vapourbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 8
+    },
+    {
+     "id": "ice-fan-e-fragfloor-glintbb",
+     "source": {
+      "nodeId": "ice-fan-fragfloor",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "ice-fan-glintbb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-glintmat-glintbb",
+     "source": {
+      "nodeId": "ice-fan-glintmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "ice-fan-glintbb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-glintbb-out-visual",
+     "source": {
+      "nodeId": "ice-fan-glintbb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-visual",
+      "port": "in"
+     },
+     "order": 9
+    },
+    {
+     "id": "ice-fan-e-charge-out-charge-start",
+     "source": {
+      "nodeId": "ice-fan-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-charge-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-erupt-out-erupt-start",
+     "source": {
+      "nodeId": "ice-fan-erupt",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-erupt-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "ice-fan-e-fracture-out-fracture-start",
+     "source": {
+      "nodeId": "ice-fan-fracture",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "ice-fan-out-fracture-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-ice-fan-start-at",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 510,
+   "step": 1,
+   "section": "Ice: low fan",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-charge",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "ice-fan-erupt",
+     "parameter": "startTicks",
+     "offset": 24
+    },
+    {
+     "nodeId": "ice-fan-fracture",
+     "parameter": "startTicks",
+     "offset": 90
+    },
+    {
+     "nodeId": "ice-fan-lightwin",
+     "parameter": "startTicks",
+     "offset": 24
+    },
+    {
+     "nodeId": "ice-fan-ringwin",
+     "parameter": "startTicks",
+     "offset": 24
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-colour-shift",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Ice: low fan",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "ice-fan-icemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "ice-fan-light",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "ice-fan-ringmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "ice-fan-frostmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "ice-fan-vapourmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "ice-fan-glintmat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#4E94BE"
+  },
+  {
+   "id": "ctl-ice-fan-colour-main",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Ice colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#4E94BE",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#4E94BE",
+    "alpha": 1
+   },
+   "section": "Ice: low fan",
+   "description": "Colour of just the ice: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-icemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "ice-fan-frostmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-colour-sparks",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#BFEAFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#BFEAFF",
+    "alpha": 1
+   },
+   "section": "Ice: low fan",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-motemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "ice-fan-glintmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-colour-smoke",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Smoke & dust colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#DDEFF8",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#DDEFF8",
+    "alpha": 1
+   },
+   "section": "Ice: low fan",
+   "description": "Colour of just the smoke & dust: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-vapourmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-colour-flash",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Flash & rings colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#DDF4FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#DDF4FF",
+    "alpha": 1
+   },
+   "section": "Ice: low fan",
+   "description": "Colour of just the flash & rings: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-ringmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-colour-light",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#CFEFFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#CFEFFF",
+    "alpha": 1
+   },
+   "section": "Ice: low fan",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-light",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-count",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Shards per shape",
+   "type": "integer",
+   "unit": "none",
+   "value": 12,
+   "default": 8,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Ice: low fan",
+   "description": "Ice: low fan: shardsa.burst, shardsb.burst, shardsc.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-shardsa",
+     "parameter": "burst"
+    },
+    {
+     "nodeId": "ice-fan-shardsb",
+     "parameter": "burst"
+    },
+    {
+     "nodeId": "ice-fan-shardsc",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-height",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Shard height",
+   "type": "number",
+   "unit": "none",
+   "value": 0.7,
+   "default": 1.8,
+   "min": 0.08333333333333334,
+   "max": 20,
+   "section": "Ice: low fan",
+   "description": "Ice: low fan: shardsamesh.scaleY, shardsbmesh.scaleY ×0.8, shardscmesh.scaleY ×0.6",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-shardsamesh",
+     "parameter": "scaleY"
+    },
+    {
+     "nodeId": "ice-fan-shardsbmesh",
+     "parameter": "scaleY",
+     "scale": 0.8
+    },
+    {
+     "nodeId": "ice-fan-shardscmesh",
+     "parameter": "scaleY",
+     "scale": 0.6
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-spread",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Spread",
+   "type": "number",
+   "unit": "meter",
+   "value": 2.4,
+   "default": 1.4,
+   "min": 0,
+   "max": 20,
+   "section": "Ice: low fan",
+   "description": "Ice: low fan: shardsa.radius, shardsb.radius, shardsc.radius",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-shardsa",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "ice-fan-shardsb",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "ice-fan-shardsc",
+     "parameter": "radius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-frost",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Frost density",
+   "type": "integer",
+   "unit": "none",
+   "value": 34,
+   "default": 24,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Ice: low fan",
+   "description": "Ice: low fan: frost.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-frost",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-ice-fan-edge",
+   "scopeGraphId": "graph-ice-fan",
+   "label": "Edge brightness",
+   "type": "number",
+   "unit": "linearGain",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 20,
+   "section": "Ice: low fan",
+   "description": "Ice: low fan: icemat.emission",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "ice-fan-icemat",
+     "parameter": "emission"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "ice-fan-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "ice-fan-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "ice-fan-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "ice-fan-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "ice-fan-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "ice-fan-sfx-2-fade": {
+      "x": 1300,
+      "y": 380
+     },
+     "ice-fan-sfx-3": {
+      "x": 0,
+      "y": 550
+     },
+     "ice-fan-sfx-4": {
+      "x": 260,
+      "y": 550
+     },
+     "ice-fan-sfx-5": {
+      "x": 520,
+      "y": 550
+     },
+     "ice-fan": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-ice-fan": {
+    "nodes": {
+     "ice-fan-charge": {
+      "x": 0,
+      "y": 0
+     },
+     "ice-fan-erupt": {
+      "x": 260,
+      "y": 0
+     },
+     "ice-fan-fracture": {
+      "x": 520,
+      "y": 0
+     },
+     "ice-fan-chest": {
+      "x": 780,
+      "y": 0
+     },
+     "ice-fan-motes": {
+      "x": 1040,
+      "y": 0
+     },
+     "ice-fan-moteip": {
+      "x": 1300,
+      "y": 0
+     },
+     "ice-fan-motepull": {
+      "x": 0,
+      "y": 170
+     },
+     "ice-fan-motemat": {
+      "x": 260,
+      "y": 170
+     },
+     "ice-fan-motebb": {
+      "x": 520,
+      "y": 170
+     },
+     "ice-fan-icemat": {
+      "x": 780,
+      "y": 170
+     },
+     "ice-fan-shardsa": {
+      "x": 1040,
+      "y": 170
+     },
+     "ice-fan-shardsaip": {
+      "x": 1300,
+      "y": 170
+     },
+     "ice-fan-shardsamesh": {
+      "x": 0,
+      "y": 340
+     },
+     "ice-fan-shardsb": {
+      "x": 260,
+      "y": 340
+     },
+     "ice-fan-shardsbip": {
+      "x": 520,
+      "y": 340
+     },
+     "ice-fan-shardsbmesh": {
+      "x": 780,
+      "y": 340
+     },
+     "ice-fan-shardsc": {
+      "x": 1040,
+      "y": 340
+     },
+     "ice-fan-shardscip": {
+      "x": 1300,
+      "y": 340
+     },
+     "ice-fan-shardscmesh": {
+      "x": 0,
+      "y": 510
+     },
+     "ice-fan-lightwin": {
+      "x": 260,
+      "y": 510
+     },
+     "ice-fan-lamp": {
+      "x": 520,
+      "y": 510
+     },
+     "ice-fan-light": {
+      "x": 780,
+      "y": 510
+     },
+     "ice-fan-ringwin": {
+      "x": 1040,
+      "y": 510
+     },
+     "ice-fan-ringclock": {
+      "x": 1300,
+      "y": 510
+     },
+     "ice-fan-ring": {
+      "x": 0,
+      "y": 680
+     },
+     "ice-fan-ringsize": {
+      "x": 260,
+      "y": 680
+     },
+     "ice-fan-ringdim": {
+      "x": 520,
+      "y": 680
+     },
+     "ice-fan-ringfade": {
+      "x": 780,
+      "y": 680
+     },
+     "ice-fan-floor": {
+      "x": 1040,
+      "y": 680
+     },
+     "ice-fan-ringmat": {
+      "x": 1300,
+      "y": 680
+     },
+     "ice-fan-ringrib": {
+      "x": 0,
+      "y": 850
+     },
+     "ice-fan-frags": {
+      "x": 260,
+      "y": 850
+     },
+     "ice-fan-fragip": {
+      "x": 520,
+      "y": 850
+     },
+     "ice-fan-fragg": {
+      "x": 780,
+      "y": 850
+     },
+     "ice-fan-fragfloor": {
+      "x": 1040,
+      "y": 850
+     },
+     "ice-fan-fragmesh": {
+      "x": 1300,
+      "y": 850
+     },
+     "ice-fan-frost": {
+      "x": 0,
+      "y": 1020
+     },
+     "ice-fan-frostip": {
+      "x": 260,
+      "y": 1020
+     },
+     "ice-fan-frostlift": {
+      "x": 520,
+      "y": 1020
+     },
+     "ice-fan-frostdrag": {
+      "x": 780,
+      "y": 1020
+     },
+     "ice-fan-frostmat": {
+      "x": 1040,
+      "y": 1020
+     },
+     "ice-fan-frostbb": {
+      "x": 1300,
+      "y": 1020
+     },
+     "ice-fan-vapour": {
+      "x": 0,
+      "y": 1190
+     },
+     "ice-fan-vapourip": {
+      "x": 260,
+      "y": 1190
+     },
+     "ice-fan-vapourlift": {
+      "x": 520,
+      "y": 1190
+     },
+     "ice-fan-vapourmat": {
+      "x": 780,
+      "y": 1190
+     },
+     "ice-fan-vapourbase": {
+      "x": 1040,
+      "y": 1190
+     },
+     "ice-fan-vapourdrag": {
+      "x": 1300,
+      "y": 1190
+     },
+     "ice-fan-vapourbb": {
+      "x": 0,
+      "y": 1360
+     },
+     "ice-fan-glintmat": {
+      "x": 260,
+      "y": 1360
+     },
+     "ice-fan-glintbb": {
+      "x": 520,
+      "y": 1360
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

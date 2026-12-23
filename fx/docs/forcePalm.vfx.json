@@ -1,0 +1,5448 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-forcePalm",
+ "name": "Lanternfall: forcePalm",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    4.6,
+    1.1,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 170,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "force-lance-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "force-lance-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "force-lance-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "magic-charge-1",
+      "offsetTicks": 0,
+      "durationTicks": 40,
+      "gain": 0.7,
+      "pitchRatio": 1.1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "force-lance-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-1-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.3866666666666666,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "force-lance-sfx-2",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-2",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-2",
+     "params": {
+      "source": "sample",
+      "sound": "magic-whoosh-3",
+      "offsetTicks": 0,
+      "durationTicks": 40,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "force-lance-sfx-2-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-2-fade",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-2-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0.3866666666666666,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "force-lance-sfx-3",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-3",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-3",
+     "params": {
+      "source": "sample",
+      "sound": "blade-2",
+      "offsetTicks": 0,
+      "durationTicks": 12,
+      "gain": 0.5,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "force-lance-sfx-3-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-3-fade",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-3-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 0,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "force-lance-sfx-4",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-4",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-4",
+     "params": {
+      "source": "sample",
+      "sound": "boom-7",
+      "offsetTicks": 0,
+      "durationTicks": 50,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "force-lance-sfx-5",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-5",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-5",
+     "params": {
+      "source": "sample",
+      "sound": "magic-womp-2",
+      "offsetTicks": 0,
+      "durationTicks": 110,
+      "gain": 0.8,
+      "pitchRatio": 1,
+      "sampleLoop": false
+     }
+    },
+    {
+     "id": "force-lance-sfx-5-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Force Lance: sfx-5-fade",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sfx-5-fade",
+     "params": {
+      "attack": 0.005,
+      "hold": 1.5533333333333332,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "force-lance",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Force Lance",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance",
+     "params": {
+      "graphId": "graph-force-lance"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "force-lance-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "force-lance-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "force-lance-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sfx-2-sfx-2-fade",
+     "source": {
+      "nodeId": "force-lance-sfx-2",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-2-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sfx-2-fade-sfx-mix",
+     "source": {
+      "nodeId": "force-lance-sfx-2-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 1
+    },
+    {
+     "id": "force-lance-e-sfx-3-sfx-3-fade",
+     "source": {
+      "nodeId": "force-lance-sfx-3",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-3-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sfx-3-fade-sfx-mix",
+     "source": {
+      "nodeId": "force-lance-sfx-3-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 2
+    },
+    {
+     "id": "force-lance-e-sfx-4-sfx-mix",
+     "source": {
+      "nodeId": "force-lance-sfx-4",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 3
+    },
+    {
+     "id": "force-lance-e-sfx-5-sfx-5-fade",
+     "source": {
+      "nodeId": "force-lance-sfx-5",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-5-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sfx-5-fade-sfx-mix",
+     "source": {
+      "nodeId": "force-lance-sfx-5-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 4
+    },
+    {
+     "id": "force-lance-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "force-lance-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "force-lance-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-group-visual",
+     "source": {
+      "nodeId": "force-lance",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-group-presentation",
+     "source": {
+      "nodeId": "force-lance",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "presentation"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-group-charge-start",
+     "source": {
+      "nodeId": "force-lance",
+      "port": "charge-start"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-group-flight-start",
+     "source": {
+      "nodeId": "force-lance",
+      "port": "flight-start"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-2",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-group-flight-start-2",
+     "source": {
+      "nodeId": "force-lance",
+      "port": "flight-start"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-3",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-group-impact-start",
+     "source": {
+      "nodeId": "force-lance",
+      "port": "impact-start"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-4",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-group-impact-start-2",
+     "source": {
+      "nodeId": "force-lance",
+      "port": "impact-start"
+     },
+     "target": {
+      "nodeId": "force-lance-sfx-5",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance",
+      "port": "source"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-target-in",
+     "source": {
+      "nodeId": "node-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance",
+      "port": "target"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-force-lance",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    },
+    {
+     "id": "target",
+     "label": "Target",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "presentation",
+     "label": "Presentation",
+     "type": "presentation",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "charge-start",
+     "label": "Charge-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "flight-start",
+     "label": "Flight-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "impact-start",
+     "label": "Impact-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "force-lance-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "force-lance-in-target",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: target",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-in-target",
+     "params": {
+      "portId": "target"
+     }
+    },
+    {
+     "id": "force-lance-floor",
+     "type": "OffsetAnchor",
+     "definitionVersion": 1,
+     "label": "Force Lance: floor",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-floor",
+     "params": {
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "dropToGround": true
+     }
+    },
+    {
+     "id": "force-lance-charge",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Force Lance: charge",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-charge",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 36,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "force-lance-gyro0mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: gyro0mat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-gyro0mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.9,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-gyro0",
+     "type": "RingRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: gyro0",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-gyro0",
+     "params": {
+      "radius": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.04
+        },
+        {
+         "x": 0.8,
+         "y": 0.4
+        },
+        {
+         "x": 0.95,
+         "y": 0.46
+        },
+        {
+         "x": 1,
+         "y": 0.1
+        }
+       ]
+      },
+      "width": 0.026,
+      "orientation": [
+       0.7071068,
+       0,
+       0,
+       0.7071068
+      ],
+      "segments": 64
+     }
+    },
+    {
+     "id": "force-lance-gyro1mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: gyro1mat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-gyro1mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF4FD8",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.9,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-gyro1",
+     "type": "RingRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: gyro1",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-gyro1",
+     "params": {
+      "radius": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.0352
+        },
+        {
+         "x": 0.8,
+         "y": 0.35200000000000004
+        },
+        {
+         "x": 0.95,
+         "y": 0.4048
+        },
+        {
+         "x": 1,
+         "y": 0.08800000000000001
+        }
+       ]
+      },
+      "width": 0.02,
+      "orientation": [
+       0,
+       0,
+       0.7071068,
+       0.7071068
+      ],
+      "segments": 64
+     }
+    },
+    {
+     "id": "force-lance-gyro2mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: gyro2mat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-gyro2mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#B89CFF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.9,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-gyro2",
+     "type": "RingRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: gyro2",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-gyro2",
+     "params": {
+      "radius": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.0304
+        },
+        {
+         "x": 0.8,
+         "y": 0.30400000000000005
+        },
+        {
+         "x": 0.95,
+         "y": 0.3496
+        },
+        {
+         "x": 1,
+         "y": 0.07600000000000001
+        }
+       ]
+      },
+      "width": 0.016,
+      "orientation": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "segments": 64
+     }
+    },
+    {
+     "id": "force-lance-gyro3mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: gyro3mat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-gyro3mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0.6,
+      "opacity": 0.9,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-gyro3",
+     "type": "RingRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: gyro3",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-gyro3",
+     "params": {
+      "radius": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.0256
+        },
+        {
+         "x": 0.8,
+         "y": 0.256
+        },
+        {
+         "x": 0.95,
+         "y": 0.2944
+        },
+        {
+         "x": 1,
+         "y": 0.064
+        }
+       ]
+      },
+      "width": 0.012,
+      "orientation": [
+       0,
+       0.7071068,
+       0,
+       0.7071068
+      ],
+      "segments": 64
+     }
+    },
+    {
+     "id": "force-lance-motes",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Force Lance: motes",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-motes",
+     "params": {
+      "shape": "sphere",
+      "radius": 1.6,
+      "burst": 0,
+      "rate": 150,
+      "speedMin": 0,
+      "speedMax": 0.3,
+      "lifetimeMin": 0.35,
+      "lifetimeMax": 0.6,
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.3
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-moteip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Force Lance: moteip",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-moteip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.04
+     }
+    },
+    {
+     "id": "force-lance-pull",
+     "type": "Attract",
+     "definitionVersion": 1,
+     "label": "Force Lance: pull",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-pull",
+     "params": {
+      "acceleration": 26,
+      "softRadius": 0.2,
+      "killRadius": 0.12
+     }
+    },
+    {
+     "id": "force-lance-motemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: motemat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-motemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-motetrail",
+     "type": "ParticleTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: motetrail",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-motetrail",
+     "params": {
+      "history": 0.12,
+      "width": 0.014,
+      "endFade": 0.4
+     }
+    },
+    {
+     "id": "force-lance-line",
+     "type": "LinePath",
+     "definitionVersion": 1,
+     "label": "Force Lance: line",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-line",
+     "params": {
+      "samples": 2
+     }
+    },
+    {
+     "id": "force-lance-headwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Force Lance: headwin",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-headwin",
+     "params": {
+      "startTicks": 34,
+      "durationTicks": 27,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "force-lance-head",
+     "type": "PathFollower",
+     "definitionVersion": 1,
+     "label": "Force Lance: head",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-head",
+     "params": {
+      "durationTicks": 26,
+      "easing": "linear"
+     }
+    },
+    {
+     "id": "force-lance-flight",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Force Lance: flight",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-flight",
+     "params": {
+      "startTicks": 34,
+      "durationTicks": 35,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "force-lance-lancehalomat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: lancehalomat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lancehalomat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#3A0E8A",
+       "alpha": 1
+      },
+      "opacity": 0.1,
+      "emission": 0,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-lancehalo",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: lancehalo",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lancehalo",
+     "params": {
+      "history": 0.11666666666666667,
+      "maxPoints": 32,
+      "width": 1.1,
+      "endFade": 0,
+      "widthOverTrail": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.05
+        },
+        {
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "x": 0.62,
+         "y": 0.26
+        },
+        {
+         "x": 0.7,
+         "y": 0.55
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 0.9,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-lanceoutermat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: lanceoutermat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lanceoutermat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "opacity": 0.5,
+      "emission": 0,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-lanceouter",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: lanceouter",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lanceouter",
+     "params": {
+      "history": 0.11666666666666667,
+      "maxPoints": 32,
+      "width": 0.75,
+      "endFade": 0,
+      "widthOverTrail": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.05
+        },
+        {
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "x": 0.62,
+         "y": 0.26
+        },
+        {
+         "x": 0.7,
+         "y": 0.55
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 0.9,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-lanceinnermat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: lanceinnermat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lanceinnermat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF4FD8",
+       "alpha": 1
+      },
+      "opacity": 0.5,
+      "emission": 0,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-lanceinner",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: lanceinner",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lanceinner",
+     "params": {
+      "history": 0.11666666666666667,
+      "maxPoints": 32,
+      "width": 0.36,
+      "endFade": 0,
+      "widthOverTrail": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.05
+        },
+        {
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "x": 0.62,
+         "y": 0.26
+        },
+        {
+         "x": 0.7,
+         "y": 0.55
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 0.9,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-lancecoremat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: lancecoremat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lancecoremat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#F4E8FF",
+       "alpha": 1
+      },
+      "opacity": 0.55,
+      "emission": 0,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-lancecore",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: lancecore",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lancecore",
+     "params": {
+      "history": 0.11666666666666667,
+      "maxPoints": 32,
+      "width": 0.11,
+      "endFade": 0,
+      "widthOverTrail": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.05
+        },
+        {
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "x": 0.62,
+         "y": 0.26
+        },
+        {
+         "x": 0.7,
+         "y": 0.55
+        },
+        {
+         "x": 0.8,
+         "y": 1
+        },
+        {
+         "x": 0.9,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-hx0mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: hx0mat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-hx0mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#D2A8FF",
+       "alpha": 1
+      },
+      "opacity": 0.95,
+      "emission": 0.5,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-hx0line",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: hx0line",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-hx0line",
+     "params": {
+      "history": 0.11666666666666667,
+      "maxPoints": 32,
+      "width": 0.02,
+      "endFade": 0.25,
+      "spiralRadius": 0.17,
+      "spiralTurns": 1.75,
+      "spiralSpin": 18,
+      "spiralPhase": 0,
+      "spiralRadiusOverTrail": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.75
+        },
+        {
+         "x": 0.4,
+         "y": 1
+        },
+        {
+         "x": 0.75,
+         "y": 0.55
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-hx1mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: hx1mat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-hx1mat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#D2A8FF",
+       "alpha": 1
+      },
+      "opacity": 0.95,
+      "emission": 0.5,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-hx1line",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: hx1line",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-hx1line",
+     "params": {
+      "history": 0.11666666666666667,
+      "maxPoints": 32,
+      "width": 0.02,
+      "endFade": 0.25,
+      "spiralRadius": 0.17,
+      "spiralTurns": 1.75,
+      "spiralSpin": 18,
+      "spiralPhase": 3.141592653589793,
+      "spiralRadiusOverTrail": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.75
+        },
+        {
+         "x": 0.4,
+         "y": 1
+        },
+        {
+         "x": 0.75,
+         "y": 0.55
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-wakemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: wakemat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wakemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "opacity": 0.4,
+      "emission": 0.2,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-wake",
+     "type": "MotionTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: wake",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wake",
+     "params": {
+      "history": 0.3,
+      "width": 0.2,
+      "endFade": 0.5,
+      "widthOverTrail": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.7,
+         "y": 0.6
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-shed",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Force Lance: shed",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-shed",
+     "params": {
+      "shape": "cone",
+      "coneAngle": 0.35,
+      "radius": 0.05,
+      "rate": 260,
+      "burst": 0,
+      "speedMin": 2,
+      "speedMax": 6,
+      "lifetimeMin": 0.15,
+      "lifetimeMax": 0.35,
+      "axisMode": "motionBackward",
+      "rateOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0.15,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-shedip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Force Lance: shedip",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-shedip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.03
+     }
+    },
+    {
+     "id": "force-lance-sheddrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Force Lance: sheddrag",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sheddrag",
+     "params": {
+      "coefficient": 3
+     }
+    },
+    {
+     "id": "force-lance-shedmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: shedmat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-shedmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#E8B8FF",
+       "alpha": 1
+      },
+      "emission": 0.8,
+      "recolorFrom": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-shedtrail",
+     "type": "ParticleTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: shedtrail",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-shedtrail",
+     "params": {
+      "history": 0.06,
+      "width": 0.012,
+      "endFade": 0.4
+     }
+    },
+    {
+     "id": "force-lance-impact",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Force Lance: impact",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-impact",
+     "params": {
+      "startTicks": 60,
+      "durationTicks": 90,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "force-lance-wave0",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave0",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave0",
+     "params": {
+      "radius": 2.2,
+      "samples": 96
+     }
+    },
+    {
+     "id": "force-lance-wave0r",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave0r",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave0r",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 1,
+         "y": 0.02
+        },
+        {
+         "x": 1.35,
+         "y": 0.6
+        },
+        {
+         "x": 2.1,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave0a",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave0a",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave0a",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0.999,
+         "y": 0
+        },
+        {
+         "x": 1,
+         "y": 0.85
+        },
+        {
+         "x": 1.4,
+         "y": 0.3
+        },
+        {
+         "x": 2.1,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave0ribmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave0ribmat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave0ribmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF4FD8",
+       "alpha": 1
+      },
+      "emission": 0.3,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave0rib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave0rib",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave0rib",
+     "params": {
+      "width": 0.06,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "force-lance-wave1",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave1",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave1",
+     "params": {
+      "radius": 1.6,
+      "samples": 96
+     }
+    },
+    {
+     "id": "force-lance-wave1r",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave1r",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave1r",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 1.1,
+         "y": 0.02
+        },
+        {
+         "x": 1.4500000000000002,
+         "y": 0.6
+        },
+        {
+         "x": 2.2,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave1a",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave1a",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave1a",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 1.0990000000000002,
+         "y": 0
+        },
+        {
+         "x": 1.1,
+         "y": 0.85
+        },
+        {
+         "x": 1.5,
+         "y": 0.3
+        },
+        {
+         "x": 2.2,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave1ribmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave1ribmat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave1ribmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#B89CFF",
+       "alpha": 1
+      },
+      "emission": 0.3,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave1rib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave1rib",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave1rib",
+     "params": {
+      "width": 0.035,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "force-lance-wave2",
+     "type": "RingPath",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave2",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave2",
+     "params": {
+      "radius": 2.8,
+      "samples": 96
+     }
+    },
+    {
+     "id": "force-lance-wave2r",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave2r",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave2r",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 1.2,
+         "y": 0.02
+        },
+        {
+         "x": 1.5499999999999998,
+         "y": 0.6
+        },
+        {
+         "x": 2.3,
+         "y": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave2a",
+     "type": "EffectTimeCurve",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave2a",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave2a",
+     "params": {
+      "curve": {
+       "domain": "effectSeconds",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 1.199,
+         "y": 0
+        },
+        {
+         "x": 1.2,
+         "y": 0.85
+        },
+        {
+         "x": 1.6,
+         "y": 0.3
+        },
+        {
+         "x": 2.3,
+         "y": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave2ribmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave2ribmat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave2ribmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0.3,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-wave2rib",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: wave2rib",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-wave2rib",
+     "params": {
+      "width": 0.08,
+      "endFade": 0
+     }
+    },
+    {
+     "id": "force-lance-raywin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Force Lance: raywin",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-raywin",
+     "params": {
+      "startTicks": 60,
+      "durationTicks": 26,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "force-lance-rays",
+     "type": "RadialPath",
+     "definitionVersion": 1,
+     "label": "Force Lance: rays",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rays",
+     "params": {
+      "mode": "cone",
+      "count": 22,
+      "lengthMin": 0.7,
+      "lengthMax": 2.6,
+      "coneAngle": 0.75
+     }
+    },
+    {
+     "id": "force-lance-rayjag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayjag",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayjag",
+     "params": {
+      "amplitude": 0.05,
+      "regenerationHz": 30,
+      "samples": 10
+     }
+    },
+    {
+     "id": "force-lance-rayclk",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayclk",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayclk",
+     "params": {}
+    },
+    {
+     "id": "force-lance-raydec",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: raydec",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-raydec",
+     "params": {
+      "operation": "multiply",
+      "b": -7,
+      "inputUnit": "second",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "force-lance-rayexp",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayexp",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayexp",
+     "params": {
+      "operation": "exp",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "force-lance-rayflk",
+     "type": "Oscillator",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayflk",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayflk",
+     "params": {
+      "waveform": "sine",
+      "frequency": 35,
+      "phase": 0.6,
+      "min": 0.6,
+      "max": 1,
+      "unit": "none"
+     }
+    },
+    {
+     "id": "force-lance-rayenv",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayenv",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayenv",
+     "params": {
+      "operation": "multiply",
+      "inputUnit": "none",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "force-lance-rayglowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayglowmat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayglowmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FF4FD8",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-rayglow",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayglow",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayglow",
+     "params": {
+      "width": 0.09,
+      "endFade": 0.06,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-rayglowlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayglowlvl",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayglowlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.4,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "force-lance-raylinemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: raylinemat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-raylinemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFF6FF",
+       "alpha": 1
+      },
+      "emission": 0.5,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-rayline",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: rayline",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-rayline",
+     "params": {
+      "width": 0.022,
+      "endFade": 0.06,
+      "widthOverPath": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0.1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "force-lance-raylinelvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: raylinelvl",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-raylinelvl",
+     "params": {
+      "operation": "multiply",
+      "b": 1,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "force-lance-sparks",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Force Lance: sparks",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sparks",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 1.2,
+      "radius": 0.1,
+      "burst": 110,
+      "rate": 0,
+      "speedMin": 2,
+      "speedMax": 8,
+      "lifetimeMin": 0.4,
+      "lifetimeMax": 1.3
+     }
+    },
+    {
+     "id": "force-lance-sparkip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Force Lance: sparkip",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sparkip",
+     "params": {
+      "sizeMin": 0.02,
+      "sizeMax": 0.03
+     }
+    },
+    {
+     "id": "force-lance-sparkg",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Force Lance: sparkg",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sparkg",
+     "params": {
+      "acceleration": [
+       0,
+       -9,
+       0
+      ]
+     }
+    },
+    {
+     "id": "force-lance-sparkdrag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Force Lance: sparkdrag",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sparkdrag",
+     "params": {
+      "coefficient": 0.8
+     }
+    },
+    {
+     "id": "force-lance-sparkfloor",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Force Lance: sparkfloor",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sparkfloor",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.35,
+      "friction": 0.4
+     }
+    },
+    {
+     "id": "force-lance-sparkmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: sparkmat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sparkmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#FFB8F0",
+       "alpha": 1
+      },
+      "emission": 1,
+      "recolorFrom": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#D8A8FF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-sparktrail",
+     "type": "ParticleTrail",
+     "definitionVersion": 1,
+     "label": "Force Lance: sparktrail",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-sparktrail",
+     "params": {
+      "history": 0.09,
+      "width": 0.016,
+      "endFade": 0.35
+     }
+    },
+    {
+     "id": "force-lance-handwin",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Force Lance: handwin",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-handwin",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 40,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "force-lance-handlight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Force Lance: handlight",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-handlight",
+     "params": {
+      "color": {
+       "srgb": "#B070FF",
+       "alpha": 1
+      },
+      "intensity": 20,
+      "range": 4.5,
+      "flicker": 0.25,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 0.06
+        },
+        {
+         "x": 0.82,
+         "y": 0.6
+        },
+        {
+         "x": 0.86,
+         "y": 1
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-lancelight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Force Lance: lancelight",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-lancelight",
+     "params": {
+      "color": {
+       "srgb": "#D060FF",
+       "alpha": 1
+      },
+      "intensity": 14,
+      "range": 4,
+      "flicker": 0.15,
+      "recolorFrom": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-hitlight",
+     "type": "PointLight",
+     "definitionVersion": 1,
+     "label": "Force Lance: hitlight",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-hitlight",
+     "params": {
+      "color": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      },
+      "intensity": 70,
+      "range": 7,
+      "flicker": 0.2,
+      "intensityOverWindow": {
+       "domain": "normalized",
+       "interpolation": "linear",
+       "keys": [
+        {
+         "x": 0,
+         "y": 1
+        },
+        {
+         "x": 0.08,
+         "y": 0.6
+        },
+        {
+         "x": 0.3,
+         "y": 0.18
+        },
+        {
+         "x": 1,
+         "y": 0
+        }
+       ]
+      },
+      "recolorFrom": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#FF5CE0",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-flash",
+     "type": "ScreenFlash",
+     "definitionVersion": 1,
+     "label": "Force Lance: flash",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-flash",
+     "params": {
+      "color": {
+       "srgb": "#F2D8FF",
+       "alpha": 1
+      },
+      "alpha": 0.15,
+      "durationTicks": 5
+     }
+    },
+    {
+     "id": "force-lance-shake",
+     "type": "CameraImpulse",
+     "definitionVersion": 1,
+     "label": "Force Lance: shake",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-shake",
+     "params": {
+      "durationTicks": 10,
+      "translation": 0.05,
+      "rotation": 0.01
+     }
+    },
+    {
+     "id": "force-lance-residue",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Force Lance: residue",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-residue",
+     "params": {
+      "startTicks": 70,
+      "durationTicks": 100,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "force-lance-arcs",
+     "type": "RadialPath",
+     "definitionVersion": 1,
+     "label": "Force Lance: arcs",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-arcs",
+     "params": {
+      "mode": "sphere",
+      "count": 7,
+      "lengthMin": 0.25,
+      "lengthMax": 0.85
+     }
+    },
+    {
+     "id": "force-lance-arcjag",
+     "type": "JaggedPath",
+     "definitionVersion": 1,
+     "label": "Force Lance: arcjag",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-arcjag",
+     "params": {
+      "amplitude": 0.08,
+      "regenerationHz": 18,
+      "samples": 8
+     }
+    },
+    {
+     "id": "force-lance-resclk",
+     "type": "Time",
+     "definitionVersion": 1,
+     "label": "Force Lance: resclk",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-resclk",
+     "params": {}
+    },
+    {
+     "id": "force-lance-resdec",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: resdec",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-resdec",
+     "params": {
+      "operation": "multiply",
+      "b": -1.6,
+      "inputUnit": "second",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "force-lance-resexp",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: resexp",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-resexp",
+     "params": {
+      "operation": "exp",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "force-lance-resflk",
+     "type": "Oscillator",
+     "definitionVersion": 1,
+     "label": "Force Lance: resflk",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-resflk",
+     "params": {
+      "waveform": "sine",
+      "frequency": 11,
+      "phase": 0.6,
+      "min": 0.15,
+      "max": 1,
+      "unit": "none"
+     }
+    },
+    {
+     "id": "force-lance-resenv",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: resenv",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-resenv",
+     "params": {
+      "operation": "multiply",
+      "inputUnit": "none",
+      "unit": "none"
+     }
+    },
+    {
+     "id": "force-lance-arcglowmat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: arcglowmat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-arcglowmat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "emission": 0,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-arcglow",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: arcglow",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-arcglow",
+     "params": {
+      "width": 0.06,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "force-lance-arcglowlvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: arcglowlvl",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-arcglowlvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.4,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "force-lance-arclinemat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Force Lance: arclinemat",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-arclinemat",
+     "params": {
+      "template": "RibbonUnlit",
+      "blend": "additive",
+      "tint": {
+       "srgb": "#F0C8FF",
+       "alpha": 1
+      },
+      "emission": 0.4,
+      "opacity": 1,
+      "recolorFrom": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      },
+      "recolorTo": {
+       "srgb": "#8A3CFF",
+       "alpha": 1
+      }
+     }
+    },
+    {
+     "id": "force-lance-arcline",
+     "type": "RibbonRenderer",
+     "definitionVersion": 1,
+     "label": "Force Lance: arcline",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-arcline",
+     "params": {
+      "width": 0.014,
+      "endFade": 0.06
+     }
+    },
+    {
+     "id": "force-lance-arclinelvl",
+     "type": "ScalarMath",
+     "definitionVersion": 1,
+     "label": "Force Lance: arclinelvl",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-arclinelvl",
+     "params": {
+      "operation": "multiply",
+      "b": 0.9,
+      "inputUnit": "none",
+      "unit": "normalized"
+     }
+    },
+    {
+     "id": "force-lance-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "force-lance-out-presentation",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: presentation",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-out-presentation",
+     "params": {
+      "portId": "presentation"
+     }
+    },
+    {
+     "id": "force-lance-out-charge-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: charge-start",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-out-charge-start",
+     "params": {
+      "portId": "charge-start"
+     }
+    },
+    {
+     "id": "force-lance-out-flight-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: flight-start",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-out-flight-start",
+     "params": {
+      "portId": "flight-start"
+     }
+    },
+    {
+     "id": "force-lance-out-impact-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: impact-start",
+     "enabled": true,
+     "randomStreamId": "rs-force-lance-out-impact-start",
+     "params": {
+      "portId": "impact-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "force-lance-e-node-target-floor",
+     "source": {
+      "nodeId": "force-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-floor",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-node-source-gyro0",
+     "source": {
+      "nodeId": "force-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro0",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-gyro0mat-gyro0",
+     "source": {
+      "nodeId": "force-lance-gyro0mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro0",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-charge-gyro0",
+     "source": {
+      "nodeId": "force-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro0",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-gyro0-out-visual",
+     "source": {
+      "nodeId": "force-lance-gyro0",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-node-source-gyro1",
+     "source": {
+      "nodeId": "force-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro1",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-gyro1mat-gyro1",
+     "source": {
+      "nodeId": "force-lance-gyro1mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro1",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-charge-gyro1",
+     "source": {
+      "nodeId": "force-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro1",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-gyro1-out-visual",
+     "source": {
+      "nodeId": "force-lance-gyro1",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "force-lance-e-node-source-gyro2",
+     "source": {
+      "nodeId": "force-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro2",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-gyro2mat-gyro2",
+     "source": {
+      "nodeId": "force-lance-gyro2mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro2",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-charge-gyro2",
+     "source": {
+      "nodeId": "force-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro2",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-gyro2-out-visual",
+     "source": {
+      "nodeId": "force-lance-gyro2",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 2
+    },
+    {
+     "id": "force-lance-e-node-source-gyro3",
+     "source": {
+      "nodeId": "force-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro3",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-gyro3mat-gyro3",
+     "source": {
+      "nodeId": "force-lance-gyro3mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro3",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-charge-gyro3",
+     "source": {
+      "nodeId": "force-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-gyro3",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-gyro3-out-visual",
+     "source": {
+      "nodeId": "force-lance-gyro3",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 3
+    },
+    {
+     "id": "force-lance-e-node-source-motes",
+     "source": {
+      "nodeId": "force-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-motes",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-charge-motes",
+     "source": {
+      "nodeId": "force-lance-charge",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-motes",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-motes-moteip",
+     "source": {
+      "nodeId": "force-lance-motes",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-moteip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-moteip-pull",
+     "source": {
+      "nodeId": "force-lance-moteip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-pull",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-node-source-pull",
+     "source": {
+      "nodeId": "force-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-pull",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-pull-motetrail",
+     "source": {
+      "nodeId": "force-lance-pull",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-motetrail",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-motemat-motetrail",
+     "source": {
+      "nodeId": "force-lance-motemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-motetrail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-motetrail-out-visual",
+     "source": {
+      "nodeId": "force-lance-motetrail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 4
+    },
+    {
+     "id": "force-lance-e-node-source-line",
+     "source": {
+      "nodeId": "force-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-line",
+      "port": "start"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-node-target-line",
+     "source": {
+      "nodeId": "force-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-line",
+      "port": "end"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-line-head",
+     "source": {
+      "nodeId": "force-lance-line",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-head",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-headwin-head",
+     "source": {
+      "nodeId": "force-lance-headwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-head",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-head-lancehalo",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-lancehalo",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lancehalomat-lancehalo",
+     "source": {
+      "nodeId": "force-lance-lancehalomat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-lancehalo",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flight-lancehalo",
+     "source": {
+      "nodeId": "force-lance-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-lancehalo",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lancehalo-out-visual",
+     "source": {
+      "nodeId": "force-lance-lancehalo",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 5
+    },
+    {
+     "id": "force-lance-e-head-lanceouter",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-lanceouter",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lanceoutermat-lanceouter",
+     "source": {
+      "nodeId": "force-lance-lanceoutermat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-lanceouter",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flight-lanceouter",
+     "source": {
+      "nodeId": "force-lance-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-lanceouter",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lanceouter-out-visual",
+     "source": {
+      "nodeId": "force-lance-lanceouter",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 6
+    },
+    {
+     "id": "force-lance-e-head-lanceinner",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-lanceinner",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lanceinnermat-lanceinner",
+     "source": {
+      "nodeId": "force-lance-lanceinnermat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-lanceinner",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flight-lanceinner",
+     "source": {
+      "nodeId": "force-lance-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-lanceinner",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lanceinner-out-visual",
+     "source": {
+      "nodeId": "force-lance-lanceinner",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 7
+    },
+    {
+     "id": "force-lance-e-head-lancecore",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-lancecore",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lancecoremat-lancecore",
+     "source": {
+      "nodeId": "force-lance-lancecoremat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-lancecore",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flight-lancecore",
+     "source": {
+      "nodeId": "force-lance-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-lancecore",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lancecore-out-visual",
+     "source": {
+      "nodeId": "force-lance-lancecore",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 8
+    },
+    {
+     "id": "force-lance-e-head-hx0line",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-hx0line",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-hx0mat-hx0line",
+     "source": {
+      "nodeId": "force-lance-hx0mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-hx0line",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flight-hx0line",
+     "source": {
+      "nodeId": "force-lance-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-hx0line",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-hx0line-out-visual",
+     "source": {
+      "nodeId": "force-lance-hx0line",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 9
+    },
+    {
+     "id": "force-lance-e-head-hx1line",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-hx1line",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-hx1mat-hx1line",
+     "source": {
+      "nodeId": "force-lance-hx1mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-hx1line",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flight-hx1line",
+     "source": {
+      "nodeId": "force-lance-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-hx1line",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-hx1line-out-visual",
+     "source": {
+      "nodeId": "force-lance-hx1line",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 10
+    },
+    {
+     "id": "force-lance-e-head-wake",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-wake",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wakemat-wake",
+     "source": {
+      "nodeId": "force-lance-wakemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-wake",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flight-wake",
+     "source": {
+      "nodeId": "force-lance-flight",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-wake",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wake-out-visual",
+     "source": {
+      "nodeId": "force-lance-wake",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 11
+    },
+    {
+     "id": "force-lance-e-head-shed",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-shed",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-headwin-shed",
+     "source": {
+      "nodeId": "force-lance-headwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-shed",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-shed-shedip",
+     "source": {
+      "nodeId": "force-lance-shed",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-shedip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-shedip-sheddrag",
+     "source": {
+      "nodeId": "force-lance-shedip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-sheddrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sheddrag-shedtrail",
+     "source": {
+      "nodeId": "force-lance-sheddrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-shedtrail",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-shedmat-shedtrail",
+     "source": {
+      "nodeId": "force-lance-shedmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-shedtrail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-shedtrail-out-visual",
+     "source": {
+      "nodeId": "force-lance-shedtrail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 12
+    },
+    {
+     "id": "force-lance-e-floor-wave0",
+     "source": {
+      "nodeId": "force-lance-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-wave0",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave0r-wave0",
+     "source": {
+      "nodeId": "force-lance-wave0r",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-wave0",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave0-wave0rib",
+     "source": {
+      "nodeId": "force-lance-wave0",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-wave0rib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave0ribmat-wave0rib",
+     "source": {
+      "nodeId": "force-lance-wave0ribmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-wave0rib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-impact-wave0rib",
+     "source": {
+      "nodeId": "force-lance-impact",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-wave0rib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave0rib-out-visual",
+     "source": {
+      "nodeId": "force-lance-wave0rib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 13
+    },
+    {
+     "id": "force-lance-e-wave0a-wave0ribmat",
+     "source": {
+      "nodeId": "force-lance-wave0a",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-wave0ribmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-floor-wave1",
+     "source": {
+      "nodeId": "force-lance-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-wave1",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave1r-wave1",
+     "source": {
+      "nodeId": "force-lance-wave1r",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-wave1",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave1-wave1rib",
+     "source": {
+      "nodeId": "force-lance-wave1",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-wave1rib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave1ribmat-wave1rib",
+     "source": {
+      "nodeId": "force-lance-wave1ribmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-wave1rib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-impact-wave1rib",
+     "source": {
+      "nodeId": "force-lance-impact",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-wave1rib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave1rib-out-visual",
+     "source": {
+      "nodeId": "force-lance-wave1rib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 14
+    },
+    {
+     "id": "force-lance-e-wave1a-wave1ribmat",
+     "source": {
+      "nodeId": "force-lance-wave1a",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-wave1ribmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-floor-wave2",
+     "source": {
+      "nodeId": "force-lance-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-wave2",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave2r-wave2",
+     "source": {
+      "nodeId": "force-lance-wave2r",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-wave2",
+      "port": "radiusScale"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave2-wave2rib",
+     "source": {
+      "nodeId": "force-lance-wave2",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-wave2rib",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave2ribmat-wave2rib",
+     "source": {
+      "nodeId": "force-lance-wave2ribmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-wave2rib",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-impact-wave2rib",
+     "source": {
+      "nodeId": "force-lance-impact",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-wave2rib",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-wave2rib-out-visual",
+     "source": {
+      "nodeId": "force-lance-wave2rib",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 15
+    },
+    {
+     "id": "force-lance-e-wave2a-wave2ribmat",
+     "source": {
+      "nodeId": "force-lance-wave2a",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-wave2ribmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-node-target-rays",
+     "source": {
+      "nodeId": "force-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-rays",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rays-rayjag",
+     "source": {
+      "nodeId": "force-lance-rays",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-rayjag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-raywin-rayclk",
+     "source": {
+      "nodeId": "force-lance-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-rayclk",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayclk-raydec",
+     "source": {
+      "nodeId": "force-lance-rayclk",
+      "port": "localSeconds"
+     },
+     "target": {
+      "nodeId": "force-lance-raydec",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-raydec-rayexp",
+     "source": {
+      "nodeId": "force-lance-raydec",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-rayexp",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayexp-rayenv",
+     "source": {
+      "nodeId": "force-lance-rayexp",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-rayenv",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayflk-rayenv",
+     "source": {
+      "nodeId": "force-lance-rayflk",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-rayenv",
+      "port": "b"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayjag-rayglow",
+     "source": {
+      "nodeId": "force-lance-rayjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-rayglow",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayglowmat-rayglow",
+     "source": {
+      "nodeId": "force-lance-rayglowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-rayglow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-raywin-rayglow",
+     "source": {
+      "nodeId": "force-lance-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-rayglow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayglow-out-visual",
+     "source": {
+      "nodeId": "force-lance-rayglow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 16
+    },
+    {
+     "id": "force-lance-e-rayenv-rayglowlvl",
+     "source": {
+      "nodeId": "force-lance-rayenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-rayglowlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayglowlvl-rayglowmat",
+     "source": {
+      "nodeId": "force-lance-rayglowlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-rayglowmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayjag-rayline",
+     "source": {
+      "nodeId": "force-lance-rayjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-rayline",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-raylinemat-rayline",
+     "source": {
+      "nodeId": "force-lance-raylinemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-rayline",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-raywin-rayline",
+     "source": {
+      "nodeId": "force-lance-raywin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-rayline",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-rayline-out-visual",
+     "source": {
+      "nodeId": "force-lance-rayline",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 17
+    },
+    {
+     "id": "force-lance-e-rayenv-raylinelvl",
+     "source": {
+      "nodeId": "force-lance-rayenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-raylinelvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-raylinelvl-raylinemat",
+     "source": {
+      "nodeId": "force-lance-raylinelvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-raylinemat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-node-target-sparks",
+     "source": {
+      "nodeId": "force-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-sparks",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-impact-sparks",
+     "source": {
+      "nodeId": "force-lance-impact",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "force-lance-sparks",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sparks-sparkip",
+     "source": {
+      "nodeId": "force-lance-sparks",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-sparkip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sparkip-sparkg",
+     "source": {
+      "nodeId": "force-lance-sparkip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-sparkg",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sparkg-sparkdrag",
+     "source": {
+      "nodeId": "force-lance-sparkg",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-sparkdrag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sparkdrag-sparkfloor",
+     "source": {
+      "nodeId": "force-lance-sparkdrag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-sparkfloor",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sparkfloor-sparktrail",
+     "source": {
+      "nodeId": "force-lance-sparkfloor",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "force-lance-sparktrail",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sparkmat-sparktrail",
+     "source": {
+      "nodeId": "force-lance-sparkmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-sparktrail",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-sparktrail-out-visual",
+     "source": {
+      "nodeId": "force-lance-sparktrail",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 18
+    },
+    {
+     "id": "force-lance-e-node-source-handlight",
+     "source": {
+      "nodeId": "force-lance-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-handlight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-handwin-handlight",
+     "source": {
+      "nodeId": "force-lance-handwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-handlight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-handlight-out-visual",
+     "source": {
+      "nodeId": "force-lance-handlight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 19
+    },
+    {
+     "id": "force-lance-e-head-lancelight",
+     "source": {
+      "nodeId": "force-lance-head",
+      "port": "anchor"
+     },
+     "target": {
+      "nodeId": "force-lance-lancelight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-headwin-lancelight",
+     "source": {
+      "nodeId": "force-lance-headwin",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-lancelight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-lancelight-out-visual",
+     "source": {
+      "nodeId": "force-lance-lancelight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 20
+    },
+    {
+     "id": "force-lance-e-floor-hitlight",
+     "source": {
+      "nodeId": "force-lance-floor",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-hitlight",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-impact-hitlight",
+     "source": {
+      "nodeId": "force-lance-impact",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-hitlight",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-hitlight-out-visual",
+     "source": {
+      "nodeId": "force-lance-hitlight",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 21
+    },
+    {
+     "id": "force-lance-e-impact-flash",
+     "source": {
+      "nodeId": "force-lance-impact",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "force-lance-flash",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-impact-shake",
+     "source": {
+      "nodeId": "force-lance-impact",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "force-lance-shake",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flash-out-presentation",
+     "source": {
+      "nodeId": "force-lance-flash",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "force-lance-out-presentation",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-shake-out-presentation",
+     "source": {
+      "nodeId": "force-lance-shake",
+      "port": "presentation"
+     },
+     "target": {
+      "nodeId": "force-lance-out-presentation",
+      "port": "in"
+     },
+     "order": 1
+    },
+    {
+     "id": "force-lance-e-node-target-arcs",
+     "source": {
+      "nodeId": "force-lance-in-target",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "force-lance-arcs",
+      "port": "center"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arcs-arcjag",
+     "source": {
+      "nodeId": "force-lance-arcs",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-arcjag",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-residue-resclk",
+     "source": {
+      "nodeId": "force-lance-residue",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-resclk",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-resclk-resdec",
+     "source": {
+      "nodeId": "force-lance-resclk",
+      "port": "localSeconds"
+     },
+     "target": {
+      "nodeId": "force-lance-resdec",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-resdec-resexp",
+     "source": {
+      "nodeId": "force-lance-resdec",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-resexp",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-resexp-resenv",
+     "source": {
+      "nodeId": "force-lance-resexp",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-resenv",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-resflk-resenv",
+     "source": {
+      "nodeId": "force-lance-resflk",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-resenv",
+      "port": "b"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arcjag-arcglow",
+     "source": {
+      "nodeId": "force-lance-arcjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-arcglow",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arcglowmat-arcglow",
+     "source": {
+      "nodeId": "force-lance-arcglowmat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-arcglow",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-residue-arcglow",
+     "source": {
+      "nodeId": "force-lance-residue",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-arcglow",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arcglow-out-visual",
+     "source": {
+      "nodeId": "force-lance-arcglow",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 22
+    },
+    {
+     "id": "force-lance-e-resenv-arcglowlvl",
+     "source": {
+      "nodeId": "force-lance-resenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-arcglowlvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arcglowlvl-arcglowmat",
+     "source": {
+      "nodeId": "force-lance-arcglowlvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-arcglowmat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arcjag-arcline",
+     "source": {
+      "nodeId": "force-lance-arcjag",
+      "port": "paths"
+     },
+     "target": {
+      "nodeId": "force-lance-arcline",
+      "port": "paths"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arclinemat-arcline",
+     "source": {
+      "nodeId": "force-lance-arclinemat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "force-lance-arcline",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-residue-arcline",
+     "source": {
+      "nodeId": "force-lance-residue",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "force-lance-arcline",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arcline-out-visual",
+     "source": {
+      "nodeId": "force-lance-arcline",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "force-lance-out-visual",
+      "port": "in"
+     },
+     "order": 23
+    },
+    {
+     "id": "force-lance-e-resenv-arclinelvl",
+     "source": {
+      "nodeId": "force-lance-resenv",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-arclinelvl",
+      "port": "a"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-arclinelvl-arclinemat",
+     "source": {
+      "nodeId": "force-lance-arclinelvl",
+      "port": "value"
+     },
+     "target": {
+      "nodeId": "force-lance-arclinemat",
+      "port": "opacity"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-charge-out-charge-start",
+     "source": {
+      "nodeId": "force-lance-charge",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "force-lance-out-charge-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-flight-out-flight-start",
+     "source": {
+      "nodeId": "force-lance-flight",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "force-lance-out-flight-start",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "force-lance-e-impact-out-impact-start",
+     "source": {
+      "nodeId": "force-lance-impact",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "force-lance-out-impact-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-force-lance-start-at",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 530,
+   "step": 1,
+   "section": "Force Lance",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "force-lance-charge",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "force-lance-headwin",
+     "parameter": "startTicks",
+     "offset": 34
+    },
+    {
+     "nodeId": "force-lance-flight",
+     "parameter": "startTicks",
+     "offset": 34
+    },
+    {
+     "nodeId": "force-lance-impact",
+     "parameter": "startTicks",
+     "offset": 60
+    },
+    {
+     "nodeId": "force-lance-raywin",
+     "parameter": "startTicks",
+     "offset": 60
+    },
+    {
+     "nodeId": "force-lance-handwin",
+     "parameter": "startTicks"
+    },
+    {
+     "nodeId": "force-lance-residue",
+     "parameter": "startTicks",
+     "offset": 70
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-colour-shift",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Force Lance",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "force-lance-gyro0mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-gyro1mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-gyro2mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-gyro3mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-motemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-lancehalomat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-lanceoutermat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-lanceinnermat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-lancecoremat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-hx0mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-hx1mat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-wakemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-shedmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-wave0ribmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-wave1ribmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-wave2ribmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-rayglowmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-raylinemat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-sparkmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-handlight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-lancelight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-hitlight",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-arcglowmat",
+     "parameter": "hueShift"
+    },
+    {
+     "nodeId": "force-lance-arclinemat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#8A3CFF"
+  },
+  {
+   "id": "ctl-force-lance-colour-main",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Main colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#8A3CFF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#8A3CFF",
+    "alpha": 1
+   },
+   "section": "Force Lance",
+   "description": "Colour of just the main: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "force-lance-gyro0mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-gyro1mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-gyro2mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-gyro3mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-lancehalomat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-lanceoutermat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-lanceinnermat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-lancecoremat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-hx0mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-hx1mat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-wakemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-wave0ribmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-wave1ribmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-wave2ribmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-rayglowmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-raylinemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-arcglowmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-arclinemat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-colour-sparks",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Sparks colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#D8A8FF",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#D8A8FF",
+    "alpha": 1
+   },
+   "section": "Force Lance",
+   "description": "Colour of just the sparks: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "force-lance-motemat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-shedmat",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-sparkmat",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-colour-light",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Light colour",
+   "type": "color",
+   "unit": "none",
+   "value": {
+    "srgb": "#FF5CE0",
+    "alpha": 1
+   },
+   "default": {
+    "srgb": "#FF5CE0",
+    "alpha": 1
+   },
+   "section": "Force Lance",
+   "description": "Colour of just the light: its most colourful tone becomes the picked colour and the rest follows (hue, richness and brightness). Applied before the whole-component Colour.",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "force-lance-handlight",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-lancelight",
+     "parameter": "recolorTo"
+    },
+    {
+     "nodeId": "force-lance-hitlight",
+     "parameter": "recolorTo"
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-flight",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Flight ticks",
+   "type": "integer",
+   "unit": "tick",
+   "value": 8,
+   "default": 26,
+   "min": 1,
+   "max": 599,
+   "step": 1,
+   "section": "Force Lance",
+   "description": "Force Lance: head.durationTicks, headwin.durationTicks",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "force-lance-head",
+     "parameter": "durationTicks"
+    },
+    {
+     "nodeId": "force-lance-headwin",
+     "parameter": "durationTicks",
+     "offset": 1
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-width",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Lance width",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.3,
+   "default": 0.11,
+   "min": 0.001,
+   "max": 0.5,
+   "section": "Force Lance",
+   "description": "Force Lance: lancecore.width, lanceinner.width ×3.2727, lanceouter.width ×6.8182, lancehalo.width ×10",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "force-lance-lancecore",
+     "parameter": "width"
+    },
+    {
+     "nodeId": "force-lance-lanceinner",
+     "parameter": "width",
+     "scale": 3.2727
+    },
+    {
+     "nodeId": "force-lance-lanceouter",
+     "parameter": "width",
+     "scale": 6.8182
+    },
+    {
+     "nodeId": "force-lance-lancehalo",
+     "parameter": "width",
+     "scale": 10
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-helix",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Helix radius",
+   "type": "number",
+   "unit": "meter",
+   "value": 0.4,
+   "default": 0.17,
+   "min": 0,
+   "max": 5,
+   "section": "Force Lance",
+   "description": "Force Lance: hx0line.spiralRadius, hx1line.spiralRadius",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "force-lance-hx0line",
+     "parameter": "spiralRadius"
+    },
+    {
+     "nodeId": "force-lance-hx1line",
+     "parameter": "spiralRadius"
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-sparks",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Impact sparks",
+   "type": "integer",
+   "unit": "none",
+   "value": 50,
+   "default": 110,
+   "min": 0,
+   "max": 4096,
+   "step": 1,
+   "section": "Force Lance",
+   "description": "Force Lance: sparks.burst",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "force-lance-sparks",
+     "parameter": "burst"
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-shock",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Shockwave size",
+   "type": "number",
+   "unit": "meter",
+   "value": 1.6,
+   "default": 2.2,
+   "min": 0.0013749484394335214,
+   "max": 39.28655614048873,
+   "section": "Force Lance",
+   "description": "Force Lance: wave0.radius, wave1.radius ×0.7273, wave2.radius ×1.2727",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "force-lance-wave0",
+     "parameter": "radius"
+    },
+    {
+     "nodeId": "force-lance-wave1",
+     "parameter": "radius",
+     "scale": 0.7273
+    },
+    {
+     "nodeId": "force-lance-wave2",
+     "parameter": "radius",
+     "scale": 1.2727
+    }
+   ]
+  },
+  {
+   "id": "ctl-force-lance-light",
+   "scopeGraphId": "graph-force-lance",
+   "label": "Impact light",
+   "type": "number",
+   "unit": "linearGain",
+   "value": 40,
+   "default": 70,
+   "min": 0,
+   "max": 100,
+   "section": "Force Lance",
+   "description": "Force Lance: hitlight.intensity",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "force-lance-hitlight",
+     "parameter": "intensity"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "force-lance-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "force-lance-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "force-lance-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "force-lance-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "force-lance-sfx-2": {
+      "x": 1040,
+      "y": 380
+     },
+     "force-lance-sfx-2-fade": {
+      "x": 1300,
+      "y": 380
+     },
+     "force-lance-sfx-3": {
+      "x": 0,
+      "y": 550
+     },
+     "force-lance-sfx-3-fade": {
+      "x": 260,
+      "y": 550
+     },
+     "force-lance-sfx-4": {
+      "x": 520,
+      "y": 550
+     },
+     "force-lance-sfx-5": {
+      "x": 780,
+      "y": 550
+     },
+     "force-lance-sfx-5-fade": {
+      "x": 1040,
+      "y": 550
+     },
+     "force-lance": {
+      "x": -300,
+      "y": 710
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-force-lance": {
+    "nodes": {
+     "force-lance-floor": {
+      "x": 0,
+      "y": 0
+     },
+     "force-lance-charge": {
+      "x": 260,
+      "y": 0
+     },
+     "force-lance-gyro0mat": {
+      "x": 520,
+      "y": 0
+     },
+     "force-lance-gyro0": {
+      "x": 780,
+      "y": 0
+     },
+     "force-lance-gyro1mat": {
+      "x": 1040,
+      "y": 0
+     },
+     "force-lance-gyro1": {
+      "x": 1300,
+      "y": 0
+     },
+     "force-lance-gyro2mat": {
+      "x": 0,
+      "y": 170
+     },
+     "force-lance-gyro2": {
+      "x": 260,
+      "y": 170
+     },
+     "force-lance-gyro3mat": {
+      "x": 520,
+      "y": 170
+     },
+     "force-lance-gyro3": {
+      "x": 780,
+      "y": 170
+     },
+     "force-lance-motes": {
+      "x": 1040,
+      "y": 170
+     },
+     "force-lance-moteip": {
+      "x": 1300,
+      "y": 170
+     },
+     "force-lance-pull": {
+      "x": 0,
+      "y": 340
+     },
+     "force-lance-motemat": {
+      "x": 260,
+      "y": 340
+     },
+     "force-lance-motetrail": {
+      "x": 520,
+      "y": 340
+     },
+     "force-lance-line": {
+      "x": 780,
+      "y": 340
+     },
+     "force-lance-headwin": {
+      "x": 1040,
+      "y": 340
+     },
+     "force-lance-head": {
+      "x": 1300,
+      "y": 340
+     },
+     "force-lance-flight": {
+      "x": 0,
+      "y": 510
+     },
+     "force-lance-lancehalomat": {
+      "x": 260,
+      "y": 510
+     },
+     "force-lance-lancehalo": {
+      "x": 520,
+      "y": 510
+     },
+     "force-lance-lanceoutermat": {
+      "x": 780,
+      "y": 510
+     },
+     "force-lance-lanceouter": {
+      "x": 1040,
+      "y": 510
+     },
+     "force-lance-lanceinnermat": {
+      "x": 1300,
+      "y": 510
+     },
+     "force-lance-lanceinner": {
+      "x": 0,
+      "y": 680
+     },
+     "force-lance-lancecoremat": {
+      "x": 260,
+      "y": 680
+     },
+     "force-lance-lancecore": {
+      "x": 520,
+      "y": 680
+     },
+     "force-lance-hx0mat": {
+      "x": 780,
+      "y": 680
+     },
+     "force-lance-hx0line": {
+      "x": 1040,
+      "y": 680
+     },
+     "force-lance-hx1mat": {
+      "x": 1300,
+      "y": 680
+     },
+     "force-lance-hx1line": {
+      "x": 0,
+      "y": 850
+     },
+     "force-lance-wakemat": {
+      "x": 260,
+      "y": 850
+     },
+     "force-lance-wake": {
+      "x": 520,
+      "y": 850
+     },
+     "force-lance-shed": {
+      "x": 780,
+      "y": 850
+     },
+     "force-lance-shedip": {
+      "x": 1040,
+      "y": 850
+     },
+     "force-lance-sheddrag": {
+      "x": 1300,
+      "y": 850
+     },
+     "force-lance-shedmat": {
+      "x": 0,
+      "y": 1020
+     },
+     "force-lance-shedtrail": {
+      "x": 260,
+      "y": 1020
+     },
+     "force-lance-impact": {
+      "x": 520,
+      "y": 1020
+     },
+     "force-lance-wave0": {
+      "x": 780,
+      "y": 1020
+     },
+     "force-lance-wave0r": {
+      "x": 1040,
+      "y": 1020
+     },
+     "force-lance-wave0a": {
+      "x": 1300,
+      "y": 1020
+     },
+     "force-lance-wave0ribmat": {
+      "x": 0,
+      "y": 1190
+     },
+     "force-lance-wave0rib": {
+      "x": 260,
+      "y": 1190
+     },
+     "force-lance-wave1": {
+      "x": 520,
+      "y": 1190
+     },
+     "force-lance-wave1r": {
+      "x": 780,
+      "y": 1190
+     },
+     "force-lance-wave1a": {
+      "x": 1040,
+      "y": 1190
+     },
+     "force-lance-wave1ribmat": {
+      "x": 1300,
+      "y": 1190
+     },
+     "force-lance-wave1rib": {
+      "x": 0,
+      "y": 1360
+     },
+     "force-lance-wave2": {
+      "x": 260,
+      "y": 1360
+     },
+     "force-lance-wave2r": {
+      "x": 520,
+      "y": 1360
+     },
+     "force-lance-wave2a": {
+      "x": 780,
+      "y": 1360
+     },
+     "force-lance-wave2ribmat": {
+      "x": 1040,
+      "y": 1360
+     },
+     "force-lance-wave2rib": {
+      "x": 1300,
+      "y": 1360
+     },
+     "force-lance-raywin": {
+      "x": 0,
+      "y": 1530
+     },
+     "force-lance-rays": {
+      "x": 260,
+      "y": 1530
+     },
+     "force-lance-rayjag": {
+      "x": 520,
+      "y": 1530
+     },
+     "force-lance-rayclk": {
+      "x": 780,
+      "y": 1530
+     },
+     "force-lance-raydec": {
+      "x": 1040,
+      "y": 1530
+     },
+     "force-lance-rayexp": {
+      "x": 1300,
+      "y": 1530
+     },
+     "force-lance-rayflk": {
+      "x": 0,
+      "y": 1700
+     },
+     "force-lance-rayenv": {
+      "x": 260,
+      "y": 1700
+     },
+     "force-lance-rayglowmat": {
+      "x": 520,
+      "y": 1700
+     },
+     "force-lance-rayglow": {
+      "x": 780,
+      "y": 1700
+     },
+     "force-lance-rayglowlvl": {
+      "x": 1040,
+      "y": 1700
+     },
+     "force-lance-raylinemat": {
+      "x": 1300,
+      "y": 1700
+     },
+     "force-lance-rayline": {
+      "x": 0,
+      "y": 1870
+     },
+     "force-lance-raylinelvl": {
+      "x": 260,
+      "y": 1870
+     },
+     "force-lance-sparks": {
+      "x": 520,
+      "y": 1870
+     },
+     "force-lance-sparkip": {
+      "x": 780,
+      "y": 1870
+     },
+     "force-lance-sparkg": {
+      "x": 1040,
+      "y": 1870
+     },
+     "force-lance-sparkdrag": {
+      "x": 1300,
+      "y": 1870
+     },
+     "force-lance-sparkfloor": {
+      "x": 0,
+      "y": 2040
+     },
+     "force-lance-sparkmat": {
+      "x": 260,
+      "y": 2040
+     },
+     "force-lance-sparktrail": {
+      "x": 520,
+      "y": 2040
+     },
+     "force-lance-handwin": {
+      "x": 780,
+      "y": 2040
+     },
+     "force-lance-handlight": {
+      "x": 1040,
+      "y": 2040
+     },
+     "force-lance-lancelight": {
+      "x": 1300,
+      "y": 2040
+     },
+     "force-lance-hitlight": {
+      "x": 0,
+      "y": 2210
+     },
+     "force-lance-flash": {
+      "x": 260,
+      "y": 2210
+     },
+     "force-lance-shake": {
+      "x": 520,
+      "y": 2210
+     },
+     "force-lance-residue": {
+      "x": 780,
+      "y": 2210
+     },
+     "force-lance-arcs": {
+      "x": 1040,
+      "y": 2210
+     },
+     "force-lance-arcjag": {
+      "x": 1300,
+      "y": 2210
+     },
+     "force-lance-resclk": {
+      "x": 0,
+      "y": 2380
+     },
+     "force-lance-resdec": {
+      "x": 260,
+      "y": 2380
+     },
+     "force-lance-resexp": {
+      "x": 520,
+      "y": 2380
+     },
+     "force-lance-resflk": {
+      "x": 780,
+      "y": 2380
+     },
+     "force-lance-resenv": {
+      "x": 1040,
+      "y": 2380
+     },
+     "force-lance-arcglowmat": {
+      "x": 1300,
+      "y": 2380
+     },
+     "force-lance-arcglow": {
+      "x": 0,
+      "y": 2550
+     },
+     "force-lance-arcglowlvl": {
+      "x": 260,
+      "y": 2550
+     },
+     "force-lance-arclinemat": {
+      "x": 520,
+      "y": 2550
+     },
+     "force-lance-arcline": {
+      "x": 780,
+      "y": 2550
+     },
+     "force-lance-arclinelvl": {
+      "x": 1040,
+      "y": 2550
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}

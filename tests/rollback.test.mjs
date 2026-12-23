@@ -5,12 +5,13 @@ import { createMatch, checksum } from '../src/sim/sim.js';
 import { createBot } from '../src/sim/bot.js';
 import { Rollback } from '../src/net/rollback.js';
 
-for (const net of [{ lag: 1, jitter: 0, loss: 0 }, { lag: 5, jitter: 3, loss: 0.05 }, { lag: 8, jitter: 4, loss: 0.15 }]) {
-  test(`lag ${net.lag} ticks, jitter ${net.jitter}, loss ${net.loss}`, () => {
+const BAD = { lag: 5, jitter: 3, loss: 0.05 };
+for (const { a = 'hour', b = 'kite', ...net } of [{ lag: 1, jitter: 0, loss: 0 }, BAD, { lag: 8, jitter: 4, loss: 0.15 }, ...[['mage', 'tin'], ['rime', 'ward'], ['bow', 'shade'], ['plumb', 'dawn'], ['tide', 'debt']].map(([a, b]) => ({ a, b, ...BAD }))]) {
+  test(`${a} and ${b}, lag ${net.lag} ticks, jitter ${net.jitter}, loss ${net.loss}`, () => {
     let now = 0, r = 12345; const rnd = () => { r = Math.imul(r, 48271) % 2147483647; return (r & 0xffff) / 65536; };
     const wires = [[], []], desync = [], shown = [0, 0], cancelled = [0, 0], dupes = [0, 0];
     const peers = [0, 1].map(side => { const seen = new Map(); return new Rollback({
-      state: createMatch('hour', 'kite'), side, onDesync: t => desync.push(t), onCancel: () => cancelled[side]++,
+      state: createMatch(a, b), side, onDesync: t => desync.push(t), onCancel: () => cancelled[side]++,
       onEvents: ev => { for (const e of ev) { shown[side]++; if (e.k === 'shoot' || e.k === 'zone') { const k = e.k + e.id; if (seen.has(k) && now - seen.get(k) < 4) dupes[side]++; seen.set(k, now); } } },
       send: m => { if (rnd() > net.loss) wires[1 - side].push([now + net.lag + rnd() * net.jitter, JSON.stringify(m)]); } }); });
     const bots = [createBot(2, 3), createBot(2, 8)], sums = [new Map(), new Map()];

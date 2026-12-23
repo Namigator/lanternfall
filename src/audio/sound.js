@@ -1,5 +1,7 @@
 // All sound is synthesized here. Interface: new Sound() · unlock() (from a click or key) · play(name, options) · muted (saved).
-const NOTE = { fire: 196, storm: 293.7, wind: 261.6, bronze: 98, dusk: 155.6 };
+const NOTE = { fire: 196, storm: 293.7, wind: 261.6, bronze: 98, dusk: 155.6, gravity: 82.4, force: 174.6, frost: 392, bow: 329.6, arcane: 277.2, tide: 220, blood: 116.5, tin: 349.2, shade: 138.6, dawn: 246.9 };
+/** The later fighters cast with the first five's voices. */
+const VOICE = { gravity: 'dusk', force: 'wind', frost: 'bronze', bow: 'wind', arcane: 'dusk', tide: 'wind', blood: 'fire', tin: 'storm', shade: 'dusk', dawn: 'bronze' };
 
 export class Sound {
   constructor() { this.ctx = null; try { this.off = localStorage.getItem('lanternfall-muted') === '1'; } catch { this.off = false; } this.last = {}; }
@@ -17,6 +19,7 @@ export class Sound {
   bell(f, length, peak, wait = 0) { for (const [k, a] of [[1, 1], [2.01, 0.6], [2.76, 0.45], [5.4, 0.25], [8.9, 0.12]]) this.tone(f * k, f * k * 0.998, length / Math.sqrt(k), peak * a, 'sine', wait); }
 
   play(name, o = {}) {
+    name = VOICE[name] ?? name;
     if (!this.ctx || this.off || this.ctx.state !== 'running') return;
     const now = this.ctx.currentTime; if (now - (this.last[name] ?? -1) < 0.03) return; this.last[name] = now;
     const r = 0.94 + Math.random() * 0.12, h = o.heavy ? 1 : 0;

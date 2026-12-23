@@ -1,0 +1,789 @@
+{
+ "format": "vfx-studio",
+ "schemaVersion": 2,
+ "runtimeVersion": "2.0.0",
+ "id": "lanternfall-tideGeyser",
+ "name": "Lanternfall: tideGeyser",
+ "tags": [],
+ "seed": 42,
+ "rootTransform": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "scale": 1
+ },
+ "anchors": [
+  {
+   "id": "source",
+   "name": "Source",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Target",
+   "position": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "durationTicks": 312,
+ "rootGraphId": "graph-root",
+ "graphs": [
+  {
+   "id": "graph-root",
+   "inputs": [],
+   "outputs": [],
+   "nodes": [
+    {
+     "id": "node-source",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Source",
+     "enabled": true,
+     "randomStreamId": "rs-source",
+     "params": {
+      "anchorId": "source"
+     }
+    },
+    {
+     "id": "node-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "Target",
+     "enabled": true,
+     "randomStreamId": "rs-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "node-output",
+     "type": "EffectOutput",
+     "definitionVersion": 1,
+     "label": "Output",
+     "enabled": true,
+     "randomStreamId": "rs-output",
+     "params": {}
+    },
+    {
+     "id": "fountain-sfx-mix",
+     "type": "AudioMix",
+     "definitionVersion": 1,
+     "label": "Water fountain: sfx-mix",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-sfx-mix",
+     "params": {
+      "masterGain": 0.9
+     }
+    },
+    {
+     "id": "fountain-sfx-out",
+     "type": "AudioOutput",
+     "definitionVersion": 1,
+     "label": "Water fountain: sfx-out",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-sfx-out",
+     "params": {}
+    },
+    {
+     "id": "fountain-sfx-1",
+     "type": "AudioSource",
+     "definitionVersion": 1,
+     "label": "Water fountain: sfx-1",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-sfx-1",
+     "params": {
+      "source": "sample",
+      "sound": "fountain-1",
+      "offsetTicks": 0,
+      "durationTicks": 180,
+      "gain": 0.7,
+      "pitchRatio": 1,
+      "sampleLoop": true
+     }
+    },
+    {
+     "id": "fountain-sfx-1-fade",
+     "type": "AudioEnvelope",
+     "definitionVersion": 1,
+     "label": "Water fountain: sfx-1-fade",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-sfx-1-fade",
+     "params": {
+      "attack": 0.03,
+      "hold": 2.7199999999999998,
+      "release": 0.25,
+      "curve": "linear"
+     }
+    },
+    {
+     "id": "fountain",
+     "type": "Group",
+     "definitionVersion": 1,
+     "label": "Water fountain",
+     "enabled": true,
+     "randomStreamId": "rs-fountain",
+     "params": {
+      "graphId": "graph-fountain"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "fountain-e-sfx-1-sfx-1-fade",
+     "source": {
+      "nodeId": "fountain-sfx-1",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fountain-sfx-1-fade",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-sfx-1-fade-sfx-mix",
+     "source": {
+      "nodeId": "fountain-sfx-1-fade",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fountain-sfx-mix",
+      "port": "inputs"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-sfx-mix-sfx-out",
+     "source": {
+      "nodeId": "fountain-sfx-mix",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "fountain-sfx-out",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-sfx-out-node-output",
+     "source": {
+      "nodeId": "fountain-sfx-out",
+      "port": "audio"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "audio"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-group-visual",
+     "source": {
+      "nodeId": "fountain",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "node-output",
+      "port": "visual"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-group-sched-start",
+     "source": {
+      "nodeId": "fountain",
+      "port": "sched-start"
+     },
+     "target": {
+      "nodeId": "fountain-sfx-1",
+      "port": "trigger"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-source-in",
+     "source": {
+      "nodeId": "node-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fountain",
+      "port": "source"
+     },
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "graph-fountain",
+   "inputs": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "anchor",
+     "cardinality": "one",
+     "required": false,
+     "direction": "input"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "visual",
+     "label": "Visual",
+     "type": "visual",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    },
+    {
+     "id": "sched-start",
+     "label": "Sched-start",
+     "type": "event",
+     "cardinality": "many",
+     "required": false,
+     "direction": "output"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "fountain-in-source",
+     "type": "GroupInput",
+     "definitionVersion": 1,
+     "label": "In: source",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-in-source",
+     "params": {
+      "portId": "source"
+     }
+    },
+    {
+     "id": "fountain-target",
+     "type": "Anchor",
+     "definitionVersion": 1,
+     "label": "target",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-target",
+     "params": {
+      "anchorId": "target"
+     }
+    },
+    {
+     "id": "fountain-sched",
+     "type": "Schedule",
+     "definitionVersion": 1,
+     "label": "Water fountain: sched",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-sched",
+     "params": {
+      "startTicks": 0,
+      "durationTicks": 180,
+      "mode": "window"
+     }
+    },
+    {
+     "id": "fountain-em",
+     "type": "Emitter",
+     "definitionVersion": 1,
+     "label": "Water fountain: em",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-em",
+     "params": {
+      "shape": "cone",
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "coneAngle": 0.22,
+      "radius": 0.04,
+      "rate": 260,
+      "burst": 0,
+      "speedMin": 5,
+      "speedMax": 6.5,
+      "lifetimeMin": 1.6,
+      "lifetimeMax": 2.2
+     }
+    },
+    {
+     "id": "fountain-ip",
+     "type": "InitialProperties",
+     "definitionVersion": 1,
+     "label": "Water fountain: ip",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-ip",
+     "params": {
+      "sizeMin": 0.035,
+      "sizeMax": 0.065,
+      "rotationMin": 0,
+      "rotationMax": 0,
+      "angularVelocityMin": 0,
+      "angularVelocityMax": 0
+     }
+    },
+    {
+     "id": "fountain-grav",
+     "type": "Gravity",
+     "definitionVersion": 1,
+     "label": "Water fountain: grav",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-grav",
+     "params": {}
+    },
+    {
+     "id": "fountain-drag",
+     "type": "Drag",
+     "definitionVersion": 1,
+     "label": "Water fountain: drag",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-drag",
+     "params": {
+      "coefficient": 0.25
+     }
+    },
+    {
+     "id": "fountain-ground",
+     "type": "GroundCollision",
+     "definitionVersion": 1,
+     "label": "Water fountain: ground",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-ground",
+     "params": {
+      "mode": "bounce",
+      "restitution": 0.35,
+      "friction": 0.4,
+      "maxBounces": 2
+     }
+    },
+    {
+     "id": "fountain-mat",
+     "type": "Material",
+     "definitionVersion": 1,
+     "label": "Water fountain: mat",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-mat",
+     "params": {
+      "template": "SpriteTextured",
+      "sprite": "droplet",
+      "blend": "normal",
+      "opacity": 0.9
+     }
+    },
+    {
+     "id": "fountain-bb",
+     "type": "BillboardRenderer",
+     "definitionVersion": 1,
+     "label": "Water fountain: bb",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-bb",
+     "params": {
+      "alignment": "velocity",
+      "stretchRatio": 2.5,
+      "pivot": 0.6,
+      "colorOverLife": {
+       "stops": [
+        {
+         "position": 0,
+         "color": {
+          "srgb": "#FFFFFF",
+          "alpha": 1
+         }
+        },
+        {
+         "position": 0.7,
+         "color": {
+          "srgb": "#EAF4F9",
+          "alpha": 0.9
+         }
+        },
+        {
+         "position": 1,
+         "color": {
+          "srgb": "#DCEBF2",
+          "alpha": 0
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fountain-out-visual",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: visual",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-out-visual",
+     "params": {
+      "portId": "visual"
+     }
+    },
+    {
+     "id": "fountain-out-sched-start",
+     "type": "GroupOutput",
+     "definitionVersion": 1,
+     "label": "Out: sched-start",
+     "enabled": true,
+     "randomStreamId": "rs-fountain-out-sched-start",
+     "params": {
+      "portId": "sched-start"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "fountain-e-node-source-em",
+     "source": {
+      "nodeId": "fountain-in-source",
+      "port": "out"
+     },
+     "target": {
+      "nodeId": "fountain-em",
+      "port": "anchor"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-sched-em",
+     "source": {
+      "nodeId": "fountain-sched",
+      "port": "window"
+     },
+     "target": {
+      "nodeId": "fountain-em",
+      "port": "window"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-em-ip",
+     "source": {
+      "nodeId": "fountain-em",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fountain-ip",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-ip-grav",
+     "source": {
+      "nodeId": "fountain-ip",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fountain-grav",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-grav-drag",
+     "source": {
+      "nodeId": "fountain-grav",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fountain-drag",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-drag-ground",
+     "source": {
+      "nodeId": "fountain-drag",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fountain-ground",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-ground-bb",
+     "source": {
+      "nodeId": "fountain-ground",
+      "port": "particles"
+     },
+     "target": {
+      "nodeId": "fountain-bb",
+      "port": "particles"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-mat-bb",
+     "source": {
+      "nodeId": "fountain-mat",
+      "port": "material"
+     },
+     "target": {
+      "nodeId": "fountain-bb",
+      "port": "material"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-bb-out-visual",
+     "source": {
+      "nodeId": "fountain-bb",
+      "port": "visual"
+     },
+     "target": {
+      "nodeId": "fountain-out-visual",
+      "port": "in"
+     },
+     "order": 0
+    },
+    {
+     "id": "fountain-e-sched-out-sched-start",
+     "source": {
+      "nodeId": "fountain-sched",
+      "port": "start"
+     },
+     "target": {
+      "nodeId": "fountain-out-sched-start",
+      "port": "in"
+     },
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-fountain-start-at",
+   "scopeGraphId": "graph-fountain",
+   "label": "Start at",
+   "type": "integer",
+   "unit": "tick",
+   "value": 0,
+   "default": 0,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "section": "Water fountain",
+   "description": "Delays the whole component (60 ticks = 1 second) so it can play after another one.",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fountain-sched",
+     "parameter": "startTicks"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fountain-colour-shift",
+   "scopeGraphId": "graph-fountain",
+   "label": "Colour",
+   "type": "number",
+   "unit": "none",
+   "value": 0,
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Water fountain",
+   "description": "Changes the colour of the whole component and keeps its light-to-dark look (a flame keeps its bright core): pick a colour, or turn the wheel in degrees (180 makes orange fire blue).",
+   "editPolicy": "live",
+   "bindings": [
+    {
+     "nodeId": "fountain-mat",
+     "parameter": "hueShift"
+    }
+   ],
+   "swatch": "#DCEBF2"
+  },
+  {
+   "id": "ctl-fountain-flow",
+   "scopeGraphId": "graph-fountain",
+   "label": "Flow",
+   "type": "number",
+   "unit": "perSecond",
+   "value": 420,
+   "default": 260,
+   "min": 0,
+   "max": 4096,
+   "section": "Water fountain",
+   "description": "Water fountain: em.rate",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fountain-em",
+     "parameter": "rate"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fountain-height",
+   "scopeGraphId": "graph-fountain",
+   "label": "Jet speed",
+   "type": "number",
+   "unit": "metersPerSecond",
+   "value": 8,
+   "default": 6.5,
+   "min": 0,
+   "max": 100,
+   "section": "Water fountain",
+   "description": "Water fountain: em.speedMax, em.speedMin ×0.77",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fountain-em",
+     "parameter": "speedMax"
+    },
+    {
+     "nodeId": "fountain-em",
+     "parameter": "speedMin",
+     "scale": 0.77
+    }
+   ]
+  },
+  {
+   "id": "ctl-fountain-spread",
+   "scopeGraphId": "graph-fountain",
+   "label": "Spread",
+   "type": "number",
+   "unit": "radian",
+   "value": 0.16,
+   "default": 0.22,
+   "min": 0,
+   "max": 3.141592653589793,
+   "section": "Water fountain",
+   "description": "Water fountain: em.coneAngle",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fountain-em",
+     "parameter": "coneAngle"
+    }
+   ]
+  },
+  {
+   "id": "ctl-fountain-bounce",
+   "scopeGraphId": "graph-fountain",
+   "label": "Bounce",
+   "type": "number",
+   "unit": "normalized",
+   "value": 0.35,
+   "default": 0.35,
+   "min": 0,
+   "max": 1,
+   "section": "Water fountain",
+   "description": "Water fountain: ground.restitution",
+   "editPolicy": "resample",
+   "bindings": [
+    {
+     "nodeId": "fountain-ground",
+     "parameter": "restitution"
+    }
+   ]
+  }
+ ],
+ "assets": [],
+ "editor": {
+  "graphs": {
+   "graph-root": {
+    "nodes": {
+     "node-source": {
+      "x": 0,
+      "y": 0
+     },
+     "node-target": {
+      "x": 0,
+      "y": 160
+     },
+     "node-output": {
+      "x": 1040,
+      "y": 0
+     },
+     "fountain-sfx-mix": {
+      "x": 0,
+      "y": 380
+     },
+     "fountain-sfx-out": {
+      "x": 260,
+      "y": 380
+     },
+     "fountain-sfx-1": {
+      "x": 520,
+      "y": 380
+     },
+     "fountain-sfx-1-fade": {
+      "x": 780,
+      "y": 380
+     },
+     "fountain": {
+      "x": -300,
+      "y": 540
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   },
+   "graph-fountain": {
+    "nodes": {
+     "fountain-sched": {
+      "x": 0,
+      "y": 0
+     },
+     "fountain-em": {
+      "x": 260,
+      "y": 0
+     },
+     "fountain-ip": {
+      "x": 520,
+      "y": 0
+     },
+     "fountain-grav": {
+      "x": 780,
+      "y": 0
+     },
+     "fountain-drag": {
+      "x": 1040,
+      "y": 0
+     },
+     "fountain-ground": {
+      "x": 1300,
+      "y": 0
+     },
+     "fountain-mat": {
+      "x": 0,
+      "y": 170
+     },
+     "fountain-bb": {
+      "x": 260,
+      "y": 170
+     }
+    },
+    "viewport": {
+     "x": 0,
+     "y": 0,
+     "zoom": 1
+    }
+   }
+  },
+  "openedGraphId": "graph-root"
+ }
+}
