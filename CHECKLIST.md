@@ -58,3 +58,8 @@ Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test test
 - [x] Nicknames, asked on first start, with a notice of what is saved; shown in fights, rooms, replays and videos · [SAW] · 2026-12-24
 - [ ] Making a video on a real phone · untested
 - [ ] A finished video uploaded to YouTube · untested
+- [x] Videos and replays start from the winner's side, with their skills shown; the other side and the ring can be picked · [SAW] frames of a real 1080p file · 2026-12-24
+- [x] Every match gets a score out of 100 with reasons; "Most interesting" sorts by it, 60 and up is "Worth uploading" · [RAN] tests/interest.test.mjs + 150 computer fights (43 passed) · 2026-12-24
+- [x] "Make videos of the best" films up to 5 unfilmed good matches in a row, each with title, description and thumbnail · [SAW] two in a row · 2026-12-24
+- [ ] Upload straight to YouTube · works against a stand-in for Google (sign-in, resume after a break, refusals); never tried with the real YouTube, needs the client ID in src/data/youtube.js
+- [ ] Scores agree with what real players find interesting · untested, only computer fights so far

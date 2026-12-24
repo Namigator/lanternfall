@@ -14,6 +14,10 @@ import { Finder } from './net/directory.js';
 import { AutoMatch } from './net/automatch.js';
 import { relayInLink, relayOn, saveRelay } from './net/relay.js';
 import { ReplayMatch, cleanName, parse } from './game/replay.js';
+import { rate, GOOD } from './game/interest.js';
+import { signIn, upload } from './net/youtube.js';
+import { YOUTUBE } from './data/youtube.js';
+import { BUILD } from './data/network.js';
 import { matches } from './game/library.js';
 import { WatchBar } from './ui/watchbar.js';
 import { film, canFilm } from './video/film.js';
@@ -35,7 +39,7 @@ stage.onFlash = (color, a) => { const f = $('flash'); f.style.background = color
 
 // ---- Screens
 function goTitle(notice) {
-  app.filming?.abort(); if (app.reel) { URL.revokeObjectURL(app.reel); app.reel = ''; }
+  app.filming?.abort(); app.sending?.abort(); dropReels();
   endMatch(); stopLooking(); app.room?.close(); app.room = null; app.lobby = null; app.find = false; app.screen = 'title'; stage.preview(['wick', 'hour']); menus.title({ code: cleanCode(new URLSearchParams(location.hash.slice(1)).get('room') ?? ''), muted: sound.muted, relay: relayOn(), name: app.name }); menus.notice(notice ?? ''); if (!app.name) actions.rename();
 }
 const drawSelect = () => menus.select({ pick: app.pick, foe: app.foe, level: app.level, find: app.find, room: app.lobby });
@@ -131,28 +135,58 @@ function netMatch({ a, b, nonce }) {
 function desync() { if (!app.match) return; goSelect(); sendPick(); menus.notice('The two games fell out of step, so the fight was stopped. Press Ready to start again.'); }
 
 // ---- Replays and videos
-const goReplays = async () => { app.screen = 'replays'; menus.replays(null); const list = await matches.list().catch(() => []); if (app.screen === 'replays') menus.replays(list, RULES.version); };
+const rated = r => { if (r.rules === RULES.version && r.rate?.v !== BUILD) try { r.rate = { ...rate(r), v: BUILD }; matches.mark(r.id, { rate: r.rate }).catch(() => {}); } catch { r.rate = null; } return r; };
+async function goReplays() {
+  if (app.screen !== 'replays') menus.replays(null); app.screen = 'replays'; const list = (await matches.list().catch(() => [])).map(rated); if (app.best) list.sort((x, y) => (y.rate?.score ?? -1) - (x.rate?.score ?? -1));
+  if (app.screen === 'replays') menus.replays(list, RULES.version, { best: app.best, good: GOOD });
+}
+function dropReels() { for (const r of app.reels ?? []) { URL.revokeObjectURL(r.url); if (r.still) URL.revokeObjectURL(r.still); } app.reels = []; }
 /** Off the result screen and out of "ready", so an opponent can't start a fight in the middle of a replay. */
-function putAside(rec) { stopLooking(); if (app.lobby) { app.lobby.ready = false; sendPick(); } endMatch(); app.watch = { rec, view: 'arena', speed: 1 }; }
-const load = async id => parse(JSON.stringify(await matches.get(id)));
-const fileName = (r, end) => `Lanternfall ${r.names.join(' vs ')} ${r.at.slice(0, 10)}.${end}`.replace(/[\\/:*?"<>|]/g, '');
+function putAside(rec) { stopLooking(); if (app.lobby) { app.lobby.ready = false; sendPick(); } endMatch(); const hero = rate(rec).hero; app.watch = { rec, view: hero, speed: 1 }; }
+const load = async id => ({ ...parse(JSON.stringify(await matches.get(id))), id });
+// The time keeps two matches of one evening apart.
+const fileName = (r, end) => `Lanternfall ${r.names.join(' vs ')} ${new Date(new Date(r.at) - new Date(r.at).getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace('T', ' ').replaceAll(':', '.')}.${end}`.replace(/[\\/:*?"<>|]/g, '');
 function download(url, name) { const a = Object.assign(document.createElement('a'), { href: url, download: name }); document.body.append(a); a.click(); a.remove(); }
 async function watch(rec) {
   putAside(rec); const w = app.watch; app.screen = 'watch'; menus.busy('Opening the replay'); await new Promise(r => setTimeout(r, 30)); await stage.cast(rec.a, rec.b); if (app.watch !== w) return;
-  app.match = new ReplayMatch(rec, 0, onEvents); app.carry = 0; app.last = performance.now(); menus.hide(); hud.begin(app.match.state, 0, rec.names, true); hud.show(true); hud.banner('Replay', rec.names.join(' against '), 1900); bar.show(rec.names); document.activeElement?.blur();
+  app.match = new ReplayMatch(rec, w.view, onEvents); app.carry = 0; app.last = performance.now(); menus.hide(); hud.begin(app.match.state, app.match.side, rec.names, true); hud.show(true); hud.banner('Replay', rec.names.join(' against '), 1900); bar.show(rec.names); document.activeElement?.blur();
 }
 const bar = new WatchBar(ui, (what, v) => {
   const w = app.watch, m = app.match; if (!w || !m) return; sound.unlock();
   if (what === 'hold') { if (m.state.tick >= m.length + 60) bar.on('seek', 0); app.paused = !app.paused; } else if (what === 'speed') w.speed = { 1: 2, 2: 0.25, 0.25: 0.5, 0.5: 1 }[w.speed]; else if (what === 'view') { w.view = v === 'arena' ? v : Number(v); m.side = Number(v) || 0; stage.rig.reset(); hud.begin(m.state, m.side, m.names, true); }
   else if (what === 'seek') { m.seek(v); stage.clear(); hud.begin(m.state, m.side, m.names, true); } else if (what === 'film') actions.film(w.rec); else actions.unwatch();
 });
-async function roll({ size, view }) {
-  const w = app.watch, rec = w.rec, stop = app.filming = new AbortController(); app.screen = 'film'; menus.filming(0); endMatch(); app.watch = w; let held; try { held = await navigator.wakeLock?.request('screen'); } catch {}
+/** Films matches one after another. jobs: [{rec, size, view}]. A long session keeps the computer awake. */
+async function shoot(jobs) {
+  const w = app.watch, stop = app.filming = new AbortController(); app.screen = 'film'; dropReels(); menus.filming(0); endMatch(); app.watch = w; let held; try { held = await navigator.wakeLock?.request('screen'); } catch {}
+  const note = i => jobs.length > 1 ? `Video ${i + 1} of ${jobs.length}` : '';
   try {
-    const r = await film({ stage, record: rec, size: size.split('x').map(Number), view: view === 'arena' ? view : Number(view), signal: stop.signal, onProgress: p => { if (app.filming === stop) menus.filming(p); } });
-    app.reel = URL.createObjectURL(r.blob); const file = fileName(rec, 'mp4'); download(app.reel, file); menus.filmed({ url: app.reel, file, mb: Math.max(1, Math.round(r.blob.size / 1e6)) }); app.filmed = r;
-  } catch (e) { if (e.name !== 'AbortError') { console.error(e); app.filming = null; actions.unwatch(); menus.notice(`The video could not be made. ${e.message}`); } } finally { if (app.filming === stop) app.filming = null; app.last = performance.now(); held?.release().catch(() => {}); }
+    for (const [i, { rec, size, view }] of jobs.entries()) {
+      const q = rate(rec), v = view === 'arena' ? view : Number(view ?? q.hero), seen = v === 'arena' ? 'the ringside' : rec.names[v], r = await film({ stage, record: rec, size: size.split('x').map(Number), view: v, peak: q.peak, signal: stop.signal, onProgress: p => { if (app.filming === stop) menus.filming(p, note(i)); } });
+      const file = fileName(rec, 'mp4'), reel = { file, id: rec.id, blob: r.blob, pic: r.still, title: q.title, text: q.text.replace(`Seen from ${rec.names[q.hero]}'s side.`, v === 'arena' ? 'Seen from the ringside.' : `Seen from ${seen}'s side.`), url: URL.createObjectURL(r.blob), still: r.still && URL.createObjectURL(r.still), mb: Math.max(1, Math.round(r.blob.size / 1e6)) };
+      app.reels.push(reel); app.filmed = r; download(reel.url, file); if (rec.id) await matches.mark(rec.id, { filmed: true }).catch(() => {});
+    }
+  } catch (e) { if (e.name !== 'AbortError') { console.error(e); if (!app.reels.length) { app.filming = null; actions.unwatch(); } menus.notice(`${app.reels.length ? 'One video' : 'The video'} could not be made. ${e.message}`); } }
+  finally { const mine = app.filming === stop; if (mine) app.filming = null; app.last = performance.now(); held?.release().catch(() => {}); if (mine && app.reels.length) showReels(); }
 }
+app.yt = { ...YOUTUBE };
+const showReels = more => menus.filmed(app.reels, { direct: !!app.yt.id && location.protocol !== 'file:', privacy: app.privacy, ...more });
+/** Sends every video that isn't on YouTube yet, one after another. */
+async function send({ privacy }) {
+  if (app.sending) return; const stop = app.sending = new AbortController(), reels = app.reels, here = () => app.sending === stop && app.reels === reels; app.privacy = privacy; let held;
+  const entry = signIn(app.yt, stop.signal); for (const r of reels) r.fail = ''; showReels({ busy: true }); const first = reels.findIndex(r => !r.up); menus.sending(first, 'Waiting for the Google sign-in window');
+  try {
+    const token = await entry; try { held = await navigator.wakeLock?.request('screen'); } catch {}
+    for (const [i, r] of reels.entries()) {
+      if (r.up) continue; menus.sending(i, 'Uploading');
+      try { r.up = await upload(app.yt, token, { blob: r.blob, still: r.pic, title: r.title, text: r.text, privacy }, { signal: stop.signal, onProgress: p => here() && menus.sending(i, p < 1 ? `Uploading, ${Math.floor(p * 100)}%` : 'YouTube is taking it in') }); } catch (e) { r.fail = e.name === 'AbortError' ? '' : e.message; throw e; }
+      if (r.id) await matches.mark(r.id, { youtube: r.up.id }).catch(() => {}); if (here()) showReels({ busy: true });
+    }
+    menus.notice(reels.length > 1 ? 'All videos are on YouTube.' : 'The video is on YouTube.');
+  } catch (e) { if (e.name !== 'AbortError') { console.error(e); menus.notice(e.message); } }
+  finally { held?.release().catch(() => {}); const mine = here(); if (app.sending === stop) app.sending = null; if (mine) showReels(); }
+}
+const copy = async (text, said) => { try { await navigator.clipboard.writeText(text); menus.notice(said); } catch { menus.notice('This browser blocked copying.'); } };
 
 // ---- Menu actions
 const actions = {
@@ -173,10 +207,20 @@ const actions = {
   leave: () => goTitle(),
   rename: () => { app.screen = 'name'; menus.name({ name: app.name, first: !app.name }); }, named: ({ name }) => { const n = cleanName(name); if (!n) return menus.notice('Type a nickname with at least one letter or number.'); app.name = n; remember(); goTitle(); },
   replays: goReplays, forget: async id => { await matches.remove(id); goReplays(); }, share: async id => { const r = await matches.get(id), url = URL.createObjectURL(new Blob([JSON.stringify(r)], { type: 'application/json' })); download(url, fileName(r, 'lanternfall')); setTimeout(() => URL.revokeObjectURL(url), 5000); },
-  open: async file => { try { if (file.size > 5e6) throw new Error('That is not a Lanternfall match file.'); await matches.add(parse(await file.text())); await goReplays(); menus.notice('Match added.'); } catch (e) { menus.notice(e.message); } },
+  open: async files => {
+    let ok = 0, bad = ''; for (const f of [files].flat()) try { if (f.size > 5e6) throw new Error('That is not a Lanternfall match file.'); await matches.add(parse(await f.text())); ok++; } catch (e) { bad = `${f.name}: ${e.message}`; }
+    await goReplays(); menus.notice([ok && `${ok === 1 ? 'Match' : `${ok} matches`} added.`, bad].filter(Boolean).join(' '));
+  },
+  sort: v => { app.best = v === 'best'; goReplays(); }, roll: ({ size, view }) => shoot([{ rec: app.watch.rec, size, view }]),
+  batch: async () => {
+    const why = canFilm(); if (why) return menus.notice(why); const best = (await matches.list()).map(rated).filter(r => r.rate?.score >= GOOD && !r.filmed).sort((x, y) => y.rate.score - x.rate.score).slice(0, 5); if (!best.length) return;
+    const recs = await Promise.all(best.map(r => load(r.id))); putAside(recs[0]); shoot(recs.map(rec => ({ rec, size: '1920x1080' })));
+  },
+  upload: send, stopUpload: () => app.sending?.abort(),
+  copyTitle: i => copy(app.reels[i].title, 'Title copied.'), copyText: i => copy(app.reels[i].text, 'Description copied.'),
   watch: async id => { try { await watch(await load(id)); } catch (e) { console.error(e); menus.notice(e.message); } },
-  film: async which => { try { const rec = typeof which === 'string' ? await load(which) : which; putAside(rec); app.screen = 'film'; stage.preview([rec.a, rec.b]); menus.film({ names: rec.names, why: canFilm() }); } catch (e) { menus.notice(e.message); } }, roll,
-  unwatch: () => { app.filming?.abort(); app.filming = null; if (app.reel) { URL.revokeObjectURL(app.reel); app.reel = ''; } endMatch(); stage.preview([app.pick]); if (app.lobby?.open) goSelect(); else goReplays(); }, resume: () => pause(false), mute: () => { sound.muted = !sound.muted; app.screen === 'fight' ? pause(true) : goTitle(); },
+  film: async which => { try { const rec = typeof which === 'string' ? await load(which) : which; putAside(rec); app.screen = 'film'; stage.preview([rec.a, rec.b]); menus.film({ names: rec.names, hero: rate(rec).hero, why: canFilm() }); } catch (e) { menus.notice(e.message); } },
+  unwatch: () => { app.filming?.abort(); app.filming = null; app.sending?.abort(); dropReels(); endMatch(); stage.preview([app.pick]); if (app.lobby?.open) goSelect(); else goReplays(); }, resume: () => pause(false), mute: () => { sound.muted = !sound.muted; app.screen === 'fight' ? pause(true) : goTitle(); },
   controls: () => menus.controls(), closeControls: () => app.screen === 'fight' ? pause(true) : goTitle(),
 };
 const menus = new Menus(ui, (what, v) => { sound.unlock(); if (what !== 'speed') sound.play('click'); if (['fight', 'ready', 'again', 'resume', 'search', 'next'].includes(what)) fillScreen(); actions[what]?.(v); });
@@ -209,7 +253,7 @@ function frame(now) {
   let dt = run(now); const m = app.match, w = m?.replay && app.watch, held = app.paused && m && !m.online && !w; if (w) { dt = app.paused ? 0 : dt * w.speed; bar.update(m.state.tick, m.length, app.paused, w.speed, w.view); }
   if (held) return stage.render();
   input.update(dt);
-  stage.update(dt, { mode: m ? 'fight' : ['select', 'search'].includes(app.screen) ? 'select' : 'title', state: m?.state, side: m?.side, aim: w ? { yaw: m.yawOf(m.side), pitch: 0.2 } : input.aim, high: device.touch && !w ? touch.view : null, wide: w && w.view === 'arena', arrow: m && !w && !app.over ? aimed(m) : null, alpha: app.carry / TICK, frozen: !!m && m.state.freeze > 0 });
+  stage.update(dt, { mode: m ? 'fight' : ['select', 'search'].includes(app.screen) ? 'select' : 'title', state: m?.state, side: m?.side, aim: w ? { yaw: m.yawOf(m.side), pitch: 0.2 } : input.aim, high: device.touch && !w ? touch.view : null, wide: w && w.view === 'arena', clear: w && w.view !== 'arena', arrow: m && !w && !app.over ? aimed(m) : null, alpha: app.carry / TICK, frozen: !!m && m.state.freeze > 0 });
   // Phones refresh the fight display every other frame; changing the page costs them as much as the effects do.
   if (m && (!device.touch || (hudWait = hudWait ? 0 : dt) === 0)) { const lag = m.online && m.stalled > 20; hud.update(m.state, m.side, device.touch ? dt * 2 : dt, m.online ? (lag ? 'Waiting for the other player' : `${Math.round(app.room?.rtt ?? 0)} ms`) : ''); hud.locate(w ? '' : edgeOf(m)); }
   stage.render();

@@ -36,6 +36,8 @@ function litMaterial() {
   return m;
 }
 
+/** Where the eight lantern posts stand, for cameras that must look past them. */
+export const POSTS = Array.from({ length: 8 }, (_, i) => { const a = (i + 0.5) / 8 * TAU; return [Math.sin(a) * (R - 0.35), Math.cos(a) * (R - 0.35)]; });
 export function buildArena(scene) {
   const time = { value: 0 }, group = new THREE.Group(); scene.add(group); scene.fog = new THREE.FogExp2('#2c2036', 0.0085);
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uT: time }, vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }', fragmentShader: `varying vec3 vD; uniform float uT; ${SKY} void main(){ vec3 d = normalize(vD); vec3 c = skyAt(d); vec2 g = vec2(atan(d.x, d.z) * 90.0, d.y * 120.0); float s = h1(floor(g)); c += vec3(0.8,0.85,1.0) * step(0.9955, s) * smoothstep(0.5, 0.1, length(fract(g) - 0.5)) * smoothstep(0.15, 0.5, d.y) * (0.6 + 0.4 * sin(uT * 2.0 + s * 900.0)); vec3 md = normalize(vec3(-0.55, 0.42, -0.6)); float mo = dot(d, md); c += vec3(0.95,0.9,0.78) * smoothstep(0.9985, 0.999, mo) * (0.8 + 0.2 * fbm(d.xy * 60.0)) + vec3(0.2,0.2,0.3) * pow(max(mo, 0.0), 90.0); gl_FragColor = vec4(c, 1.0); }` })); sky.renderOrder = -10; group.add(sky);

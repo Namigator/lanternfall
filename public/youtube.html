@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Lanternfall</title><body style="font:18px system-ui;background:#11101e;color:#f7e8cd;display:grid;place-items:center;height:100vh;margin:0"><p>Signed in. You can close this window.</p>
+<script>
+// Google sends the sign-in back here; it goes to the game's own tab and is not kept.
+const all = Object.fromEntries(new URLSearchParams(location.hash.slice(1) || location.search.slice(1))); history.replaceState(null, '', location.pathname);
+if (all.error) document.querySelector('p').textContent = 'Not signed in. You can close this window.';
+new BroadcastChannel('lanternfall-youtube').postMessage(all); setTimeout(() => window.close(), 300);
+</script>

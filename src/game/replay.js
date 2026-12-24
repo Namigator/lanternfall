@@ -11,7 +11,7 @@ export const cleanName = t => [...String(t ?? '').normalize('NFC').replace(/[\p{
 
 /** Runs of equal inputs, in base 36: "bits" or "bits.count". */
 const pack = list => { const out = []; for (let i = 0; i < list.length;) { let n = 1; while (list[i + n] === list[i]) n++; out.push(n > 1 ? `${list[i].toString(36)}.${n.toString(36)}` : list[i].toString(36)); i += n; } return out.join(','); };
-function unpack(text) {
+export function unpack(text) {
   const out = [];
   for (const run of String(text).split(',')) { const [v, n = '1'] = run.split('.'), bits = parseInt(v, 36), k = parseInt(n, 36); if (!(bits >= 0 && k > 0) || out.length + k > LONGEST) throw new Error('This match file is damaged.'); for (let i = 0; i < k; i++) out.push(bits); }
   return out;
@@ -44,14 +44,15 @@ export function parse(text) {
   return { ...rec, winner: c.winner, ticks: c.ticks };
 }
 
+const turn = a => Math.atan2(Math.sin(a), Math.cos(a));
 export class ReplayMatch {
   constructor(rec, side = 0, onEvents = () => {}) { this.record = rec; this.side = side; this.online = false; this.replay = true; this.onEvents = onEvents; this.names = rec.names; this.in = rec.in.map(unpack); this.length = rec.ticks; this.seek(0); }
   /** The rules only run forward, so going back means starting over without drawing. */
   seek(tick) { this.state = createMatch(this.record.a, this.record.b); this.yaw = [null, null]; while (this.state.tick < tick) this.#step(); this.state.events = []; }
   #step() {
     const t = this.state.tick, ins = this.in.map(l => l[t] ?? 0);
-    // Mouse players turn smoothly already; on phones the look direction jumps between stick and opponent, which would whip the camera.
-    if (t < this.in[0].length) ins.forEach((bits, i) => { const to = ((bits >> 11) & 255) / 128 * Math.PI, d = to - (this.yaw[i] ?? to); this.yaw[i] = (this.yaw[i] ?? to) + Math.atan2(Math.sin(d), Math.cos(d)) * 0.14; });
+    // The player's own look direction, held to where the opponent stays in the picture: a viewer can't turn to look, and on phones the direction jumps between stick and opponent.
+    if (t < this.in[0].length) ins.forEach((bits, i) => { const me = this.state.f[i], foe = this.state.f[1 - i], x = foe.x - me.x, z = foe.z - me.z, near = Math.hypot(x, z), at = Math.atan2(x, z), off = turn(((bits >> 11) & 255) / 128 * Math.PI - at), to = at + Math.max(-0.42, Math.min(0.42, off)); this.yaw[i] ??= to; this.yaw[i] += turn(to - this.yaw[i]) * 0.09 * Math.min(1, 0.25 + near / 4); });
     step(this.state, ...ins);
   }
   yawOf(side) { return this.yaw[side] ?? 0; }

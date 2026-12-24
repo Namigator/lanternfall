@@ -146,7 +146,7 @@ export class Stage {
     { const a = s && s.phase === 'fight' && info.arrow; this.arrow.update(this.shown[info.side ?? 0]?.pos, a ? a.yaw : null, a?.length, a && FIGHTERS[s.f[info.side].id].color); }
     this.props.update(s, this.shown, info.frozen ? 0 : dt, info.frozen ? 0 : info.alpha ?? 0);
     const pos = this.shown.map(v => v.pos); if (pos.length === 1) pos.push(pos[0]);
-    this.rig.update(dt, { mode: info.mode, state: s, side: info.side ?? 0, aim: info.aim, high: info.high, wide: info.wide, pos, aspect: this.camera.aspect, small: this.h <= 520 || this.w <= 1100 });
+    this.rig.update(dt, { mode: info.mode, state: s, side: info.side ?? 0, aim: info.aim, high: info.high, wide: info.wide, clear: info.clear, pos, aspect: this.camera.aspect, small: this.h <= 520 || this.w <= 1100 });
     this.camera.updateMatrixWorld();
     this.fx.update(info.frozen ? 0 : dt * 60, this.camera, dt * 60 * (info.frozen ? 0.55 : 1));
     this.arena.update(this.time); if (pos.length) this.arena.focus((pos[0].x + pos[1].x) / 2, (pos[0].z + pos[1].z) / 2);

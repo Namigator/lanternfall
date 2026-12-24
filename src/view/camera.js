@@ -1,7 +1,8 @@
 // Camera rig: behind the player, turned by the mouse, with cuts for the intro, ultimates, knock-outs and menus.
-// Interface: new CameraRig(camera) · update(dt, view) · shake(amount) · cutTo(side) · reset(). `view` = {mode, state, side, aim: {yaw, pitch}, pos: [V3, V3], aspect, small, high, wide}. `wide`: the replay camera. `high`: yaw of the phone camera, or null for the mouse camera. `small`: the select panels leave less room, left of the middle.
+// Interface: new CameraRig(camera) · update(dt, view) · shake(amount) · cutTo(side) · reset(). `view` = {mode, state, side, aim: {yaw, pitch}, pos: [V3, V3], aspect, small, high, wide}. `wide`: the replay camera. `clear`: keep lantern posts out of the way (videos from a player's side). `high`: yaw of the phone camera, or null for the mouse camera. `small`: the select panels leave less room, left of the middle.
 import * as THREE from 'three';
 import { Broadcast } from './broadcast.js';
+import { POSTS } from './arena.js';
 
 const V = THREE.Vector3, UP = new V(0, 1, 0), ease = u => u * u * (3 - 2 * u), clamp01 = u => Math.min(1, Math.max(0, u));
 const frame = (pos, look, fov) => ({ pos, look, fov });
@@ -44,6 +45,12 @@ export class CameraRig {
     const mid = a.clone().add(b).multiplyScalar(0.5), d = Math.hypot(a.x - b.x, a.z - b.z), ang = Math.atan2(b.x - a.x, b.z - a.z) + Math.PI / 2 + turn, r = (3.6 + d * 0.75) * k;
     return frame(new V(mid.x + Math.sin(ang) * r, 1.5, mid.z + Math.cos(ang) * r), new V(mid.x, 0.95, mid.z), 42);
   }
+  /** How far out to start drawing so that no lantern post stands between the camera and the fighter. */
+  #past(me) {
+    const c = this.camera.position, x = this.now.look.x - c.x, z = this.now.look.z - c.z, l = Math.hypot(x, z) || 1, stop = ((me.x - c.x) * x + (me.z - c.z) * z) / l - 0.55; let near = 0.1;
+    for (const [px, pz] of POSTS) { const deep = ((px - c.x) * x + (pz - c.z) * z) / l, off = Math.abs((px - c.x) * z - (pz - c.z) * x) / l; if (deep > -0.5 && deep + 0.3 < stop && off < Math.max(0, deep) * 1.1 + 0.8) near = Math.max(near, deep + 0.3); }
+    return near;
+  }
   #front(p, f, dist, side, height, look, fov) { const r = new V(f.fz, 0, -f.fx); return frame(new V(p.x + f.fx * dist, p.y + height, p.z + f.fz * dist).addScaledVector(r, side), new V(p.x, p.y + look, p.z), fov); }
 
   update(dt, view) {
@@ -77,7 +84,7 @@ export class CameraRig {
     cam.position.copy(this.now.pos); cam.position.y = Math.max(0.35, cam.position.y); cam.lookAt(this.now.look);
     cam.position.x += Math.sin(t * 1.1) * q * 0.22; cam.position.y += Math.sin(t * 1.37 + 2) * q * 0.2; cam.rotateZ(Math.sin(t * 0.93 + 4) * q * 0.045);
     // From above, the lanterns strung round the ring hang between the camera and the fight: start drawing past them.
-    const near = mode !== 'title' && mode !== 'select' && view.high != null && s.phase === 'fight' && !this.cut ? 5.5 : 0.1;
+    const near = mode !== 'title' && mode !== 'select' && view.high != null && s.phase === 'fight' && !this.cut ? 5.5 : view.clear && s?.phase === 'fight' && !this.cut ? this.#past(pos[side]) : 0.1;
     if (Math.abs(cam.fov - this.now.fov) > 0.01 || cam.near !== near) { cam.near = near; cam.fov = this.now.fov; cam.updateProjectionMatrix(); }
   }
 }
