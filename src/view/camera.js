@@ -1,14 +1,15 @@
 // Camera rig: behind the player, turned by the mouse, with cuts for the intro, ultimates, knock-outs and menus.
-// Interface: new CameraRig(camera) · update(dt, view) · shake(amount) · cutTo(side) · reset(). `view` = {mode, state, side, aim: {yaw, pitch}, pos: [V3, V3], aspect, small, high}. `high`: yaw of the phone camera, or null for the mouse camera. `small`: the select panels leave less room, left of the middle.
+// Interface: new CameraRig(camera) · update(dt, view) · shake(amount) · cutTo(side) · reset(). `view` = {mode, state, side, aim: {yaw, pitch}, pos: [V3, V3], aspect, small, high, wide}. `wide`: the replay camera. `high`: yaw of the phone camera, or null for the mouse camera. `small`: the select panels leave less room, left of the middle.
 import * as THREE from 'three';
+import { Broadcast } from './broadcast.js';
 
 const V = THREE.Vector3, UP = new V(0, 1, 0), ease = u => u * u * (3 - 2 * u), clamp01 = u => Math.min(1, Math.max(0, u));
 const frame = (pos, look, fov) => ({ pos, look, fov });
 const blend = (a, b, u) => frame(a.pos.clone().lerp(b.pos, u), a.look.clone().lerp(b.look, u), a.fov + (b.fov - a.fov) * u);
 
 export class CameraRig {
-  constructor(camera) { this.camera = camera; this.now = null; this.trauma = 0; this.motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.25 : 1; this.anchor = null; this.cut = null; this.time = 0; }
-  reset() { this.now = null; this.anchor = null; this.cut = null; this.trauma = 0; this.pull = null; }
+  constructor(camera) { this.camera = camera; this.now = null; this.trauma = 0; this.motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.25 : 1; this.anchor = null; this.cut = null; this.time = 0; this.wide = new Broadcast(); }
+  reset() { this.wide.reset(); this.now = null; this.anchor = null; this.cut = null; this.trauma = 0; this.pull = null; }
   shake(n) { this.trauma = Math.min(1, this.trauma + n); }
   cutTo(side) { this.cut = { side, t: 0 }; }
 
@@ -54,13 +55,13 @@ export class CameraRig {
     else if (mode === 'title') { const a = Math.sin(this.time * 0.07) * 0.35 + Math.PI; goal = frame(new V(Math.sin(a) * 7.4 + 1.6, 1.15, Math.cos(a) * 7.4), new V(2.3, 1.9, 0), 46); rate = 2; }
     else if (mode === 'select') { const x = view.small ? -0.45 : 0.15; goal = frame(new V(x, 1.35, -4.3), new V(x, 1.12, 0), 36); rate = 5; }
     else {
-      const me = pos[side], foe = pos[1 - side]; goal = view.high == null ? this.#free(me, view.aim, dt, view.aspect) : this.#high(me, foe, view.high, dt, view.aspect); let exact = s.phase === 'fight';
+      const me = pos[side], foe = pos[1 - side]; goal = view.wide ? this.wide.update(me, foe, dt, view.aspect) : view.high == null ? this.#free(me, view.aim, dt, view.aspect) : this.#high(me, foe, view.high, dt, view.aspect); let exact = s.phase === 'fight';
       if (s.phase === 'intro') {
         const u = s.phaseT / 130;
         if (s.round === 1) { const a = this.#front(foe, s.f[1 - side], 3.1, 0.9 - u, 1.35, 1.2, 36); goal = u < 0.42 ? a : blend(this.#wide(me, foe, -0.5, 1.15), goal, ease(clamp01((u - 0.42) / 0.5))); rate = 30; if (u >= 0.42 && !this.swept) { this.swept = true; snap = true; } }
         else { goal = blend(this.#wide(me, foe, -0.4), goal, ease(clamp01(u * 1.3))); rate = 30; }
       } else this.swept = false;
-      if (s.phase === 'ko') { goal = this.#wide(pos[0], pos[1], -0.45 + s.phaseT * 0.0032, 0.92); rate = 3.2; }
+      if (s.phase === 'ko' && view.wide) exact = true; else if (s.phase === 'ko') { goal = this.#wide(pos[0], pos[1], -0.45 + s.phaseT * 0.0032, 0.92); rate = 3.2; }
       if (s.phase === 'over') { const w = s.matchWinner < 0 ? side : s.matchWinner; goal = this.#front(pos[w], s.f[w], 3.4, 0.5 + Math.sin(this.time * 0.25) * 0.4, 1.3, 1.15, 38); rate = 2.5; }
       if (view.high != null && s.phase === 'fight') this.cut = null; // The fixed phone view stays put during ultimates too.
       if (this.cut) {

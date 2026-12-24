@@ -1,5 +1,5 @@
 // Everything drawn in 3D. Turns fight events into effects, flashes and shake; never changes the fight.
-// Interface: new Stage(host, light) (light: phones, fewer pixels and a smaller shadow map) · load(progress) · cast(a, b) · preview(id) · handle(events, state) · cancel(key) · update(dt, info) · render() · onNumber/onCall/onSound hooks.
+// Interface: new Stage(host, light) (light: phones, fewer pixels and a smaller shadow map) · load(progress) · cast(a, b) · preview(id) · handle(events, state) · cancel(key) · update(dt, info) · render() · fix(w, h) draws at a set size for a video, fix(null) goes back · onNumber/onCall/onSound hooks.
 import { AimArrow } from './aim.js';
 import * as THREE from 'three';
 import { FxPlayer } from '../fx/FxPlayer.ts';
@@ -42,8 +42,9 @@ export class Stage {
     // Phones have tiny, dense screens: a fixed number of pixels looks sharp there and costs the same on all of them.
     this.ratio = light ? Math.min(devicePixelRatio, 2, Math.sqrt(9e5 / (innerWidth * innerHeight))) : Math.min(devicePixelRatio, 1.5); this.slow = 0; this.resize(); addEventListener('resize', () => this.resize()); addEventListener('orientationchange', () => setTimeout(() => this.resize(), 350)); // iPhones report the old size at first.
   }
-  resize() { const w = this.w = innerWidth, h = this.h = innerHeight; // Kept, because asking the page for its size every frame forces a layout.
-    this.renderer.setPixelRatio(this.ratio); this.renderer.setSize(w, h); this.post.resize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.arena.pts.material.uniforms.uPx.value = h * this.ratio; }
+  fix(w, h) { this.fixed = w ? { w, h } : null; if (w) { this.wasRatio = this.ratio; this.ratio = 1; } else this.ratio = this.wasRatio; this.resize(); }
+  resize() { const w = this.w = this.fixed?.w ?? innerWidth, h = this.h = this.fixed?.h ?? innerHeight; // Kept, because asking the page for its size every frame forces a layout.
+    this.renderer.setPixelRatio(this.ratio); this.renderer.setSize(w, h, !this.fixed); this.post.resize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.arena.pts.material.uniforms.uPx.value = h * this.ratio; }
 
   #view(id, slot) { const k = `${slot}:${id}`; let v = this.views.get(k); if (!v) this.views.set(k, v = new FighterView(id, this.scene)); v.fresh = true; return v; }
   #show(list) { for (const v of this.views.values()) if (!list.includes(v)) v.setVisible(false); this.shown = list; }
@@ -145,15 +146,15 @@ export class Stage {
     { const a = s && s.phase === 'fight' && info.arrow; this.arrow.update(this.shown[info.side ?? 0]?.pos, a ? a.yaw : null, a?.length, a && FIGHTERS[s.f[info.side].id].color); }
     this.props.update(s, this.shown, info.frozen ? 0 : dt, info.frozen ? 0 : info.alpha ?? 0);
     const pos = this.shown.map(v => v.pos); if (pos.length === 1) pos.push(pos[0]);
-    this.rig.update(dt, { mode: info.mode, state: s, side: info.side ?? 0, aim: info.aim, high: info.high, pos, aspect: this.camera.aspect, small: this.h <= 520 || this.w <= 1100 });
+    this.rig.update(dt, { mode: info.mode, state: s, side: info.side ?? 0, aim: info.aim, high: info.high, wide: info.wide, pos, aspect: this.camera.aspect, small: this.h <= 520 || this.w <= 1100 });
     this.camera.updateMatrixWorld();
     this.fx.update(info.frozen ? 0 : dt * 60, this.camera, dt * 60 * (info.frozen ? 0.55 : 1));
     this.arena.update(this.time); if (pos.length) this.arena.focus((pos[0].x + pos[1].x) / 2, (pos[0].z + pos[1].z) / 2);
-    if (this.light) { this.renderer.shadowMap.autoUpdate = false; this.renderer.shadowMap.needsUpdate = (this.beat ^= 1) === 1; }
+    if (this.light && !this.fixed) { this.renderer.shadowMap.autoUpdate = false; this.renderer.shadowMap.needsUpdate = (this.beat ^= 1) === 1; }
     this.#quality(dt);
   }
   /** Drops the resolution a step when the machine cannot hold the frame rate. */
-  #quality(dt) { this.slow = dt > 0.024 ? this.slow + 1 : Math.max(0, this.slow - 0.5); const low = this.light ? 0.6 : 0.75; if (this.slow > (this.light ? 40 : 70) && this.ratio > low) { this.ratio = Math.max(low, this.ratio - 0.25); this.slow = 0; this.resize(); } }
+  #quality(dt) { if (this.fixed) return; this.slow = dt > 0.024 ? this.slow + 1 : Math.max(0, this.slow - 0.5); const low = this.light ? 0.6 : 0.75; if (this.slow > (this.light ? 40 : 70) && this.ratio > low) { this.ratio = Math.max(low, this.ratio - 0.25); this.slow = 0; this.resize(); } }
   /** World point to CSS pixels, or null behind the camera. */
   project(p) { const v = p.clone().project(this.camera); return v.z > 1 ? null : [(v.x + 1) / 2 * this.w, (1 - v.y) / 2 * this.h]; }
   render() { this.post.render(); }

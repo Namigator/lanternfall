@@ -7,9 +7,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test tests/sim.test.mjs tests/rollback.test.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "mediabunny": "1.66.8",
     "three": "0.186.0"
   },
   "devDependencies": {

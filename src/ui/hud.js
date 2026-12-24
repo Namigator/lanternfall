@@ -1,4 +1,4 @@
-// The fight display. Interface: new Hud(root) · begin(state, side) · update(state, side, rtt) · number(xy, dmg, opts) · call(text, kind) · banner(big, small, ticks) · ult(name, color, side) · show(on).
+// The fight display. Interface: new Hud(root) · begin(state, side, names, watching) · update(state, side, rtt) · number(xy, dmg, opts) · call(text, kind) · banner(big, small, ticks) · ult(name, color, side) · show(on).
 import { FIGHTERS, RULES } from '../data/fighters.js';
 import { duo } from './device.js';
 
@@ -16,9 +16,10 @@ export class Hud {
   show(on) { this.root.hidden = !on; }
   #set(node, key, value) { const k = node; let m = this.memo.get(k); if (!m) this.memo.set(k, m = {}); if (m[key] === value) return; m[key] = value; if (key === 'text') node.textContent = value; else if (key.startsWith('.')) node.classList.toggle(key.slice(1), value); else node.style.setProperty(key, value); }
 
-  begin(s, side) {
+  begin(s, side, names, watching = false) {
+    this.root.classList.toggle('watching', watching);
     this.memo.clear(); this.$('.calls').innerHTML = ''; this.$('.banner').className = 'banner'; this.$('.ultcard').className = 'ultcard';
-    [s.f[side], s.f[1 - side]].forEach((f, i) => { const d = FIGHTERS[f.id], u = this.sides[i]; u.r.style.setProperty('--c', d.color); u.r.querySelector('b').textContent = d.name; u.r.querySelector('.who span').textContent = i ? 'Opponent' : 'You'; u.shown = 1; u.stacks.innerHTML = d.stack ? `<em>${d.stack.name}</em>${'<i></i>'.repeat(d.stack.max ?? RULES.stackMax)}` : ''; });
+    [s.f[side], s.f[1 - side]].forEach((f, i) => { const d = FIGHTERS[f.id], u = this.sides[i]; u.r.style.setProperty('--c', d.color); u.r.querySelector('b').textContent = names[i ? 1 - side : side]; u.r.querySelector('.who span').textContent = d.name; u.shown = 1; u.stacks.innerHTML = d.stack ? `<em>${d.stack.name}</em>${'<i></i>'.repeat(d.stack.max ?? RULES.stackMax)}` : ''; });
     const me = FIGHTERS[s.f[side].id]; this.$('.keys').style.setProperty('--c', me.color);
     this.$('.keys').innerHTML = KEYS.map(([k, key, tap]) => `<div class="key tb b-${k} ${k === 'f' ? 'big' : ''}" data-key="${k}" role="button" aria-label="${me.moves[k].name}"><div class="face"><b>${duo(key, tap)}</b><i></i><s></s></div><span>${me.moves[k].name}</span></div>`).join('');
     this.keyEls = [...this.root.querySelectorAll('.key')].map(k => ({ k, cd: k.querySelector('i'), num: k.querySelector('s') }));

@@ -1,6 +1,6 @@
 // Rollback netcode over any message channel: both players run the whole fight, guess the other's buttons, and re-run
 // the last few ticks when a guess was wrong. Interface: new Rollback({state, side, delay, send, onEvents, onCancel, onDesync})
-// · advance(localInput) -> ticks run (0 or 1) · receive(message) · .state .stalled .rollbacks
+// · onFinal(tick, inputA, inputB), once both inputs of a tick are certain · advance(localInput) -> ticks run (0 or 1) · receive(message) · .state .stalled .rollbacks
 import { step, clone, checksum } from '../sim/sim.js';
 
 const MAX_AHEAD = 10, KEEP = 40, SAME = 8;
@@ -8,11 +8,11 @@ export const eventKey = e => `${e.k}:${e.who ?? ''}:${e.id ?? e.fx ?? e.act ?? e
 
 export class Rollback {
   constructor(o) {
-    Object.assign(this, { delay: 2, onEvents() {}, onCancel() {}, onDesync() {} }, o);
+    Object.assign(this, { delay: 2, onEvents() {}, onFinal() {}, onCancel() {}, onDesync() {} }, o);
     this.tick = 0; this.inputs = [new Map(), new Map()]; this.saved = new Map(); this.shown = new Map(); this.sums = new Map(); this.orphans = [];
     for (let t = 0; t < this.delay; t++) for (const m of this.inputs) m.set(t, 0);
     this.remoteTick = this.delay - 1; this.remoteAck = this.delay - 1;
-    this.lead = 0; this.remoteLead = 0; this.dirty = Infinity; this.rollbacks = 0; this.stalled = 0; this.checkedTo = -1;
+    this.lead = 0; this.remoteLead = 0; this.dirty = Infinity; this.rollbacks = 0; this.stalled = 0; this.checkedTo = -1; this.finalTo = -1;
   }
   #remoteAt(t) { const m = this.inputs[1 - this.side]; return m.get(t) ?? m.get(this.remoteTick) ?? 0; }
 
@@ -38,6 +38,7 @@ export class Rollback {
     this.inputs[this.side].set(this.tick + this.delay, local);
     this.#run(this.tick); this.tick++;
     this.orphans = this.orphans.filter(o => { if (this.tick - o.t <= SAME) return true; this.onCancel(o.key); return false; });
+    while (this.finalTo < Math.min(this.remoteTick, this.tick - 1)) { const t = ++this.finalTo; this.onFinal(t, ...this.inputs.map(m => m.get(t) ?? 0)); }
     this.#send(); this.#prune();
     return 1;
   }

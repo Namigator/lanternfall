@@ -52,3 +52,9 @@ Rule tests: `node --test tests/sim.test.mjs` · network tests: `node --test test
 - [x] Ten new fighters online: five fights between two browsers on one PC, both sides identical, plus a bad-network test per pair · [RAN] · 2026-12-23
 - [x] Select screen with 15 fighters on PC, phone upright and sideways · [SAW] · 2026-12-23
 - [ ] The ten new fighters against a real person: feel, fairness · untested
+- [x] Every finished match is recorded (7 to 19 KB) and replays to exactly the same fight, online on both sides too · [RAN] tests/replay.test.mjs, tests/rollback.test.mjs, one online match between two browsers · 2026-12-24
+- [x] Replays screen: watch, seek, pause, speed, three cameras, save / open match files, delete · [SAW] PC and emulated phone · 2026-12-24
+- [x] Make video: MP4 at 60 fps with sound, 1080p, 4K or upright for Shorts · [SAW] frames of real files + [RAN] ffprobe, sound level measured but nobody listened · 2026-12-24
+- [x] Nicknames, asked on first start, with a notice of what is saved; shown in fights, rooms, replays and videos · [SAW] · 2026-12-24
+- [ ] Making a video on a real phone · untested
+- [ ] A finished video uploaded to YouTube · untested

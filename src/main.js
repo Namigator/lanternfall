@@ -13,13 +13,17 @@ import { hostRoom, joinRoom, cleanCode } from './net/transport.js';
 import { Finder } from './net/directory.js';
 import { AutoMatch } from './net/automatch.js';
 import { relayInLink, relayOn, saveRelay } from './net/relay.js';
+import { ReplayMatch, cleanName, parse } from './game/replay.js';
+import { matches } from './game/library.js';
+import { WatchBar } from './ui/watchbar.js';
+import { film, canFilm } from './video/film.js';
 import { FIGHTERS, ORDER, RULES } from './data/fighters.js';
 
 const $ = id => document.getElementById(id), ui = $('ui'), local = new URLSearchParams(location.search).has('local'), TICK = 1 / 60;
 const stage = new Stage($('view'), device.touch), hud = new Hud(ui), sound = new Sound(), input = new Input(stage.renderer.domElement), touch = new Touch(ui);
 const saved = (() => { try { return JSON.parse(localStorage.getItem('lanternfall-choice')) ?? {}; } catch { return {}; } })();
-const app = { screen: 'title', match: null, paused: false, pick: FIGHTERS[saved.pick] ? saved.pick : 'hour', foe: FIGHTERS[saved.foe] ? saved.foe : '', level: saved.level ?? 1, speed: saved.speed ?? 1, listed: saved.listed ?? true, find: false, finder: null, room: null, lobby: null, carry: 0, last: performance.now(), over: false, busy: false };
-const remember = () => { try { localStorage.setItem('lanternfall-choice', JSON.stringify({ pick: app.pick, foe: app.foe, level: app.level, speed: app.speed, listed: app.listed })); } catch {} };
+const app = { name: cleanName(saved.name), watch: null, filming: null, saved: '', screen: 'title', match: null, paused: false, pick: FIGHTERS[saved.pick] ? saved.pick : 'hour', foe: FIGHTERS[saved.foe] ? saved.foe : '', level: saved.level ?? 1, speed: saved.speed ?? 1, listed: saved.listed ?? true, find: false, finder: null, room: null, lobby: null, carry: 0, last: performance.now(), over: false, busy: false };
+const remember = () => { try { localStorage.setItem('lanternfall-choice', JSON.stringify({ name: app.name, pick: app.pick, foe: app.foe, level: app.level, speed: app.speed, listed: app.listed })); } catch {} };
 input.speed = app.speed;
 /** Where the opponent is from here, as a camera angle. */
 const toFoe = () => { const m = app.match, a = m.state.f[m.side], b = m.state.f[1 - m.side]; return Math.atan2(b.x - a.x, b.z - a.z); };
@@ -31,11 +35,12 @@ stage.onFlash = (color, a) => { const f = $('flash'); f.style.background = color
 
 // ---- Screens
 function goTitle(notice) {
-  endMatch(); stopLooking(); app.room?.close(); app.room = null; app.lobby = null; app.find = false; app.screen = 'title'; stage.preview(['wick', 'hour']); menus.title({ code: cleanCode(new URLSearchParams(location.hash.slice(1)).get('room') ?? ''), muted: sound.muted, relay: relayOn() }); menus.notice(notice ?? '');
+  app.filming?.abort(); if (app.reel) { URL.revokeObjectURL(app.reel); app.reel = ''; }
+  endMatch(); stopLooking(); app.room?.close(); app.room = null; app.lobby = null; app.find = false; app.screen = 'title'; stage.preview(['wick', 'hour']); menus.title({ code: cleanCode(new URLSearchParams(location.hash.slice(1)).get('room') ?? ''), muted: sound.muted, relay: relayOn(), name: app.name }); menus.notice(notice ?? ''); if (!app.name) actions.rename();
 }
 const drawSelect = () => menus.select({ pick: app.pick, foe: app.foe, level: app.level, find: app.find, room: app.lobby });
 function goSelect() { endMatch(); stopLooking(); app.screen = 'select'; stage.preview([app.pick]); drawSelect(); }
-function endMatch() { app.match = null; app.paused = false; app.over = false; input.enabled = false; input.unlock(); showFight(false); }
+function endMatch() { app.match = null; app.watch = null; bar.hide(); app.saved = ''; app.paused = false; app.over = false; input.enabled = false; input.unlock(); showFight(false); }
 /** One tick of input for the player on this machine. */
 function inputNow(m) {
   if (!device.touch) return input.read();
@@ -52,11 +57,11 @@ async function startMatch(make, a, b) {
   await new Promise(r => setTimeout(r, 30)); await stage.cast(a, b);
   app.busy = false; if (app.room !== room) return; // The player left or the room closed while shaders compiled.
   app.match = make(); app.screen = 'fight'; app.paused = false; app.over = false; app.carry = 0; app.last = performance.now();
-  menus.hide(); hud.begin(app.match.state, app.match.side); showFight(true); hud.banner(RULES.roundsToWin < 2 ? 'Ready' : 'Round 1', `${FIGHTERS[a].name} against ${FIGHTERS[b].name}`, 1900); sound.play('gong'); input.enabled = true; input.read(); faceFoe(); input.lock(); document.activeElement?.blur();
+  menus.hide(); hud.begin(app.match.state, app.match.side, app.match.names); showFight(true); hud.banner(RULES.roundsToWin < 2 ? 'Ready' : 'Round 1', app.match.names.join(' against '), 1900); sound.play('gong'); input.enabled = true; input.read(); faceFoe(); input.lock(); document.activeElement?.blur();
   for (const m of early.splice(0)) app.match.receive?.(m);
 }
 function faceFoe() { const yaw = toFoe(); input.lookAt(yaw, true); touch.view = yaw; }
-function botMatch() { const b = app.foe || ORDER.filter(id => id !== app.pick)[Math.floor(Math.random() * (ORDER.length - 1))]; app.lastFoe = b; startMatch(() => new BotMatch({ a: app.pick, b, level: app.level, seed: (Math.random() * 1e6) | 0, onEvents }), app.pick, b); }
+function botMatch() { const b = app.foe || ORDER.filter(id => id !== app.pick)[Math.floor(Math.random() * (ORDER.length - 1))]; app.lastFoe = b; startMatch(() => new BotMatch({ a: app.pick, b, name: app.name, level: app.level, seed: (Math.random() * 1e6) | 0, onEvents }), app.pick, b); }
 
 function onEvents(events) {
   const m = app.match; if (!m) return;
@@ -67,26 +72,34 @@ function onEvents(events) {
     else if (e.k === 'round') { faceFoe(); hud.banner(`Round ${e.round}`, '', 1500); sound.play('gong'); }
     else if (e.k === 'turn') { if (e.who === m.side) input.lookAt(toFoe()); }
     // Online, a guessed knockout can still be taken back for the next few ticks, so it is announced once it is certain.
+    else if (m.replay && e.k === 'ko') hud.banner('Knockout', '', 2200);
+    else if (m.replay && e.k === 'time') hud.banner('Time', '', 2200);
+    else if (m.replay && e.k === 'match') { hud.banner(e.winner < 0 ? 'A draw' : `${m.names[e.winner]} wins`, '', 4000); if (e.winner >= 0) sound.play('win'); }
     else if (e.k === 'ko') setTimeout(() => app.match === m && m.state.phase !== 'fight' && hud.banner(e.who === m.side ? 'Your light is out' : 'Knockout', '', 2200), m.online ? 200 : 0);
     else if (e.k === 'time') hud.banner('Time', m.state.winner < 0 ? 'Even' : m.state.winner === m.side ? 'You had more health left' : 'They had more health left', 2200);
     else if (e.k === 'match') setTimeout(() => app.match === m && showResult(), 900);
   }
 }
+/** Every finished match goes into the library. Online, the last inputs need a moment to be confirmed by both sides. */
+async function keep(m) {
+  if (m.kept) return; m.kept = true; let rec = m.recorder.finish(); if (!rec) { await new Promise(r => setTimeout(r, 1200)); rec = m.recorder.finish(); }
+  if (!rec) return; const id = await matches.add(rec).catch(() => ''); if (app.match === m && app.over) { app.saved = id; showResult(); }
+}
 function showResult() {
-  const m = app.match, s = m.state, w = s.matchWinner; if (!app.over) sound.play(w === m.side ? 'win' : 'lose');
+  keep(app.match); const m = app.match, s = m.state, w = s.matchWinner; if (!app.over) sound.play(w === m.side ? 'win' : 'lose');
   app.over = true; input.enabled = false; input.unlock(); showFight(false);
-  menus.result({ won: w === m.side, draw: w < 0, name: w < 0 ? '' : FIGHTERS[s.f[w].id].name, score: RULES.roundsToWin < 2 ? (s.f.some(f => f.hp < 1) ? 'by knockout' : 'with more health left') : `${Math.max(s.f[0].wins, s.f[1].wins)} rounds to ${Math.min(s.f[0].wins, s.f[1].wins)}`, online: m.online, auto: app.lobby?.auto, waiting: app.lobby?.ready, theirAgain: app.lobby?.theirReady });
+  menus.result({ won: w === m.side, draw: w < 0, saved: app.saved, name: w < 0 ? '' : m.names[w], score: RULES.roundsToWin < 2 ? (s.f.some(f => f.hp < 1) ? 'by knockout' : 'with more health left') : `${Math.max(s.f[0].wins, s.f[1].wins)} rounds to ${Math.min(s.f[0].wins, s.f[1].wins)}`, online: m.online, auto: app.lobby?.auto, waiting: app.lobby?.ready, theirAgain: app.lobby?.theirReady });
 }
 
 // ---- Rooms: each side says what it picked and whether it is ready; the host starts the fight.
 let early = [];
 const hooks = {
   onCode: code => { app.lobby.code = code; app.lobby.link = location.protocol.startsWith('http') && !local; goSelect(); },
-  onOpen: room => { app.lobby.open = true; room.send({ t: 'pick', id: app.pick, ready: app.lobby.ready }); if (app.screen !== 'select') goSelect(); else drawSelect(); sound.play('gong'); },
+  onOpen: room => { app.lobby.open = true; room.send({ t: 'pick', id: app.pick, ready: app.lobby.ready, name: app.name }); if (app.screen !== 'select') goSelect(); else drawSelect(); sound.play('gong'); },
   onMessage: m => {
     const L = app.lobby; if (!L) return;
     if (m.t === 'i') { if (app.match?.receive) app.match.receive(m); else if (early.length < 300) early.push(m); }
-    else if (m.t === 'pick') { if (!FIGHTERS[m.id]) return; L.theirPick = m.id; L.theirReady = !!m.ready; if (app.over) showResult(); else if (app.screen === 'select' && !app.busy) drawSelect(); hostStart(); }
+    else if (m.t === 'pick') { if (!FIGHTERS[m.id]) return; L.theirPick = m.id; L.theirName = cleanName(m.name) || 'Opponent'; L.theirReady = !!m.ready; if (app.over) showResult(); else if (app.screen === 'select' && !app.busy) drawSelect(); hostStart(); }
     else if (m.t === 'start' && app.room.side === 1 && FIGHTERS[m.a] && FIGHTERS[m.b]) netMatch(m);
     else if (m.t === 'split' && app.match) desync();
   },
@@ -96,7 +109,7 @@ const hooks = {
   onClose: why => dropped(why), onError: why => dropped(why),
 };
 /** The room is gone. Someone who was matched automatically goes back to where they can look for the next opponent. */
-function dropped(why) { const auto = app.lobby?.auto; app.room = null; if (!auto) return goTitle(why); app.lobby = null; app.find = true; goSelect(); menus.notice(why); }
+function dropped(why) { const auto = app.lobby?.auto; app.room = null; if (app.watch) { app.lobby = null; return menus.notice(why); } if (!auto) return goTitle(why); app.lobby = null; app.find = true; goSelect(); menus.notice(why); }
 const newLobby = more => ({ code: '', open: false, ready: false, theirPick: '', theirReady: false, ...more });
 function openRoom(make, more) { stopLooking(); app.lobby = newLobby(more); app.room = make(); }
 function stopLooking() { app.finder?.close(); app.finder = null; clearInterval(app.clock); }
@@ -109,13 +122,37 @@ function search() {
     onError: why => { app.room = null; goSelect(); menus.notice(why); },
   });
 }
-const sendPick = () => app.room?.send({ t: 'pick', id: app.pick, ready: app.lobby.ready });
+const sendPick = () => app.room?.send({ t: 'pick', id: app.pick, ready: app.lobby.ready, name: app.name });
 function hostStart() { const L = app.lobby; if (app.room?.side !== 0 || !L.ready || !L.theirReady || app.busy) return; const m = { t: 'start', a: app.pick, b: L.theirPick, nonce: (Math.random() * 1e9) | 0 }; app.room.send(m); netMatch(m); }
 function netMatch({ a, b, nonce }) {
-  const side = app.room.side; app.lobby.ready = app.lobby.theirReady = false; endMatch(); early = [];
-  startMatch(() => new NetMatch({ a, b, side, nonce, send: m => app.room?.fast(m), onEvents, onCancel: k => stage.cancel(k), onDesync: () => { app.room?.send({ t: 'split' }); desync(); } }), a, b);
+  const side = app.room.side, names = [app.name, app.lobby.theirName || 'Opponent']; if (side) names.reverse(); app.lobby.ready = app.lobby.theirReady = false; endMatch(); early = [];
+  startMatch(() => new NetMatch({ a, b, names, side, nonce, send: m => app.room?.fast(m), onEvents, onCancel: k => stage.cancel(k), onDesync: () => { app.room?.send({ t: 'split' }); desync(); } }), a, b);
 }
 function desync() { if (!app.match) return; goSelect(); sendPick(); menus.notice('The two games fell out of step, so the fight was stopped. Press Ready to start again.'); }
+
+// ---- Replays and videos
+const goReplays = async () => { app.screen = 'replays'; menus.replays(null); const list = await matches.list().catch(() => []); if (app.screen === 'replays') menus.replays(list, RULES.version); };
+/** Off the result screen and out of "ready", so an opponent can't start a fight in the middle of a replay. */
+function putAside(rec) { stopLooking(); if (app.lobby) { app.lobby.ready = false; sendPick(); } endMatch(); app.watch = { rec, view: 'arena', speed: 1 }; }
+const load = async id => parse(JSON.stringify(await matches.get(id)));
+const fileName = (r, end) => `Lanternfall ${r.names.join(' vs ')} ${r.at.slice(0, 10)}.${end}`.replace(/[\\/:*?"<>|]/g, '');
+function download(url, name) { const a = Object.assign(document.createElement('a'), { href: url, download: name }); document.body.append(a); a.click(); a.remove(); }
+async function watch(rec) {
+  putAside(rec); const w = app.watch; app.screen = 'watch'; menus.busy('Opening the replay'); await new Promise(r => setTimeout(r, 30)); await stage.cast(rec.a, rec.b); if (app.watch !== w) return;
+  app.match = new ReplayMatch(rec, 0, onEvents); app.carry = 0; app.last = performance.now(); menus.hide(); hud.begin(app.match.state, 0, rec.names, true); hud.show(true); hud.banner('Replay', rec.names.join(' against '), 1900); bar.show(rec.names); document.activeElement?.blur();
+}
+const bar = new WatchBar(ui, (what, v) => {
+  const w = app.watch, m = app.match; if (!w || !m) return; sound.unlock();
+  if (what === 'hold') { if (m.state.tick >= m.length + 60) bar.on('seek', 0); app.paused = !app.paused; } else if (what === 'speed') w.speed = { 1: 2, 2: 0.25, 0.25: 0.5, 0.5: 1 }[w.speed]; else if (what === 'view') { w.view = v === 'arena' ? v : Number(v); m.side = Number(v) || 0; stage.rig.reset(); hud.begin(m.state, m.side, m.names, true); }
+  else if (what === 'seek') { m.seek(v); stage.clear(); hud.begin(m.state, m.side, m.names, true); } else if (what === 'film') actions.film(w.rec); else actions.unwatch();
+});
+async function roll({ size, view }) {
+  const w = app.watch, rec = w.rec, stop = app.filming = new AbortController(); app.screen = 'film'; menus.filming(0); endMatch(); app.watch = w; let held; try { held = await navigator.wakeLock?.request('screen'); } catch {}
+  try {
+    const r = await film({ stage, record: rec, size: size.split('x').map(Number), view: view === 'arena' ? view : Number(view), signal: stop.signal, onProgress: p => { if (app.filming === stop) menus.filming(p); } });
+    app.reel = URL.createObjectURL(r.blob); const file = fileName(rec, 'mp4'); download(app.reel, file); menus.filmed({ url: app.reel, file, mb: Math.max(1, Math.round(r.blob.size / 1e6)) }); app.filmed = r;
+  } catch (e) { if (e.name !== 'AbortError') { console.error(e); app.filming = null; actions.unwatch(); menus.notice(`The video could not be made. ${e.message}`); } } finally { if (app.filming === stop) app.filming = null; app.last = performance.now(); held?.release().catch(() => {}); }
+}
 
 // ---- Menu actions
 const actions = {
@@ -131,14 +168,20 @@ const actions = {
   foe: id => { app.foe = id; remember(); }, speed: v => { app.speed = input.speed = Number(v); remember(); }, level: v => { app.level = Number(v); remember(); drawSelect(); },
   fight: botMatch, ready: () => { app.lobby.ready = !app.lobby.ready; sendPick(); drawSelect(); hostStart(); },
   copy: async () => { const L = app.lobby, text = L.link ? `${location.origin}${location.pathname}#room=${L.code}` : L.code; try { await navigator.clipboard.writeText(text); menus.notice((L.link ? 'Link copied.' : 'Code copied.') + (L.password ? ' Tell them the password too.' : '')); } catch { menus.notice(`Your room code is ${L.code}.`); } },
-  again: () => { if (!app.match.online) return startMatch(() => new BotMatch({ a: app.pick, b: app.lastFoe, level: app.level, seed: (Math.random() * 1e6) | 0, onEvents }), app.pick, app.lastFoe); app.lobby.ready = true; sendPick(); showResult(); hostStart(); },
+  again: () => { if (!app.match.online) return startMatch(() => new BotMatch({ a: app.pick, b: app.lastFoe, name: app.name, level: app.level, seed: (Math.random() * 1e6) | 0, onEvents }), app.pick, app.lastFoe); app.lobby.ready = true; sendPick(); showResult(); hostStart(); },
   change: () => { goSelect(); if (app.lobby) { app.lobby.ready = false; sendPick(); } },
-  leave: () => goTitle(), resume: () => pause(false), mute: () => { sound.muted = !sound.muted; app.screen === 'fight' ? pause(true) : goTitle(); },
+  leave: () => goTitle(),
+  rename: () => { app.screen = 'name'; menus.name({ name: app.name, first: !app.name }); }, named: ({ name }) => { const n = cleanName(name); if (!n) return menus.notice('Type a nickname with at least one letter or number.'); app.name = n; remember(); goTitle(); },
+  replays: goReplays, forget: async id => { await matches.remove(id); goReplays(); }, share: async id => { const r = await matches.get(id), url = URL.createObjectURL(new Blob([JSON.stringify(r)], { type: 'application/json' })); download(url, fileName(r, 'lanternfall')); setTimeout(() => URL.revokeObjectURL(url), 5000); },
+  open: async file => { try { if (file.size > 5e6) throw new Error('That is not a Lanternfall match file.'); await matches.add(parse(await file.text())); await goReplays(); menus.notice('Match added.'); } catch (e) { menus.notice(e.message); } },
+  watch: async id => { try { await watch(await load(id)); } catch (e) { console.error(e); menus.notice(e.message); } },
+  film: async which => { try { const rec = typeof which === 'string' ? await load(which) : which; putAside(rec); app.screen = 'film'; stage.preview([rec.a, rec.b]); menus.film({ names: rec.names, why: canFilm() }); } catch (e) { menus.notice(e.message); } }, roll,
+  unwatch: () => { app.filming?.abort(); app.filming = null; if (app.reel) { URL.revokeObjectURL(app.reel); app.reel = ''; } endMatch(); stage.preview([app.pick]); if (app.lobby?.open) goSelect(); else goReplays(); }, resume: () => pause(false), mute: () => { sound.muted = !sound.muted; app.screen === 'fight' ? pause(true) : goTitle(); },
   controls: () => menus.controls(), closeControls: () => app.screen === 'fight' ? pause(true) : goTitle(),
 };
 const menus = new Menus(ui, (what, v) => { sound.unlock(); if (what !== 'speed') sound.play('click'); if (['fight', 'ready', 'again', 'resume', 'search', 'next'].includes(what)) fillScreen(); actions[what]?.(v); });
-function pause(on) { if (!app.match || app.over) return; app.paused = on; input.enabled = !on; touch.show(!on); if (on) { input.unlock(); menus.pause(app.match.online, sound.muted, app.speed); } else { menus.hide(); input.lock(); app.last = performance.now(); } }
-input.onEscape = () => { if (app.screen === 'fight' && !app.over) pause(!app.paused); else if (app.screen === 'search') actions.stopFind(); else if (!['fight', 'title'].includes(app.screen) && !app.busy) goTitle(); };
+function pause(on) { if (!app.match || app.match.replay || app.over) return; app.paused = on; input.enabled = !on; touch.show(!on); if (on) { input.unlock(); menus.pause(app.match.online, sound.muted, app.speed); } else { menus.hide(); input.lock(); app.last = performance.now(); } }
+input.onEscape = () => { if (app.screen === 'name' && !app.name) return; if (['watch', 'film'].includes(app.screen)) return actions.unwatch(); if (app.screen === 'fight' && !app.over) pause(!app.paused); else if (app.screen === 'search') actions.stopFind(); else if (!['fight', 'title'].includes(app.screen) && !app.busy) goTitle(); };
 touch.onPause = () => pause(true); device.onChange = on => { stage.rig.reset(); if (on) { input.unlock(); touch.view = input.aim.yaw; } else touch.clear(); }; hud.onStuck = on => touch.box.classList.toggle('stuck', on);
 input.onUnlock = () => { if (!device.touch) pause(true); }; input.onFind = () => { if (app.match) input.lookAt(toFoe()); };
 addEventListener('pointerdown', () => sound.unlock()); addEventListener('keydown', () => sound.unlock());
@@ -148,8 +191,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && app
 function run(now) {
   const dt = Math.min(0.1, (now - app.last) / 1000), m = app.match; app.last = now;
   if (m && (!app.paused || m.online)) {
-    app.carry = Math.min(app.carry + dt, TICK * 6);
-    while (app.carry >= TICK) { app.carry -= TICK; if (!m.tick(inputNow(m))) { app.carry = 0; break; } if (app.match !== m) return dt; }
+    app.carry = Math.min(app.carry + dt * (app.watch?.speed ?? 1), TICK * 6);
+    while (app.carry >= TICK) { app.carry -= TICK; if (!m.tick(m.replay ? 0 : inputNow(m))) { app.carry = 0; break; } if (app.match !== m) return dt; }
   }
   return dt;
 }
@@ -162,24 +205,25 @@ function edgeOf(m) {
 let hudWait = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = run(now), m = app.match, held = app.paused && m && !m.online;
+  if (app.filming) return; // The video maker has the stage.
+  let dt = run(now); const m = app.match, w = m?.replay && app.watch, held = app.paused && m && !m.online && !w; if (w) { dt = app.paused ? 0 : dt * w.speed; bar.update(m.state.tick, m.length, app.paused, w.speed, w.view); }
   if (held) return stage.render();
   input.update(dt);
-  stage.update(dt, { mode: m ? 'fight' : ['select', 'search'].includes(app.screen) ? 'select' : 'title', state: m?.state, side: m?.side, aim: input.aim, high: device.touch ? touch.view : null, arrow: m && !app.over ? aimed(m) : null, alpha: app.carry / TICK, frozen: !!m && m.state.freeze > 0 });
+  stage.update(dt, { mode: m ? 'fight' : ['select', 'search'].includes(app.screen) ? 'select' : 'title', state: m?.state, side: m?.side, aim: w ? { yaw: m.yawOf(m.side), pitch: 0.2 } : input.aim, high: device.touch && !w ? touch.view : null, wide: w && w.view === 'arena', arrow: m && !w && !app.over ? aimed(m) : null, alpha: app.carry / TICK, frozen: !!m && m.state.freeze > 0 });
   // Phones refresh the fight display every other frame; changing the page costs them as much as the effects do.
-  if (m && (!device.touch || (hudWait = hudWait ? 0 : dt) === 0)) { const lag = m.online && m.stalled > 20; hud.update(m.state, m.side, device.touch ? dt * 2 : dt, m.online ? (lag ? 'Waiting for the other player' : `${Math.round(app.room?.rtt ?? 0)} ms`) : ''); hud.locate(edgeOf(m)); }
+  if (m && (!device.touch || (hudWait = hudWait ? 0 : dt) === 0)) { const lag = m.online && m.stalled > 20; hud.update(m.state, m.side, device.touch ? dt * 2 : dt, m.online ? (lag ? 'Waiting for the other player' : `${Math.round(app.room?.rtt ?? 0)} ms`) : ''); hud.locate(w ? '' : edgeOf(m)); }
   stage.render();
 }
 // Browsers stop drawing hidden tabs; a worker's timer keeps an online fight in step for the other player.
 const clock = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 16)'], { type: 'text/javascript' })));
 clock.onmessage = () => { if (document.hidden && app.match?.online) run(performance.now()); };
 
-const bar = document.querySelector('#load i');
-stage.manager.onProgress = (_u, n, all) => bar.style.setProperty('--v', n / all * 0.8);
+const lit = document.querySelector('#load i');
+stage.manager.onProgress = (_u, n, all) => lit.style.setProperty('--v', n / all * 0.8);
 async function boot() {
   const ready = new Promise(r => { stage.manager.onLoad = r; setTimeout(r, 15000); });
   stage.preview(['wick', 'hour']); for (const id of ['guardSpark', 'hitFire', 'wickFlare', 'wickRing', 'mothVeil', 'bellToll']) stage.fx.prepare(id); // Between them these use every sprite sheet.
-  await ready; await stage.warm(); bar.style.setProperty('--v', 1);
+  await ready; await stage.warm(); lit.style.setProperty('--v', 1);
   goTitle(); app.relay = relayInLink(location.hash);
   if (/[#&]relay=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); // The login must not stay in the address bar.
   if (app.relay) { app.screen = 'relay'; menus.relay(app.relay.server); }
